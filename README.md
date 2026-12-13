@@ -2,11 +2,11 @@
 
 **[读总集篇：从写公式到自主优化因子](COMPLETE_TUTORIAL.md)** · [下载完整复现包](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest) · [SwanLab 公开实验](https://swanlab.cn/@pescn/pytrio-factor-agent)
 
-你花了一下午挑出五只股票，回测一看，还不如把钱平分给三十只。接下来，改个参数，还是换个思路？
+放量的股票更值得买吗？我们让 27B 自己改一条按放量幅度选股的公式。它加了个条件：**同样是放量，优先挑股价跌下来的。** 在 2023 年 10–11 月的历史回测里，改式比原式多了 11.74 个百分点。
 
-我们把光标交给了 27B。它先把公式改得更糟，又自己改了回来。还有一次，新公式明明得分更高，它却说：「证据不足。」
+换几段行情再试，它还会怎么改？[从总集篇看完整实验](COMPLETE_TUTORIAL.md) · [先和模型做两道选择题](PART_3_REVISION_TRAIN.md)
 
-**趁拿铁还热，先跑一遍。** [复现包](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest)不到 1 MB。普通电脑就能离线回放，模型调用费 0 元。重新训练或在线采样另计费。
+想自己训练第一版？我们用 PyTRIO 给 27B 做了一轮 288 条样本的 LoRA 微调，按[公开标价](https://pytrio.com/home/pricing)估算，第一轮训练约 **1.19 元**，不含采样和后续实验。普通笔记本就能发起训练。[先跑一次不计费的预检](reproduce/alpha101_sft/README.md#先预检再决定是否训练)
 
 ![三阶段训练与验收](figures/pipeline.svg)
 
