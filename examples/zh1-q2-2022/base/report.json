@@ -1,0 +1,140 @@
+{
+  "submission_protocol": "v2.1",
+  "status": "submitted_scored",
+  "submitted_id": "E2",
+  "submitted_expression": "横排(收 / 前值(收,5) - 1)",
+  "valid_submission": true,
+  "judge": {
+    "valid": true,
+    "net_active": -0.13565519769173484,
+    "strategy_net": -0.05721436711729577,
+    "benchmark_net": 0.07844083057443907,
+    "coverage": 1.0,
+    "turnover": 8.794124723966819,
+    "benchmark_turnover": 3.2433246274268672,
+    "cost": 0.008280242398094755,
+    "benchmark_cost": 0.003346514640018068,
+    "cost_bps": 10.0,
+    "periods": [
+      {
+        "ordinal": 1,
+        "coverage": 1.0,
+        "pool_count": 30,
+        "errors": [],
+        "diagnostics": {
+          "raw_observations": 60,
+          "missing_or_invalid_raw": 0,
+          "one_price": 0,
+          "zero_volume": 0
+        },
+        "missing_valuations": 0,
+        "strategy_net": 0.0437884958198167,
+        "strategy_turnover": 0.9990009990009991,
+        "strategy_cost": 0.0009990009990008542,
+        "benchmark_net": 0.007503626638792893,
+        "benchmark_turnover": 0.9990009990009989,
+        "benchmark_cost": 0.0009990009990008542
+      },
+      {
+        "ordinal": 2,
+        "coverage": 1.0,
+        "pool_count": 30,
+        "errors": [],
+        "diagnostics": {
+          "raw_observations": 60,
+          "missing_or_invalid_raw": 0,
+          "one_price": 0,
+          "zero_volume": 0
+        },
+        "missing_valuations": 0,
+        "strategy_net": -0.1207649377589114,
+        "strategy_turnover": 1.5990405756546076,
+        "strategy_cost": 0.00159904057565452,
+        "benchmark_net": -0.01616832044109129,
+        "benchmark_turnover": 0.43695940979526926,
+        "benchmark_cost": 0.0004369594097951568
+      },
+      {
+        "ordinal": 3,
+        "coverage": 1.0,
+        "pool_count": 30,
+        "errors": [],
+        "diagnostics": {
+          "raw_observations": 60,
+          "missing_or_invalid_raw": 0,
+          "one_price": 0,
+          "zero_volume": 0
+        },
+        "missing_valuations": 0,
+        "strategy_net": -0.04274358920233934,
+        "strategy_turnover": 1.5990405756546073,
+        "strategy_cost": 0.00159904057565452,
+        "benchmark_net": 0.04011423571175521,
+        "benchmark_turnover": 0.3132974083778087,
+        "benchmark_cost": 0.0003132974083778217
+      },
+      {
+        "ordinal": 4,
+        "coverage": 1.0,
+        "pool_count": 30,
+        "errors": [],
+        "diagnostics": {
+          "raw_observations": 60,
+          "missing_or_invalid_raw": 0,
+          "one_price": 0,
+          "zero_volume": 0
+        },
+        "missing_valuations": 0,
+        "strategy_net": 0.02913252436398084,
+        "strategy_turnover": 1.9980019980019983,
+        "strategy_cost": 0.0019980019980019303,
+        "benchmark_net": 0.030780795294492513,
+        "benchmark_turnover": 0.24703362469180404,
+        "benchmark_cost": 0.0002470336246918059
+      },
+      {
+        "ordinal": 5,
+        "coverage": 1.0,
+        "pool_count": 30,
+        "errors": [],
+        "diagnostics": {
+          "raw_observations": 60,
+          "missing_or_invalid_raw": 0,
+          "one_price": 0,
+          "zero_volume": 0
+        },
+        "missing_valuations": 0,
+        "strategy_net": 0.04278761357382477,
+        "strategy_turnover": 2.5990405756546076,
+        "strategy_cost": 0.0026428720206733646,
+        "benchmark_net": 0.01480253237886564,
+        "benchmark_turnover": 1.2470331855609864,
+        "benchmark_cost": 0.0012628515362905592
+      }
+    ],
+    "errors": [],
+    "diagnostics": {
+      "raw_observations": 300,
+      "missing_or_invalid_raw": 0,
+      "one_price": 0,
+      "zero_volume": 0
+    },
+    "method": {
+      "execution": "adjusted_open_reference_only_not_fill_simulation",
+      "schedule": "weekly_close_next_session_open_to_next_weekly_entry",
+      "pool": "main_board_complete_positive_20_session_amount_and_volume_top_liquidity",
+      "ranking": "descending_finite_factor_with_symbol_tie_break_across_current_pool",
+      "benchmark": "same_pool_equal_weight",
+      "cost": "self_financing_buys_and_sells_with_drift_and_boundary_liquidation",
+      "turnover": "sum_gross_traded_notional_divided_by_pretrade_equity",
+      "missing_valuation": "invalidate_entire_interval_without_reselection",
+      "raw_diagnostics": "pool_entry_and_exit_observations_no_fill_claim"
+    }
+  },
+  "last_action": "{\"action\":\"submit\",\"id\":\"E2\"}",
+  "attempts": 5,
+  "calls": 6,
+  "input_tokens": 19090,
+  "sampled_tokens": 142,
+  "training_steps": 0
+}

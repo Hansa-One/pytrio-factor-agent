@@ -1,0 +1,51 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "source_state_reference_sha256": "07acf34a2130f7dfbd25430bd24526a348713ba2a3aeccb90de5f8292828a7d2",
+  "training_corpus": "corpora/revision-accept-v1",
+  "train_pairs": 10,
+  "train_classes": {
+    "retain_original": 6,
+    "accept_revision": 2,
+    "insufficient_evidence": 2
+  },
+  "input_tokens": 4988,
+  "supervised_tokens": 74,
+  "learning_rate": 0.00001,
+  "optimizer_updates": 1,
+  "loss": "cross_entropy",
+  "confirmed_optimizer_updates": 1,
+  "train_loss_mean": 0.39592536720069677,
+  "train_token_count": 74,
+  "development_cases": 6,
+  "development_only": true,
+  "base_dev": {
+    "accuracy": 0.8333333333333334,
+    "mean_chosen_delta": 0.010841951935945318,
+    "accept_revision": 1,
+    "retain_original": 2,
+    "insufficient_evidence": 3,
+    "invalid": 0
+  },
+  "trained_dev": {
+    "accuracy": 0.6666666666666666,
+    "mean_chosen_delta": 0.010981043532328297,
+    "accept_revision": 2,
+    "retain_original": 2,
+    "insufficient_evidence": 2,
+    "invalid": 0
+  },
+  "paired_rows": [
+    {"id":"r2022","base":"accept_revision","trained":"accept_revision","label":"accept_revision","delta":0.06505171161567191},
+    {"id":"r2023","base":"insufficient_evidence","trained":"accept_revision","label":"insufficient_evidence","delta":0.0008345495782978718},
+    {"id":"r2024","base":"insufficient_evidence","trained":"insufficient_evidence","label":"accept_revision","delta":0.029403725792812585},
+    {"id":"r2022-E1-E3","base":"retain_original","trained":"retain_original","label":"retain_original","delta":-0.06130026695799795},
+    {"id":"r2023-E1-E2","base":"insufficient_evidence","trained":"insufficient_evidence","label":"insufficient_evidence","delta":0.007249377230688858},
+    {"id":"r2024-E1-E3","base":"retain_original","trained":"retain_original","label":"retain_original","delta":-0.06298523142555701}
+  ],
+  "run_id": "bqdgqz4z",
+  "status": "completed",
+  "blind_test": false,
+  "budget_authorized_cny": 100,
+  "actual_cost_cny": null,
+  "cost_note": "No per-run currency charge was read back; do not infer cost from token counts."
+}

@@ -1,0 +1,491 @@
+[
+  {
+    "original": "rank(volume/delay(volume,1)-1)",
+    "feedback": {
+      "net_active": -0.01491498524156365,
+      "coverage": 1.0,
+      "turnover": 12.012331906249742,
+      "periods": [
+        {
+          "ordinal": 1,
+          "active": 0.02349851304637629
+        },
+        {
+          "ordinal": 2,
+          "active": -0.0068432820080739365
+        },
+        {
+          "ordinal": 3,
+          "active": -0.01822825677343587
+        },
+        {
+          "ordinal": 4,
+          "active": -0.03180405749239035
+        },
+        {
+          "ordinal": 5,
+          "active": -0.026498911173084005
+        },
+        {
+          "ordinal": 6,
+          "active": 0.014314989371869147
+        },
+        {
+          "ordinal": 7,
+          "active": 0.028177112413594774
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "expression": "rank(amount/delay(amount,1)-1)-rank(close/delay(close,1)-1)",
+        "feedback": {
+          "net_active": -0.08124799234393476,
+          "coverage": 1.0,
+          "turnover": 11.664168609163303,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": -0.007804407327873131
+            },
+            {
+              "ordinal": 2,
+              "active": -0.061456315791040717
+            },
+            {
+              "ordinal": 3,
+              "active": 0.0048429891514006895
+            },
+            {
+              "ordinal": 4,
+              "active": -0.006533921799459996
+            },
+            {
+              "ordinal": 5,
+              "active": -0.025695709715638504
+            },
+            {
+              "ordinal": 6,
+              "active": -0.007051216078717726
+            },
+            {
+              "ordinal": 7,
+              "active": 0.006473896200715257
+            }
+          ]
+        }
+      },
+      {
+        "expression": "rank(ts_mean(close/delay(close,1)-1,5)-ts_mean(volume/delay(volume,1)-1,5))",
+        "feedback": {
+          "net_active": 0.006813438488568968,
+          "coverage": 1.0,
+          "turnover": 13.987012987012987,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": -0.011494619700437747
+            },
+            {
+              "ordinal": 2,
+              "active": 0.009765893307727369
+            },
+            {
+              "ordinal": 3,
+              "active": 0.0028220415999653525
+            },
+            {
+              "ordinal": 4,
+              "active": 0.008179002100103583
+            },
+            {
+              "ordinal": 5,
+              "active": 0.0028503965360463512
+            },
+            {
+              "ordinal": 6,
+              "active": -0.02255227926570813
+            },
+            {
+              "ordinal": 7,
+              "active": 0.019845606106453806
+            }
+          ]
+        }
+      }
+    ],
+    "revision": "rank(ts_mean(close/delay(close,1)-1,5)-ts_mean(volume/delay(volume,1)-1,5))",
+    "actions": {
+      "initial": "accept_revision",
+      "final": "accept_revision"
+    }
+  },
+  {
+    "original": "rank(volume/delay(volume,1)-1)",
+    "feedback": {
+      "net_active": -0.04408761580527987,
+      "coverage": 1.0,
+      "turnover": 13.987012987012987,
+      "periods": [
+        {
+          "ordinal": 1,
+          "active": 0.015663855559394868
+        },
+        {
+          "ordinal": 2,
+          "active": -0.008355709561878033
+        },
+        {
+          "ordinal": 3,
+          "active": -0.03646472011984958
+        },
+        {
+          "ordinal": 4,
+          "active": -0.0054603804983905935
+        },
+        {
+          "ordinal": 5,
+          "active": 0.018943288371219724
+        },
+        {
+          "ordinal": 6,
+          "active": -0.014595032837619981
+        },
+        {
+          "ordinal": 7,
+          "active": -0.014921919746669898
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "expression": "rank(close/delay(close,5)-1)-rank(volume/delay(volume,5)-1)",
+        "feedback": {
+          "net_active": -0.06858065634981869,
+          "coverage": 1.0,
+          "turnover": 13.588051564665596,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": -0.024660067469310154
+            },
+            {
+              "ordinal": 2,
+              "active": -0.0016267711397491835
+            },
+            {
+              "ordinal": 3,
+              "active": -0.014760152188710185
+            },
+            {
+              "ordinal": 4,
+              "active": -0.01428529785856969
+            },
+            {
+              "ordinal": 5,
+              "active": -0.03411239880782768
+            },
+            {
+              "ordinal": 6,
+              "active": -0.00539925447852474
+            },
+            {
+              "ordinal": 7,
+              "active": 0.02490646027130894
+            }
+          ]
+        }
+      },
+      {
+        "expression": "rank(ts_mean(amount/delay(amount,1)-1,5)-ts_mean(close/delay(close,1)-1,5))",
+        "feedback": {
+          "net_active": -0.033164032012491296,
+          "coverage": 1.0,
+          "turnover": 13.588051564665596,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": 0.006319805391067357
+            },
+            {
+              "ordinal": 2,
+              "active": 0.0358121031439641
+            },
+            {
+              "ordinal": 3,
+              "active": -0.02697689252689217
+            },
+            {
+              "ordinal": 4,
+              "active": -0.01906561347023905
+            },
+            {
+              "ordinal": 5,
+              "active": -0.028545239968637892
+            },
+            {
+              "ordinal": 6,
+              "active": -0.0157054526693875
+            },
+            {
+              "ordinal": 7,
+              "active": 0.01642752700814132
+            }
+          ]
+        }
+      }
+    ],
+    "revision": "rank(ts_mean(amount/delay(amount,1)-1,5)-ts_mean(close/delay(close,1)-1,5))",
+    "actions": {
+      "initial": "accept_revision",
+      "final": "accept_revision"
+    }
+  },
+  {
+    "original": "rank(volume/delay(volume,1)-1)",
+    "feedback": {
+      "net_active": -0.029453788204238274,
+      "coverage": 1.0,
+      "turnover": 13.68362446504617,
+      "periods": [
+        {
+          "ordinal": 1,
+          "active": 0.0607365777154798
+        },
+        {
+          "ordinal": 2,
+          "active": -0.03894191468854302
+        },
+        {
+          "ordinal": 3,
+          "active": 0.010239215145643854
+        },
+        {
+          "ordinal": 4,
+          "active": -0.05480829611464422
+        },
+        {
+          "ordinal": 5,
+          "active": -0.03203956116720741
+        },
+        {
+          "ordinal": 6,
+          "active": 0.00025029893978056883
+        },
+        {
+          "ordinal": 7,
+          "active": 0.03696428859016598
+        },
+        {
+          "ordinal": 8,
+          "active": -0.0027249795475393634
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "expression": "rank(close/delay(close,5)-1)-rank(volume/delay(volume,5)-1)",
+        "feedback": {
+          "net_active": -0.1337665303568003,
+          "coverage": 1.0,
+          "turnover": 13.191327712632805,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": -0.052436508941746895
+            },
+            {
+              "ordinal": 2,
+              "active": -0.00016179113456060712
+            },
+            {
+              "ordinal": 3,
+              "active": -0.010082858197794753
+            },
+            {
+              "ordinal": 4,
+              "active": -0.019414642406927474
+            },
+            {
+              "ordinal": 5,
+              "active": 0.007071155584338462
+            },
+            {
+              "ordinal": 6,
+              "active": -0.03170847831097379
+            },
+            {
+              "ordinal": 7,
+              "active": -0.003972881970661035
+            },
+            {
+              "ordinal": 8,
+              "active": -0.009721130438067882
+            }
+          ]
+        }
+      },
+      {
+        "expression": "rank(amount/delay(amount,5)-1)-rank(close/delay(close,5)-1)",
+        "feedback": {
+          "net_active": 0.13273167444436518,
+          "coverage": 1.0,
+          "turnover": 14.543087871864628,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": 0.018034061004567947
+            },
+            {
+              "ordinal": 2,
+              "active": 0.000249059842250432
+            },
+            {
+              "ordinal": 3,
+              "active": 0.0029646249338739494
+            },
+            {
+              "ordinal": 4,
+              "active": 0.0643027823787985
+            },
+            {
+              "ordinal": 5,
+              "active": 0.010407686293762763
+            },
+            {
+              "ordinal": 6,
+              "active": 0.045522812106971955
+            },
+            {
+              "ordinal": 7,
+              "active": -0.04023417445734068
+            },
+            {
+              "ordinal": 8,
+              "active": 0.011442656187367839
+            }
+          ]
+        }
+      }
+    ],
+    "revision": "rank(amount/delay(amount,5)-1)-rank(close/delay(close,5)-1)",
+    "actions": {
+      "initial": "accept_revision",
+      "final": "accept_revision"
+    }
+  },
+  {
+    "unscorable": [
+      "missing_or_invalid_open_valuation"
+    ]
+  },
+  {
+    "original": "rank(volume/delay(volume,1)-1)",
+    "feedback": {
+      "net_active": 0.014560468119540593,
+      "coverage": 1.0,
+      "turnover": 11.590049566663598,
+      "periods": [
+        {
+          "ordinal": 1,
+          "active": 0.03410521086391083
+        },
+        {
+          "ordinal": 2,
+          "active": -0.04538788490929191
+        },
+        {
+          "ordinal": 3,
+          "active": -0.021437117517481674
+        },
+        {
+          "ordinal": 4,
+          "active": 0.04025765666656367
+        },
+        {
+          "ordinal": 5,
+          "active": -0.014814167159743374
+        },
+        {
+          "ordinal": 6,
+          "active": 0.02631894607077956
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "expression": "rank(ts_mean(amount/delay(amount,1)-1,5)-ts_std_dev(amount/delay(amount,1)-1,5))",
+        "feedback": {
+          "net_active": -0.056520940359964356,
+          "coverage": 1.0,
+          "turnover": 10.43760548391648,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": -0.043569124942903326
+            },
+            {
+              "ordinal": 2,
+              "active": 0.008072774714134034
+            },
+            {
+              "ordinal": 3,
+              "active": -0.040719760942335204
+            },
+            {
+              "ordinal": 4,
+              "active": -0.00035716877151248383
+            },
+            {
+              "ordinal": 5,
+              "active": 0.00998115323616311
+            },
+            {
+              "ordinal": 6,
+              "active": 0.006452864489876697
+            }
+          ]
+        }
+      },
+      {
+        "expression": "rank(ts_mean(close/delay(close,1)-1,5)-volume/delay(volume,1)-1)",
+        "feedback": {
+          "net_active": 0.045408040602925026,
+          "coverage": 1.0,
+          "turnover": 10.418395458628707,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": -0.005107169097972042
+            },
+            {
+              "ordinal": 2,
+              "active": 0.03861562290167009
+            },
+            {
+              "ordinal": 3,
+              "active": 0.004470104863302904
+            },
+            {
+              "ordinal": 4,
+              "active": 0.03829361438116485
+            },
+            {
+              "ordinal": 5,
+              "active": -0.01763472241147923
+            },
+            {
+              "ordinal": 6,
+              "active": -0.006226413879046877
+            }
+          ]
+        }
+      }
+    ],
+    "revision": "rank(ts_mean(close/delay(close,1)-1,5)-volume/delay(volume,1)-1)",
+    "actions": {
+      "initial": "insufficient_evidence",
+      "final": "insufficient_evidence"
+    }
+  }
+]

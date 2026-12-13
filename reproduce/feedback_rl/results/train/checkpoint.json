@@ -1,0 +1,11 @@
+{
+  "config_sha256": "92d5d254fde30ce1a000e1e2146e0afae83353135162f1b80e64fb1b8d5f9dc4",
+  "confirmed_optimizer_updates": 1,
+  "optimizer_requested": true,
+  "optimizer_result_uncertain": false,
+  "initial_sampler": "trio://run_tlheza9t52cz/sampler_weights/feedback-a15b21ccfef846de-initial",
+  "final_sampler": "trio://run_tlheza9t52cz/sampler_weights/feedback-a15b21ccfef846de-final",
+  "final_state": "trio://run_tlheza9t52cz/weights/feedback-a15b21ccfef846de-final-state",
+  "status": "completed",
+  "source_state": "trio://run_7nsobjfbdwo3/weights/alpha-intent-g3djfcxq-s18-state"
+}

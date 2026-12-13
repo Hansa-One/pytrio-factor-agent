@@ -1,0 +1,194 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "system": "You judge whether a proposed factor revision should replace the original. Both formulas were evaluated with the same point-in-time stock pool, ranking, next-open reference schedule and transaction costs. You see ONLY the development feedback, never judge-period data. Compare visible per-period active returns, coverage and turnover. Prefer a revision only when its improvement is supported across periods; return insufficient_evidence when the visible record does not justify changing the formula. Output exactly one JSON object with one key action. Allowed values: accept_revision, retain_original, insufficient_evidence. No formula, explanation, prose or markdown.",
+  "cases": [
+    {
+      "id": "r2022-E1-E3",
+      "source_year": 2022,
+      "revision_id": "E3",
+      "original": "rank(delay(close,1)/close-1)*rank(volume/ts_mean(volume,20)-1)",
+      "revision": "rank(delay(close,10)/close-1)*rank(volume/ts_mean(volume,20)-1)",
+      "visible": {
+        "original": {
+          "net_active": 0.042105145482568385,
+          "coverage": 1.0,
+          "turnover": 5.9950049950049955,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": 0.03593515730789609
+            },
+            {
+              "ordinal": 2,
+              "active": -0.005799675031310847
+            },
+            {
+              "ordinal": 3,
+              "active": 0.015601211913802149
+            }
+          ]
+        },
+        "revision": {
+          "net_active": -0.009269504066012235,
+          "coverage": 1.0,
+          "turnover": 4.815866191364559,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": -0.018171370541819387
+            },
+            {
+              "ordinal": 2,
+              "active": -0.0018439493937149054
+            },
+            {
+              "ordinal": 3,
+              "active": 0.009435578155539082
+            }
+          ]
+        }
+      },
+      "judge": {
+        "original": {
+          "net_active": 0.0205155646530919,
+          "coverage": 1.0,
+          "turnover": 9.779442182494858
+        },
+        "revision": {
+          "net_active": -0.04078470230490605,
+          "coverage": 1.0,
+          "turnover": 8.617927982149226
+        }
+      },
+      "label": "retain_original",
+      "delta": -0.06130026695799795
+    },
+    {
+      "id": "r2023-E1-E2",
+      "source_year": 2023,
+      "revision_id": "E2",
+      "original": "rank(delay(close,1)/close-1)*rank(volume/ts_mean(volume,20)-1)",
+      "revision": "rank(delay(close,5)/close-1)*rank(amount/ts_mean(amount,20)-1)",
+      "visible": {
+        "original": {
+          "net_active": 0.014126812546299772,
+          "coverage": 1.0,
+          "turnover": 5.596043572657605,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": 0.015320622689968255
+            },
+            {
+              "ordinal": 2,
+              "active": -0.015045893477220185
+            },
+            {
+              "ordinal": 3,
+              "active": 0.014602801819461497
+            }
+          ]
+        },
+        "revision": {
+          "net_active": 0.034867437402934964,
+          "coverage": 1.0,
+          "turnover": 5.596043572657605,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": 0.04357800244585519
+            },
+            {
+              "ordinal": 2,
+              "active": -0.020573959084914994
+            },
+            {
+              "ordinal": 3,
+              "active": 0.0128412694900224
+            }
+          ]
+        }
+      },
+      "judge": {
+        "original": {
+          "net_active": -0.06222060106183758,
+          "coverage": 1.0,
+          "turnover": 11.197009781051978
+        },
+        "revision": {
+          "net_active": -0.05497122383114872,
+          "coverage": 1.0,
+          "turnover": 9.668973247264605
+        }
+      },
+      "label": "insufficient_evidence",
+      "delta": 0.007249377230688858
+    },
+    {
+      "id": "r2024-E1-E3",
+      "source_year": 2024,
+      "revision_id": "E3",
+      "original": "rank(delay(close,1)/close-1)*rank(volume/ts_mean(volume,20)-1)",
+      "revision": "rank(delay(close,1)/close-1)*rank(amount/ts_mean(amount,10)-1)",
+      "visible": {
+        "original": {
+          "net_active": 0.20235222604919034,
+          "coverage": 1.0,
+          "turnover": 5.253328031310293,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": -0.009421414141425721
+            },
+            {
+              "ordinal": 2,
+              "active": 0.05418406686082289
+            },
+            {
+              "ordinal": 3,
+              "active": 0.15508559474282557
+            }
+          ]
+        },
+        "revision": {
+          "net_active": 0.14658201403803583,
+          "coverage": 1.0,
+          "turnover": 4.909354570333992,
+          "periods": [
+            {
+              "ordinal": 1,
+              "active": 0.019689546131614555
+            },
+            {
+              "ordinal": 2,
+              "active": 0.05418406686082289
+            },
+            {
+              "ordinal": 3,
+              "active": 0.06079924067734255
+            }
+          ]
+        }
+      },
+      "judge": {
+        "original": {
+          "net_active": 0.11357844963035824,
+          "coverage": 1.0,
+          "turnover": 10.030262436311872
+        },
+        "revision": {
+          "net_active": 0.05059321820480123,
+          "coverage": 1.0,
+          "turnover": 11.191088144316208
+        }
+      },
+      "label": "retain_original",
+      "delta": -0.06298523142555701
+    }
+  ],
+  "rule": "delta = revision - original judge net_active; > +1pp accept; < -1pp retain; else insufficient",
+  "threshold": 0.01,
+  "independent_first_responses": 1,
+  "development_only": true,
+  "training_steps": 0
+}

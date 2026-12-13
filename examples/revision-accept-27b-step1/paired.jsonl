@@ -1,0 +1,6 @@
+{"id":"r2022","base":"accept_revision","trained":"accept_revision","label":"accept_revision","delta":0.06505171161567191}
+{"id":"r2023","base":"insufficient_evidence","trained":"accept_revision","label":"insufficient_evidence","delta":0.0008345495782978718}
+{"id":"r2024","base":"insufficient_evidence","trained":"insufficient_evidence","label":"accept_revision","delta":0.029403725792812585}
+{"id":"r2022-E1-E3","base":"retain_original","trained":"retain_original","label":"retain_original","delta":-0.06130026695799795}
+{"id":"r2023-E1-E2","base":"insufficient_evidence","trained":"insufficient_evidence","label":"insufficient_evidence","delta":0.007249377230688858}
+{"id":"r2024-E1-E3","base":"retain_original","trained":"retain_original","label":"retain_original","delta":-0.06298523142555701}

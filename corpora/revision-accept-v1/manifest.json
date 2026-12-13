@@ -1,0 +1,52 @@
+{
+  "version": "revision-accept-v1",
+  "split": "training_only",
+  "task": "accept_revision / retain_original / insufficient_evidence",
+  "model_target": "Qwen/Qwen3.8-27B",
+  "source_model": "Qwen/Qwen3.5-4B",
+  "source_runs": [
+    "examples/zh1-q2-2022/base",
+    "examples/zh1-q2-2022/mean-example",
+    "examples/zh1-q2-2022/action-schema"
+  ],
+  "train_pairs": 10,
+  "class_counts": {
+    "retain_original": 6,
+    "accept_revision": 2,
+    "insufficient_evidence": 2
+  },
+  "threshold_net_active": "0.01",
+  "train_feedback_window": [
+    "2022-04-08",
+    "2022-05-13"
+  ],
+  "train_judge_window": [
+    "2022-05-16",
+    "2022-06-27"
+  ],
+  "development_feedback_starts_after": "2022-06-27",
+  "development_earliest_feedback": "2022-09-01",
+  "development_sources": [
+    "examples/alpha-active-autumn/2022/lora",
+    "examples/alpha-active-autumn/2023/lora",
+    "examples/alpha-active-autumn/2024/lora"
+  ],
+  "independent_windows": 1,
+  "limitations": "Ten pairs come from three prompt variants on one 2022 Q2 market window; this supports only a bounded pilot, not a generalization claim. Development cases are public and not a blind test.",
+  "files": {
+    "train/messages.jsonl": "e8eabc80daebcc0732209b25d885853e179a0b2ff830ba513b0a66f74a8eb819",
+    "train/evaluator.jsonl": "2ad207911c023727c862e1709bd6dfdc7c9b16e60b6f93ce96e5767e174095da"
+  },
+  "inputs": {
+    "examples/zh1-q2-2022/base/config.json": "e107062c6f8edf3d7a349576549413c9152a2abdc634dfd7c74c1d96932da6f3",
+    "examples/zh1-q2-2022/base/turns.jsonl": "4c444f4e9043b1666221ea1b906e1794bca135bd84ced4b788c280a408320cd9",
+    "examples/zh1-q2-2022/base/report.json": "ce62206690d36f4ee59eca71c450193c950169f5d47fbcb4b5a100667e5eb217",
+    "work/revision-train-2022/manifest.json": "65aee7efc2943fa1ea58b2d603304dc692cc6a3f9e46cbbb8d4f6d57b0b2d5e4",
+    "examples/zh1-q2-2022/mean-example/config.json": "600389ddb97ccc51cb68a5e6ac64b08a2c4a795413a9eaf9ea88b21218a5fd09",
+    "examples/zh1-q2-2022/mean-example/turns.jsonl": "2a5d3d79394967e4ed549d7002d9e58a9cdc85e9071d527fb240aee4f16e4f50",
+    "examples/zh1-q2-2022/mean-example/report.json": "ddab9621faa1c9f47430ec17b9a23824f6cfa6e22719a372f4a1d87f1854ea59",
+    "examples/zh1-q2-2022/action-schema/config.json": "f1c8df230cd8e1560cadbf319214b14b854f60ff3ceec31e35e66237ac33b5b9",
+    "examples/zh1-q2-2022/action-schema/turns.jsonl": "08341542b98ee28cc5e514da48ac9c9bee1be5b36cdfd597a9016f11efb2f39d",
+    "examples/zh1-q2-2022/action-schema/report.json": "00487911dfbab099d5f0c84ec31d5b56ca1374c252b81d980ccea3e380955902"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "plan_sha256": "c9f263c6e94e5b74fa13eb8bbe33cdd2e997863ba08502271a8be4c2564f6c7a",
+  "sampler_reference_hashes": {
+    "initial": "0e64d1540344658d86d6fc50e62945c60a92727638109b9d7e05d678e61a6f4f",
+    "final": "a4545d8c46d84d697aa773f5ff5d66abfd8797d4b057dd35e7d1dd0a49ebbbc5"
+  },
+  "decision_system": "You judge whether a proposed factor revision should replace the original. Both formulas were evaluated with the same point-in-time stock pool, ranking, next-open reference schedule and transaction costs. You see ONLY the development feedback, never judge-period data. Compare visible per-period active returns, coverage and turnover. Prefer a revision only when its improvement is supported across periods; return insufficient_evidence when the visible record does not justify changing the formula. Output exactly one JSON object with one key action. Allowed values: accept_revision, retain_original, insufficient_evidence. No formula, explanation, prose or markdown.",
+  "training_steps": 0
+}

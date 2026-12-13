@@ -1,0 +1,22 @@
+{
+  "version": "revision-accept-27b-step1",
+  "model": "Qwen/Qwen3.8-27B",
+  "source_state_reference_sha256": "07acf34a2130f7dfbd25430bd24526a348713ba2a3aeccb90de5f8292828a7d2",
+  "train_manifest": "corpora/revision-accept-v1/manifest.json",
+  "train_manifest_sha256": "25a9658a924f053e172ddec1c48cfcd956cf7b82d8400b4463afc4afa58b4a6f",
+  "train_pairs": 10,
+  "train_classes": {"retain_original": 6, "accept_revision": 2, "insufficient_evidence": 2},
+  "input_tokens": 4988,
+  "supervised_tokens": 74,
+  "optimizer": {"name": "Adam", "learning_rate": 0.00001, "grad_clip_norm": 1.0, "updates": 1},
+  "loss": "cross_entropy",
+  "development_cases": 6,
+  "base_accuracy": "5/6",
+  "trained_accuracy": "4/6",
+  "base_mean_chosen_delta": 0.010841951935945318,
+  "trained_mean_chosen_delta": 0.010981043532328297,
+  "run_id": "bqdgqz4z",
+  "swanlab_visibility": "private",
+  "status": "completed",
+  "development_only": true
+}

@@ -1,0 +1,24 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "dataset": "qusong0627/LightGBM_Alpha300",
+  "revision": "99a4b535bab2484e8794ecb50cab7e706fc5b975",
+  "source_list_sha256": "826eb0fd2a8d3bbc4f23f382799b21f712d297628dff1bf763ced7b976210725",
+  "original": "rank(volume/delay(volume,1)-1)",
+  "source": "Part 2 eval, trained, seed 101, first evaluate",
+  "settings": {"pool_size": 30, "top_k": 5, "cost_bps": 10},
+  "windows": [
+    ["2025-02-01", "2025-03-31", "2025-04-01", "2025-04-30"],
+    ["2025-05-01", "2025-06-30", "2025-07-01", "2025-07-31"],
+    ["2025-08-01", "2025-09-30", "2025-10-01", "2025-10-31"],
+    ["2025-11-01", "2025-12-31", "2026-01-01", "2026-01-31"],
+    ["2026-02-01", "2026-03-31", "2026-04-01", "2026-04-30"]
+  ],
+  "propose": "You are researching an A-share weekly stock selection factor. Improve the original using the visible backtest results. Propose ONE different formula now. You choose the mechanism, fields, operators and direction. Aim for consistent net active return across weeks after costs, not just one spike. Do not repeat a formula. Highest scores select 5 of the 30 liquid stocks versus equal weight, at 10 bps per traded notional. Use only open, close, volume, amount, arithmetic + - * /, constants, parentheses, rank(x) (cross-sectional ascending percentile), delay(x,n), ts_mean(x,n), ts_std_dev(x,n). n must be an integer 1 to 20. Return only JSON with action evaluate and a string expression. No markdown or explanation.",
+  "attempts": 2,
+  "proposal_sampling": {"seed": 101, "temperature": 0.4, "max_tokens": 192},
+  "decision_sampling": {"seed": 17, "temperature": 0, "max_tokens": 48},
+  "selection": "Highest visible net_active among valid new proposals, earlier breaks ties. No retry. Select F1 only on accept_revision. Otherwise keep F0.",
+  "comparators": "Retain original, always replace with challenger, best visible including original (ties keep original), initial sampler judging the same challenger.",
+  "primary": "Equal-window mean of held-out net_active(selected) minus net_active(original). Report wins/ties/losses. Unscorable windows separately, never impute. No post-selection of dates, seeds or prompts.",
+  "training_steps": 0
+}

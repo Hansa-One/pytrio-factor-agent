@@ -1,0 +1,4 @@
+{"event": "local_preflight", "metric": 1, "utc": "2026-12-12T08:59:01.241381+00:00"}
+{"event": "forward_backward_requested", "loss": "cross_entropy"}
+{"event": "optimizer_requested"}
+{"event": "optimizer_confirmed", "metrics": {"train/loss_sum": 29.298477172851562, "train/loss_mean": 0.39592536720069677, "train/token_count": 74.0, "optimizer/learning_rate": 1e-05, "optimizer/grad_norm": 4.102173749171759, "train/optimizer_updates": 1}}

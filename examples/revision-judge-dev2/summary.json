@@ -1,0 +1,46 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "cases": 3,
+  "seed": 17,
+  "temperature": 0,
+  "training_steps": 0,
+  "strict_correct": 3,
+  "strict_accuracy": 1.0,
+  "labels": {
+    "accept_revision": 0,
+    "retain_original": 2,
+    "insufficient_evidence": 1
+  },
+  "predictions": {
+    "accept_revision": 0,
+    "retain_original": 2,
+    "insufficient_evidence": 1
+  },
+  "pairs": [
+    [
+      "retain_original",
+      "retain_original"
+    ],
+    [
+      "insufficient_evidence",
+      "insufficient_evidence"
+    ],
+    [
+      "retain_original",
+      "retain_original"
+    ]
+  ],
+  "always_retain_accuracy": 0.6666666666666666,
+  "always_insufficient_accuracy": 0.3333333333333333,
+  "always_accept_accuracy": 0,
+  "visible_deltas_pp": [
+    -5.137464954858062,
+    2.0740624856635193,
+    -5.577021201115451
+  ],
+  "judge_deltas_pp": [
+    -6.1300266957997955,
+    0.7249377230688858,
+    -6.298523142555701
+  ]
+}

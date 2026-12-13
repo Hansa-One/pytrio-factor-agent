@@ -1,0 +1,15 @@
+{
+  "primary": 2,
+  "total": 3,
+  "base_rules": {
+    "accept_revision": 1,
+    "insufficient_evidence": 2,
+    "retain_original": 0
+  },
+  "labels": {
+    "accept_revision": 2,
+    "insufficient_evidence": 1,
+    "retain_original": 0
+  },
+  "training_steps": 0
+}

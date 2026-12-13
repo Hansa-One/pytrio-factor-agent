@@ -1,0 +1,74 @@
+{
+  "01-revision-sft-27b": {
+    "url": "https://swanlab.cn/@pescn/pytrio-factor-agent/runs/fkpy1wl6",
+    "steps": {
+      "0": {
+        "base/accuracy": 0.8333333333333334,
+        "base/mean_chosen_delta": 0.010841951935945318,
+        "base/accept_revision": 1,
+        "base/retain_original": 2,
+        "base/insufficient_evidence": 3,
+        "base/invalid": 0
+      },
+      "1": {
+        "train/loss_sum": 29.298477172851562,
+        "train/loss_mean": 0.39592536720069677,
+        "train/token_count": 74.0,
+        "optimizer/learning_rate": 1e-05,
+        "optimizer/grad_norm": 4.102173749171759,
+        "train/optimizer_updates": 1,
+        "trained/accuracy": 0.6666666666666666,
+        "trained/mean_chosen_delta": 0.010981043532328297,
+        "trained/accept_revision": 2,
+        "trained/retain_original": 2,
+        "trained/insufficient_evidence": 2,
+        "trained/invalid": 0
+      }
+    }
+  },
+  "02-self-edit-five-windows": {
+    "url": "https://swanlab.cn/@pescn/pytrio-factor-agent/runs/io92x5jc",
+    "steps": {
+      "1": {
+        "window/scorable": 1,
+        "retain/gain_pp": 0.0,
+        "replace/gain_pp": 1.4863370221973593,
+        "visible/gain_pp": 1.4863370221973593,
+        "initial/gain_pp": 1.4863370221973593,
+        "final/gain_pp": 1.4863370221973593
+      },
+      "2": {
+        "window/scorable": 1,
+        "retain/gain_pp": 0.0,
+        "replace/gain_pp": 1.7641573901505003,
+        "visible/gain_pp": 1.7641573901505003,
+        "initial/gain_pp": 1.7641573901505003,
+        "final/gain_pp": 1.7641573901505003
+      },
+      "3": {
+        "window/scorable": 1,
+        "retain/gain_pp": 0.0,
+        "replace/gain_pp": 5.334509785818353,
+        "visible/gain_pp": 5.334509785818353,
+        "initial/gain_pp": 5.334509785818353,
+        "final/gain_pp": 5.334509785818353
+      },
+      "4": {
+        "window/scorable": 0
+      },
+      "5": {
+        "window/scorable": 1,
+        "retain/gain_pp": 0.0,
+        "replace/gain_pp": -2.89125855805501,
+        "visible/gain_pp": -2.89125855805501,
+        "initial/gain_pp": 0.0,
+        "final/gain_pp": 0.0,
+        "retain/mean_gain_pp": 0.0,
+        "replace/mean_gain_pp": 1.4234364100278007,
+        "visible/mean_gain_pp": 1.4234364100278007,
+        "initial/mean_gain_pp": 2.1462510495415534,
+        "final/mean_gain_pp": 2.1462510495415534
+      }
+    }
+  }
+}
