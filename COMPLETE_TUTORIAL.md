@@ -1,4 +1,4 @@
-# 把回测工具交给 27B，它会自己改因子吗？｜PyTRIO 量化实战
+# 不到 2 块钱，能不能训练出一个会自己优化量化因子的 27B Agent？
 
 **总集篇** · [第一篇：写对公式](reproduce/alpha101_sft/README.md) · [第二篇：根据回测修改](reproduce/feedback_rl/README.md) · [第三篇：判断是否换式](PART_3_REVISION_TRAIN.md) · [下载代码与实验记录](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest)
 
