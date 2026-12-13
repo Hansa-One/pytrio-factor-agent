@@ -2,15 +2,19 @@
 
 **[读总集篇：从写公式到自主优化因子](COMPLETE_TUTORIAL.md)** · [下载完整复现包](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest) · [SwanLab 公开实验](https://swanlab.cn/@pescn/pytrio-factor-agent)
 
-给模型一条放量因子和两次回测机会。它可以改字段、换方向，也可以试完后留下原式。我们让它自己提案、自己决定，再用下一段行情检查它的选择。
+你花了一下午挑出五只股票，回测一看，还不如把钱平分给三十只。接下来，改个参数，还是换个思路？
+
+我们把光标交给了 27B。它先把公式改得更糟，又自己改了回来。还有一次，新公式明明得分更高，它却说：「证据不足。」
+
+**趁拿铁还热，先跑一遍。** [复现包](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest)不到 1 MB。普通电脑就能离线回放，模型调用费 0 元。重新训练或在线采样另计费。
 
 ![三阶段训练与验收](figures/pipeline.svg)
 
 | 从哪篇读起 | 你可以复算什么 |
 |---|---|
-| [第一篇：公式能跑，为什么还要训练？](reproduce/alpha101_sft/README.md) | 144 题里，多少错在输出格式，多少错在公式本身？ |
-| [第二篇：回测跑输了，下一条公式怎么改？](reproduce/feedback_rl/README.md) | 同一条放量因子，模型为什么一次换式、一次退回原式？ |
-| [第三篇：什么时候值得换掉原式？](PART_3_REVISION_TRAIN.md) | 模型能否胜过原式？更新前的模型会不会做出相同选择？ |
+| [第一篇：先别急着微调](reproduce/alpha101_sft/README.md) | 144 题里，多少错在输出格式，多少错在公式本身？ |
+| [第二篇：只给三次回测机会](reproduce/feedback_rl/README.md) | 同一条放量因子，模型为什么一次换式、一次退回原式？ |
+| [第三篇：分数更高，为什么没换？](PART_3_REVISION_TRAIN.md) | 模型能否胜过原式？更新前的模型会不会做出相同选择？ |
 
 ### 不用账号，先跑一次
 
