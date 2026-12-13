@@ -1,28 +1,54 @@
-# 第二篇｜从写对公式到改研究提案：用 PyTRIO 给 27B Agent 做一步多轮后训练
+# 第二篇｜回测跑输了，下一条公式怎么改？用 PyTRIO 训练多轮研究 Agent
 
-[第一篇](https://github.com/Hansa-One/pytrio-alpha101-sft/tree/v1.0.1)由人提出研究假设，模型负责把它写成公式。这一篇把下一次提案交给模型：看到回测反馈后，它会继续调窗口，还是换一种选股依据？我们先看一次模型自主做出的结构修改，再用同起点对照区分两种能力：**能按要求换方向，不等于知道什么时候该换。** 接着拆开一次真实的 PyTRIO 更新，看四条都跑输基准的轨迹怎样给模型提供学习信号。
+[总集篇：从写公式到自主优化因子](https://github.com/Hansa-One/pytrio-factor-agent/blob/main/COMPLETE_TUTORIAL.md) · [第一篇：写对公式](https://github.com/Hansa-One/pytrio-alpha101-sft#readme) · **第二篇：根据回测修改** · [第三篇：判断是否换式](https://github.com/Hansa-One/pytrio-factor-agent/blob/main/PART_3_REVISION_TRAIN.md)
 
-> **从本目录运行 `python3 replay.py`。** 回放只需 Python，不需要密钥、分词器或行情文件。步骤 1–2 在本地完成，准备数据时需要联网。所有命令都从本目录运行，不依赖上级工程。带 `--execute` 的命令会调用付费 PyTRIO 服务，执行前确认账户和预算。
+同一份 27B 权重，两次都从同一条公式开始。看到同一个负分，一次换了公式，另一次试完又退回原式。区别在哪里？
 
-**公开实验：**[一步训练指标](https://swanlab.cn/@pescn/pytrio-feedback-rl/runs/uy73dnlo) · [更新前后配对评测](https://swanlab.cn/@pescn/pytrio-feedback-rl/runs/7c3wpw2m) · [离线指标快照](results/public-swanlab.json)。两项 SwanLab 实验都是原运行的公开指标镜像，没有重新训练或采样。
+2023 年 9 月，模型自己提出按放量幅度选股。它交给回测工具的第一条消息是：
 
-## 从一个实际修改开始：成交量之外，要不要看价格？
+```json
+{"action":"evaluate","expression":"rank(volume/delay(volume,1)-1)"}
+```
 
-在 2023 年秋季的常规评测中，我们没有要求模型加价格项，也没有要求它换方向。一步 RL 后的模型（seed 101）先提出 `rank(volume/delay(volume,1)-1)`：按每只股票相对昨天的成交量增幅做截面排名。工具返回的可见期净超额是 **−2.08 个百分点**。第二轮，模型保留了成交量排名，又加了一个价格反转排名：
+工具给这条公式编号 `E1`，返回净超额 **−2.08 个百分点**，即选出的五只股票扣费后跑输了同池等权基准。下一轮，种子 101 的模型写道：
 
 ```json
 {"action":"evaluate","expression":"rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"}
 ```
 
-第一项给价格回落较多的股票较高排名，第二项给放量较多的股票较高排名。按两者的**乘积**选股，研究问题就从“谁放量最多”变成了“谁既放量、价格又回落”。这不是把一天换成五天。新因子的可见期净超额为 **+3.93 个百分点**，模型提交了 E2。
+原来的放量排名还在，左边多了一个价格反转排名。今天相对昨天跌得越多，左边的名次越高。两项相乘，模型把问题从“谁放量最多”改成了“谁既放量又回落”。提示词没有要求加价格项。
 
-同一题、同一种子下，更新前的 SFT 模型走的是另一条路：先试一日价格反转，再把回看期改成五日，最后选回 E1。[两份模型的原始动作与反馈](results/eval/trajectories.jsonl)都已归档。这一例说明更新后的模型能提出并采用结构不同的因子；两份模型的首个提案不同，它不能单独证明是这一步 RL 教会了模型转向。
+种子 104 也动了公式结构，却没有采用新式。把两份[真实轨迹](results/eval/trajectories.jsonl)并排看，就知道为什么要把**提出修改**和**接受修改**分成两个动作。
 
-### 重新做一个对照：相同起点，模型还会怎么改？
+| 同一个 E1，9 月得分 −2.08 pp | 第二次试了什么 | 9 月 E2 得分 | 模型提交 | 10–11 月提交式得分 |
+|---|---|---:|---|---:|
+| seed 101 | 放量排名 × 当日价格反转排名 | +3.93 pp | E2 | +4.10 pp |
+| seed 104 | 成交额增幅排名 × 昨日开盘至收盘收益率 | −7.34 pp | E1 | −7.65 pp |
+
+`pp` 表示百分点。模型提交时只知道 9 月的结果。因为 104 选回了原式，我们才有了同一持出期的对照：101 的修改比原式多 **11.74 pp**。这是两条公式的差距。要知道那一步训练有没有帮助，得让更新前的权重也做同一道题，见第 6 节。
+
+**只想先看一遍工具交互？** 在本仓库根目录运行 `python3 replay.py`。用总集篇复现包时先进入 `reproduce/feedback_rl/`。命令只依赖 Python 标准库，回放的是下文第 1 节的历史示例。要看开篇两次提交，直接用下面这段代码，不需要模型账号：
+
+```sh
+python3 - <<'PY'
+import json
+from pathlib import Path
+for line in Path('results/eval/trajectories.jsonl').read_text().splitlines():
+    run = json.loads(line)
+    if run['arm'] != 'trained' or run['seed'] not in (101, 104):
+        continue
+    print('seed', run['seed'])
+    for turn in run['turns']:
+        print(turn['action'], turn['observation'].get('feedback', {}).get('net_active', ''))
+    print('held out:', run['submitted_id'], run['judge']['net_active'])
+PY
+```
+
+### 把起点也固定，模型还会主动换方向吗？
 
 这次直接给两份冻结权重同一个候选 E1：`rank(delay(close,1)/close-1)`，以及同一份真实反馈：可见期净超额 **+4.94 个百分点**。每份模型只有一次新提案机会和一次提交机会。我们固定 seed 101，分别给两种指令：“自己决定深挖还是转向”，或者“尝试不同的经济机制”。第二种指令不指定字段、算子或替代公式。无效原答照录，不补采。这是推理对照，不参与训练。
 
-| 指令 | SFT 更新前 | 一步 RL 后 |
+| 指令 | 第一步 RL 之前（已做 SFT） | 一步 RL 后 |
 |---|---|---|
 | 自行决定下一项修改 | 提案轮直接提交 E1，因轮次不符被拒；提交轮仍选 E1 | 同左，没有新提案 |
 | 尝试不同经济机制 | 提出 `rank(volume/ts_mean(volume,20)-1)`，最终选回 E1 | 同左，尝试了新方向，但没有采用 |
@@ -33,15 +59,15 @@
 
 无需模型账号即可查看[事前规则](results/direction-probe-v1/plan.json)、[四组完整结果](results/direction-probe-v1/report.json)和[新提案原答](results/direction-probe-v1/switch_requested-trained.jsonl)。完成第 2 节的数据准备后，运行 `python direction_probe.py --output results/direction-probe-v1`，可在本地逐 token 核对原答、重放动作并复算选股差异。要用自己的两份冻结权重重新采样，使用新目录并显式开启付费调用：`python direction_probe.py --checkpoint work/my-train/checkpoint.json --output work/my-direction --execute`。
 
-## 1. 回放一条轨迹，再看反馈如何变成奖励
+## 1. 哪些轨迹真正参与了训练？
 
 ```sh
 python3 replay.py
 ```
 
-这条命令逐行显示[第一篇 SFT 权重产生的历史轨迹](archive/turns.jsonl)。当时的协议允许六次尝试，模型试了三次，提交 E2。它适合用来检查安装和回放，但不能直接拿来训练新策略：归档里的 token 概率来自当时的 sampler，新训练必须从本轮初始 sampler 重新采样。
+这条命令逐行显示[第一篇 SFT 权重的历史示例](archive/turns.jsonl)：旧协议最多试六次，模型实际试了三次，提交 E2。它适合检查回放。开篇的 101、104 则来自**更新后的评测**。这两类记录都没有参与本轮梯度计算。
 
-下面看**实际产生梯度**的轨迹：[训练记录](results/train/trajectories.jsonl)首行，seed 17，起点为第一篇 SFT 第 18 步。这一条确实只改了回看天数。用它来读清奖励归属，比用它证明“模型会换方向”更合适。
+真正用于训练的是[这四条新采的轨迹](results/train/trajectories.jsonl)。我们从第一篇第 18 步的权重出发，用本轮初始 sampler 采样，保留它生成每个动作时的 logprob。看首行的 seed 17。这一次模型只改了天数，恰好能用来追踪一个问题：它在第三次试验里拿到了正分，为什么训练器最后给的奖励却是负的？
 
 | 轮次 | 模型写了什么 | 本地返回什么 | 哪部分进入策略损失？ |
 |---|---|---|---|
@@ -85,9 +111,22 @@ python -m pytest -q tests
 | [train.py](train.py) | 采集同题四条轨迹，计算结果奖励和组内优势，最多执行一次优化器更新，并在 SwanLab 留档 |
 | [evaluate.py](evaluate.py) | 在 2023 任务上比较同一次运行保存的初始与最终 sampler，记录动作、收益及无效提交 |
 
-每轮只有两种合法请求：`evaluate(expression)` 和 `submit(id)`。模型写裸 JSON，工具打分。无效动作和重复动作各消耗一次尝试。有效提交后，裁判返回小数形式的净主动收益 `net_active`，奖励为 `clip(net_active, −0.5, +0.5)`。没有有效提交，奖励为 −1；已经提交但裁判无法估值，则中止，不把缺失值当作亏损。输出长度、调用次数、可见期最高分都不直接计奖。
+每条轨迹最多试三次 `evaluate`，无效或重复的动作也各占一次。模型可以提前 `submit`，第三次尝试用完后只剩提交机会。提交必须引用工具已经发出的 ID。模型能读到 `net_active`、覆盖率、换手等汇总反馈，看不到裁判期成绩，也看不到每周明细。
 
-**四条轨迹都亏，为什么还能更新？** 同一个初始 sampler 在四个独立会话里做同一道题，实际奖励是 `−0.03678、−0.06724、−0.01253、−0.03678`，均值为 `−0.03833`。每条轨迹的优势按 `Aᵢ = rᵢ − 组内平均奖励` 计算。第 1 条跑输市场基准，却好于组内均值，所以优势是 `+0.00155`；第 2 条是 `−0.02890`；第 3 条最接近基准，优势为 `+0.02580`。正优势表示“比同组其他尝试好”，不是“这条策略赚了钱”。[查看未舍入的奖励与优势](results/train/group.json)。
+有效提交的奖励是 `clip(net_active, −0.5, +0.5)`，这里取的是**裁判期**净超额，以小数表示。没有有效提交，奖励为 −1。已经提交但裁判无法估值，则中止更新，不把缺失值当作亏损。写得长、调用得多、可见期分数高，都没有额外奖励。
+
+### 四条轨迹都跑输基准，怎样给模型学习信号？
+
+同一个初始 sampler 在四个独立会话里做同一道题。每条轨迹只有一个最终奖励。把它减去四条奖励的均值 `−0.03833`，就得到组内优势。下面用[原始奖励](results/train/group.json)计算，再把结果保留五位小数。
+
+| seed | 提交后的奖励 | 组内优势 |
+|---|---:|---:|
+| 17 | −0.03678 | +0.00155 |
+| 18 | −0.06724 | −0.02890 |
+| 19 | −0.01253 | +0.02580 |
+| 20 | −0.03678 | +0.00155 |
+
+seed 17 在可见期拿了正分，换到裁判期拿了负奖励，在同组里又得到正优势。三个符号都对：它分别在和**可见期基准、裁判期基准、同组其他尝试**比较。正优势不代表组合赚钱。
 
 **损失只作用于模型生成的动作。** Seed 17 四轮一共采样 72 个 token，它们共享这条轨迹的优势。工具回包要保留在上下文里，否则模型看不到上一次尝试的结果；但回包不是模型写的，不该因最终成败受到奖惩。[掩码实现](rollout.py)保留真实采样 token 和旧策略 logprob，只在序列末尾追加工具观察与下一轮模板边界。训练数组右移一次：`input_ids = tokens[:-1]`，位置 `i` 预测 `tokens[i+1]`。若目标是工具或提示 token，就把该位置的目标、旧 logprob 和优势置零。
 
@@ -145,7 +184,9 @@ python evaluate.py --run work/my-train --seeds 101 --execute --output work/my-pa
 
 两个正净主动收益样本（seed 101、102）提交的是**同一个公式**：`rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)`，不能算作两个独立发现。每条轨迹都至少评估了两次，确实经历了提案、反馈和提交；但四个种子看到的是同一段行情。这个结果描述了一次更新后的行为变化，不能证明模型能稳定盈利，也不能单凭收益差断定它更会利用反馈。
 
-**归档与核验。** [训练汇总](results/train/report.json)、[配对报告](results/eval/report.json)和[逐题最终公式](results/replay.json)都可直接查阅。[SwanLab 公开训练指标](https://swanlab.cn/@pescn/pytrio-feedback-rl/runs/uy73dnlo)与[公开配对指标](https://swanlab.cn/@pescn/pytrio-feedback-rl/runs/7c3wpw2m)无需原私有项目权限。首次使用旧恢复 API 时，服务端在训练开始前拒绝了请求，更新次数为零。正式运行完成后，我们通过独立 API 读回指标：云端状态为 `FINISHED`，训练指标与确认步数均和本地一致，没有为核验再更新一次。归档保留了当时的源码指纹；当前脚本已补齐事后读回所需的导入。
+**为什么这里是 +3.61 pp，开篇却是 +11.74 pp？** 开篇固定更新后的权重，比较同一段行情里的两条公式。这里比较两份权重，各自从头研究，连第一个提案也可能不同，再算四个种子的平均差。两个数字不能相加。
+
+[训练汇总](results/train/report.json) · [配对报告](results/eval/report.json) · [逐题最终公式](results/replay.json) · [SwanLab 训练](https://swanlab.cn/@pescn/pytrio-feedback-rl/runs/uy73dnlo) · [SwanLab 配对评测](https://swanlab.cn/@pescn/pytrio-feedback-rl/runs/7c3wpw2m) · [离线指标](results/public-swanlab.json)。公开指标来自同一次运行。早期用旧 API 恢复权重的请求在训练前被拒，更新数为零。正式运行的云端状态为 `FINISHED`，读回指标与本地记录一致。
 
 ## 扩展阅读 A｜三窗复评：两窗改善，一窗回落
 
@@ -168,8 +209,10 @@ python evaluate.py --run work/my-train --seeds 101 --execute --output work/my-pa
 
 三个公开窗口里，A 在持出期两胜一负，平均比 B 高 1.52 个百分点，但 A 自身的平均净超额仍为 −0.56 个百分点。[三窗原始汇总](results/feedback30/summary.json)。这里比较的是同一模型在单一种子下如何使用反馈；要看训练本身的效果，回到第 6 节的更新前后对照。
 
-## 复现目标：从反馈追踪到一次更新
+## 下一步：让模型决定要不要换掉原式
 
-验收这篇教程时，你应该能回答三个具体问题：模型看到哪条反馈后改了公式？同题四条轨迹分别拿到什么奖励，为什么优势有正有负？你加载的两个 sampler，是不是来自同一次运行的更新前后？把原始动作、组内奖励、确认步数和持出成绩逐项对上，就完成了这次 PyTRIO 多轮工具后训练。
+开篇的 seed 101 选了 E2，104 选回 E1。两次都采用了 9 月分数更高的版本。如果一条改式总分更高，却只在六周中的两周占优，你还会换吗？
 
-**如果下一步要训练“何时换方向”，就要换验收题。** 从相同的研究历史分叉，既保留继续深挖的路径，也保留试过新方向后选回原候选的路径。到未见过的反馈情境里，不给转向指令，让模型自己决定；分别记录研究假设有没有变、选中的股票有没有变、模型最后采用了哪个方向。别因为多用了一个字段或公式写得更长就给奖励。本篇的一步更新只按最终提交的裁判成绩计奖，没有显式教模型识别转向时机。
+[第三篇](https://github.com/Hansa-One/pytrio-factor-agent/blob/main/PART_3_REVISION_TRAIN.md)从这里的放量因子重新出发。模型每窗可以改两次，再看两份分周结果，决定接受、保留或暂不判断。我们也把同一对候选交给更新前的权重，检查它会不会选得不一样。
+
+[读总集篇：三次训练怎样接起来](https://github.com/Hansa-One/pytrio-factor-agent/blob/main/COMPLETE_TUTORIAL.md) · [下载完整复现包](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest)
