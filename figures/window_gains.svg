@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="chart-title chart-desc" xml:lang="zh-CN">
+<title id="chart-title">三次换式，一次没换，还有一窗没出题</title>
+<desc id="chart-desc">横轴为改式相对原式的持出增量（百分点）。右侧只记模型实际换式后获得的增量。</desc>
+<metadata>[{&quot;path&quot;: &quot;../../examples/self-edit-v1/report.json&quot;, &quot;sha256&quot;: &quot;c22bcc2b55323f9c1685618af69b4aad7a48a03e4764a3f7bfb34b239dd0fa9a&quot;}]</metadata>
+<style>text{font-family:sans-serif;font-variant-numeric:tabular-nums}.tick{fill:#60717b;font-size:17px}.note{fill:#60717b;font-size:17px}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="800.00" fill="#fffefa"><title></title></rect>
+<line x1="64.00" y1="40.00" x2="108.00" y2="40.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<text x="64.00" y="88.00" font-size="34" font-weight="700" fill="#22333d" text-anchor="start" class="">三次换式，一次没换，还有一窗没出题</text>
+<text x="1136.00" y="49.00" font-size="20" font-weight="700" fill="#137e87" text-anchor="end" class="">03   /   EVAL</text>
+<text x="64.00" y="132.00" font-size="23" font-weight="400" fill="#60717b" text-anchor="start" class="">横轴为改式相对原式的持出增量（百分点）。右侧只记模型实际换式后获得的增量。</text>
+<text x="64.00" y="200.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="start" class="">持出月</text>
+<text x="934.00" y="200.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">动作</text>
+<text x="1077.00" y="200.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">实际 / pp</text>
+<line x1="232.00" y1="224.00" x2="232.00" y2="608.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="232.00" y="643.00" font-size="20" font-weight="600" fill="#60717b" text-anchor="middle" class="">-3</text>
+<line x1="430.00" y1="224.00" x2="430.00" y2="608.00" stroke="#60717b" stroke-width="2" stroke-dasharray=""/>
+<text x="430.00" y="643.00" font-size="20" font-weight="600" fill="#60717b" text-anchor="middle" class="">0</text>
+<line x1="628.00" y1="224.00" x2="628.00" y2="608.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="628.00" y="643.00" font-size="20" font-weight="600" fill="#60717b" text-anchor="middle" class="">3</text>
+<line x1="826.00" y1="224.00" x2="826.00" y2="608.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="826.00" y="643.00" font-size="20" font-weight="600" fill="#60717b" text-anchor="middle" class="">6</text>
+<text x="64.00" y="270.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">2025-04</text>
+<rect x="430.00" y="247.00" width="98.10" height="30.00" fill="#137e87"><title></title></rect>
+<text x="538.10" y="269.00" font-size="21" font-weight="600" fill="#137e87" text-anchor="start" class="">+1.49</text>
+<text x="934.00" y="270.00" font-size="22" font-weight="600" fill="#137e87" text-anchor="middle" class="">接受</text>
+<text x="1077.00" y="270.00" font-size="23" font-weight="600" fill="#22333d" text-anchor="middle" class="">+1.486</text>
+<text x="64.00" y="346.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">2025-07</text>
+<rect x="430.00" y="323.00" width="116.43" height="30.00" fill="#137e87"><title></title></rect>
+<text x="556.43" y="345.00" font-size="21" font-weight="600" fill="#137e87" text-anchor="start" class="">+1.76</text>
+<text x="934.00" y="346.00" font-size="22" font-weight="600" fill="#137e87" text-anchor="middle" class="">接受</text>
+<text x="1077.00" y="346.00" font-size="23" font-weight="600" fill="#22333d" text-anchor="middle" class="">+1.764</text>
+<text x="64.00" y="422.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">2025-10</text>
+<rect x="430.00" y="399.00" width="352.08" height="30.00" fill="#137e87"><title></title></rect>
+<text x="792.08" y="421.00" font-size="21" font-weight="600" fill="#137e87" text-anchor="start" class="">+5.33</text>
+<text x="934.00" y="422.00" font-size="22" font-weight="600" fill="#137e87" text-anchor="middle" class="">接受</text>
+<text x="1077.00" y="422.00" font-size="23" font-weight="600" fill="#22333d" text-anchor="middle" class="">+5.335</text>
+<text x="64.00" y="498.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">2026-01</text>
+<rect x="213.00" y="466.00" width="923.00" height="48.00" fill="#edf1f6"><title></title></rect>
+<text x="674.00" y="497.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">反馈期缺少有效开盘估值，未提案，不计入平均值</text>
+<text x="64.00" y="574.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">2026-04</text>
+<rect x="239.18" y="551.00" width="190.82" height="30.00" fill="#a56b25"><title></title></rect>
+<text x="440.00" y="573.00" font-size="21" font-weight="600" fill="#a56b25" text-anchor="start" class="">−2.89</text>
+<text x="934.00" y="574.00" font-size="22" font-weight="600" fill="#a56b25" text-anchor="middle" class="">暂不换</text>
+<text x="1077.00" y="574.00" font-size="23" font-weight="600" fill="#22333d" text-anchor="middle" class="">0.000</text>
+<line x1="64.00" y1="675.00" x2="1136.00" y2="675.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="64.00" y="719.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">橙条表示如果换式会损失多少。2026 年 4 月模型沿用原式，因此相对原式的实际增量为零。</text>
+<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：examples/self-edit-v1/report.json</text>
+</svg>

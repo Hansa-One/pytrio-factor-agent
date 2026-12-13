@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="chart-title chart-desc" xml:lang="zh-CN">
+<title id="chart-title">持出期用来标注，不放进模型提示</title>
+<desc id="chart-desc">两条公式共享股票池、成本和时间边界。模型输入与标签分开构造，避免把答案写进提示。</desc>
+<metadata>[{&quot;path&quot;: &quot;../../corpora/revision-accept-v1/manifest.json&quot;, &quot;sha256&quot;: &quot;f888a3e1ec2b5d7512489c8ba8aca6d53246c75aba2b48cf7322bdfcc3e7ed8d&quot;}]</metadata>
+<style>text{font-family:sans-serif;font-variant-numeric:tabular-nums}.tick{fill:#60717b;font-size:17px}.note{fill:#60717b;font-size:17px}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="800.00" fill="#fffefa"><title></title></rect>
+<line x1="64.00" y1="40.00" x2="108.00" y2="40.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<text x="64.00" y="88.00" font-size="34" font-weight="700" fill="#22333d" text-anchor="start" class="">持出期用来标注，不放进模型提示</text>
+<text x="1136.00" y="49.00" font-size="20" font-weight="700" fill="#137e87" text-anchor="end" class="">03   /   TRAIN</text>
+<text x="64.00" y="132.00" font-size="23" font-weight="400" fill="#60717b" text-anchor="start" class="">两条公式共享股票池、成本和时间边界。模型输入与标签分开构造，避免把答案写进提示。</text>
+<text x="64.00" y="211.00" font-size="24" font-weight="700" fill="#59718d" text-anchor="start" class="">模型可见</text>
+<rect x="64.00" y="236.00" width="289.00" height="108.00" fill="#edf1f6"><title></title></rect>
+<rect x="64.00" y="236.00" width="5.00" height="108.00" fill="#59718d"><title></title></rect>
+<text x="208.50" y="279.00" font-size="25" font-weight="700" fill="#59718d" text-anchor="middle" class="">F0 与 F1</text>
+<text x="208.50" y="317.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">可见期回测</text>
+<rect x="437.00" y="236.00" width="312.00" height="108.00" fill="#edf1f6"><title></title></rect>
+<rect x="437.00" y="236.00" width="5.00" height="108.00" fill="#59718d"><title></title></rect>
+<text x="593.00" y="279.00" font-size="25" font-weight="700" fill="#59718d" text-anchor="middle" class="">构造提示</text>
+<text x="593.00" y="317.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">公式、周表现、换手与覆盖率</text>
+<line x1="353.00" y1="290.00" x2="432.00" y2="290.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<line x1="432.00" y1="290.00" x2="420.00" y2="297.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<line x1="432.00" y1="290.00" x2="420.00" y2="283.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<text x="64.00" y="421.00" font-size="24" font-weight="700" fill="#a56b25" text-anchor="start" class="">只用于历史标注</text>
+<rect x="64.00" y="446.00" width="289.00" height="108.00" fill="#fff0db"><title></title></rect>
+<rect x="64.00" y="446.00" width="5.00" height="108.00" fill="#a56b25"><title></title></rect>
+<text x="208.50" y="489.00" font-size="25" font-weight="700" fill="#a56b25" text-anchor="middle" class="">锁定 F0 与 F1</text>
+<text x="208.50" y="527.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">持出期分别评分</text>
+<rect x="437.00" y="446.00" width="312.00" height="108.00" fill="#fff0db"><title></title></rect>
+<rect x="437.00" y="446.00" width="5.00" height="108.00" fill="#a56b25"><title></title></rect>
+<text x="593.00" y="489.00" font-size="25" font-weight="700" fill="#a56b25" text-anchor="middle" class="">构造答案</text>
+<text x="593.00" y="527.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">按 ±1 pp 门槛分为三类</text>
+<line x1="353.00" y1="500.00" x2="432.00" y2="500.00" stroke="#a56b25" stroke-width="3" stroke-dasharray=""/>
+<line x1="432.00" y1="500.00" x2="420.00" y2="507.00" stroke="#a56b25" stroke-width="3" stroke-dasharray=""/>
+<line x1="432.00" y1="500.00" x2="420.00" y2="493.00" stroke="#a56b25" stroke-width="3" stroke-dasharray=""/>
+<rect x="846.00" y="341.00" width="290.00" height="108.00" fill="#e5f3f1"><title></title></rect>
+<rect x="846.00" y="341.00" width="5.00" height="108.00" fill="#137e87"><title></title></rect>
+<text x="991.00" y="384.00" font-size="25" font-weight="700" fill="#137e87" text-anchor="middle" class="">一次监督更新</text>
+<text x="991.00" y="422.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">只监督动作 JSON 与 EOS</text>
+<line x1="749.00" y1="290.00" x2="990.00" y2="290.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<line x1="990.00" y1="290.00" x2="990.00" y2="336.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<line x1="990.00" y1="336.00" x2="983.00" y2="324.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<line x1="990.00" y1="336.00" x2="997.00" y2="324.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<line x1="749.00" y1="500.00" x2="990.00" y2="500.00" stroke="#a56b25" stroke-width="3" stroke-dasharray=""/>
+<line x1="990.00" y1="500.00" x2="990.00" y2="454.00" stroke="#a56b25" stroke-width="3" stroke-dasharray=""/>
+<line x1="990.00" y1="454.00" x2="997.00" y2="466.00" stroke="#a56b25" stroke-width="3" stroke-dasharray=""/>
+<line x1="990.00" y1="454.00" x2="983.00" y2="466.00" stroke="#a56b25" stroke-width="3" stroke-dasharray=""/>
+<text x="600.00" y="619.00" font-size="23" font-weight="600" fill="#22333d" text-anchor="middle" class="">推理时只走上面一条路径：模型先决定是否换式，锁定之后再开持出期。</text>
+<line x1="64.00" y1="675.00" x2="1136.00" y2="675.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="64.00" y="719.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">“证据不足”和“保留原式”是两种训练标签，执行时都继续使用 F0。</text>
+<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：corpora/revision-accept-v1/manifest.json</text>
+</svg>

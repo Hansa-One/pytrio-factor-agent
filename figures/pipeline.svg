@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="chart-title chart-desc" xml:lang="zh-CN">
+<title id="chart-title">一份 27B 权重，接力训练三次</title>
+<desc id="chart-desc">上排是训练过程，下排是各阶段的验收。横向传递完整训练状态，向下导出推理权重。</desc>
+<metadata>[{&quot;path&quot;: &quot;examples/alpha-sft-27b-e1-run/config.json&quot;, &quot;sha256&quot;: &quot;62812a7b6c8b6dd8b285dc93fcdb1d04e51aca3c3ada91459906ed4e0ca5d5a2&quot;}, {&quot;path&quot;: &quot;../feedback_rl/results/train/group.json&quot;, &quot;sha256&quot;: &quot;8afd6ef40f11cb3d3d22ad7adf34935b6eab9cc64f5ef5057ced128568c42ece&quot;}, {&quot;path&quot;: &quot;../../examples/revision-accept-27b-step1/report.json&quot;, &quot;sha256&quot;: &quot;40c17f3d72e91ce70182bd5d521d61eea6cc11214d3861ec34ea5f5e04e6ce55&quot;}]</metadata>
+<style>text{font-family:sans-serif;font-variant-numeric:tabular-nums}.tick{fill:#60717b;font-size:17px}.note{fill:#60717b;font-size:17px}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="800.00" fill="#fffefa"><title></title></rect>
+<line x1="64.00" y1="40.00" x2="108.00" y2="40.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<text x="64.00" y="88.00" font-size="34" font-weight="700" fill="#22333d" text-anchor="start" class="">一份 27B 权重，接力训练三次</text>
+<text x="1136.00" y="49.00" font-size="20" font-weight="700" fill="#137e87" text-anchor="end" class="">00   /   PIPELINE</text>
+<text x="64.00" y="132.00" font-size="23" font-weight="400" fill="#60717b" text-anchor="start" class="">上排是训练过程，下排是各阶段的验收。横向传递完整训练状态，向下导出推理权重。</text>
+<text x="64.00" y="218.00" font-size="27" font-weight="700" fill="#22333d" text-anchor="start" class="">01   写公式</text>
+<rect x="64.00" y="251.00" width="306.00" height="108.00" fill="#e5f3f1"><title></title></rect>
+<rect x="64.00" y="251.00" width="5.00" height="108.00" fill="#137e87"><title></title></rect>
+<text x="217.00" y="294.00" font-size="25" font-weight="700" fill="#137e87" text-anchor="middle" class="">监督微调  ·  18 步</text>
+<text x="217.00" y="332.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">中文意图 → 公式 JSON</text>
+<text x="408.00" y="286.00" font-size="18" font-weight="600" fill="#137e87" text-anchor="middle" class="">state</text>
+<line x1="370.00" y1="307.00" x2="442.00" y2="307.00" stroke="#137e87" stroke-width="3" stroke-dasharray=""/>
+<line x1="442.00" y1="307.00" x2="430.00" y2="314.00" stroke="#137e87" stroke-width="3" stroke-dasharray=""/>
+<line x1="442.00" y1="307.00" x2="430.00" y2="300.00" stroke="#137e87" stroke-width="3" stroke-dasharray=""/>
+<line x1="217.00" y1="359.00" x2="217.00" y2="497.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<line x1="217.00" y1="497.00" x2="210.00" y2="485.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<line x1="217.00" y1="497.00" x2="224.00" y2="485.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<text x="233.00" y="435.00" font-size="20" font-weight="400" fill="#59718d" text-anchor="start" class="">sampler</text>
+<rect x="64.00" y="502.00" width="306.00" height="108.00" fill="#edf1f6"><title></title></rect>
+<rect x="64.00" y="502.00" width="5.00" height="108.00" fill="#59718d"><title></title></rect>
+<text x="217.00" y="545.00" font-size="25" font-weight="700" fill="#59718d" text-anchor="middle" class="">144 道组合题</text>
+<text x="217.00" y="583.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">比较公式数值与缺失位置</text>
+<text x="447.00" y="218.00" font-size="27" font-weight="700" fill="#22333d" text-anchor="start" class="">02   改假设</text>
+<rect x="447.00" y="251.00" width="306.00" height="108.00" fill="#e5f3f1"><title></title></rect>
+<rect x="447.00" y="251.00" width="5.00" height="108.00" fill="#137e87"><title></title></rect>
+<text x="600.00" y="294.00" font-size="25" font-weight="700" fill="#137e87" text-anchor="middle" class="">策略更新  ·  1 步</text>
+<text x="600.00" y="332.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">同题四条轨迹 → 组内优势</text>
+<text x="791.00" y="286.00" font-size="18" font-weight="600" fill="#137e87" text-anchor="middle" class="">state</text>
+<line x1="753.00" y1="307.00" x2="825.00" y2="307.00" stroke="#137e87" stroke-width="3" stroke-dasharray=""/>
+<line x1="825.00" y1="307.00" x2="813.00" y2="314.00" stroke="#137e87" stroke-width="3" stroke-dasharray=""/>
+<line x1="825.00" y1="307.00" x2="813.00" y2="300.00" stroke="#137e87" stroke-width="3" stroke-dasharray=""/>
+<line x1="600.00" y1="359.00" x2="600.00" y2="497.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<line x1="600.00" y1="497.00" x2="593.00" y2="485.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<line x1="600.00" y1="497.00" x2="607.00" y2="485.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<text x="616.00" y="435.00" font-size="20" font-weight="400" fill="#59718d" text-anchor="start" class="">sampler</text>
+<rect x="447.00" y="502.00" width="306.00" height="108.00" fill="#edf1f6"><title></title></rect>
+<rect x="447.00" y="502.00" width="5.00" height="108.00" fill="#59718d"><title></title></rect>
+<text x="600.00" y="545.00" font-size="25" font-weight="700" fill="#59718d" text-anchor="middle" class="">同题配对评测</text>
+<text x="600.00" y="583.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">检查动作与提交后的成绩</text>
+<text x="830.00" y="218.00" font-size="27" font-weight="700" fill="#22333d" text-anchor="start" class="">03   做取舍</text>
+<rect x="830.00" y="251.00" width="306.00" height="108.00" fill="#e5f3f1"><title></title></rect>
+<rect x="830.00" y="251.00" width="5.00" height="108.00" fill="#137e87"><title></title></rect>
+<text x="983.00" y="294.00" font-size="25" font-weight="700" fill="#137e87" text-anchor="middle" class="">监督微调  ·  1 步</text>
+<text x="983.00" y="332.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">原式与改式 → 三种动作</text>
+<line x1="983.00" y1="359.00" x2="983.00" y2="497.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<line x1="983.00" y1="497.00" x2="976.00" y2="485.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<line x1="983.00" y1="497.00" x2="990.00" y2="485.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
+<text x="999.00" y="435.00" font-size="20" font-weight="400" fill="#59718d" text-anchor="start" class="">sampler</text>
+<rect x="830.00" y="502.00" width="306.00" height="108.00" fill="#edf1f6"><title></title></rect>
+<rect x="830.00" y="502.00" width="5.00" height="108.00" fill="#59718d"><title></title></rect>
+<text x="983.00" y="545.00" font-size="25" font-weight="700" fill="#59718d" text-anchor="middle" class="">固定候选 + 自主提案</text>
+<text x="983.00" y="583.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">检查选择和相对原式增量</text>
+<line x1="64.00" y1="675.00" x2="1136.00" y2="675.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="64.00" y="719.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">继续训练用 state；让模型回答问题用 sampler。第二、三篇恢复权重时都重新初始化优化器。</text>
+<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：config.json   /   group.json   /   report.json</text>
+</svg>

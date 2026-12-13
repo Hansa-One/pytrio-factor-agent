@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="chart-title chart-desc" xml:lang="zh-CN">
+<title id="chart-title">整窗领先，六周里却只赢了两周</title>
+<desc id="chart-desc">2026 年 2–3 月，按周计算改式减原式的净超额（百分点）。这里只用做决定时看得到的数据。</desc>
+<metadata>[{&quot;path&quot;: &quot;../../examples/self-edit-v1/report.json&quot;, &quot;sha256&quot;: &quot;c22bcc2b55323f9c1685618af69b4aad7a48a03e4764a3f7bfb34b239dd0fa9a&quot;}]</metadata>
+<style>text{font-family:sans-serif;font-variant-numeric:tabular-nums}.tick{fill:#60717b;font-size:17px}.note{fill:#60717b;font-size:17px}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="800.00" fill="#fffefa"><title></title></rect>
+<line x1="64.00" y1="40.00" x2="108.00" y2="40.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<text x="64.00" y="88.00" font-size="34" font-weight="700" fill="#22333d" text-anchor="start" class="">整窗领先，六周里却只赢了两周</text>
+<text x="1136.00" y="49.00" font-size="20" font-weight="700" fill="#137e87" text-anchor="end" class="">03   /   EVAL</text>
+<text x="64.00" y="132.00" font-size="23" font-weight="400" fill="#60717b" text-anchor="start" class="">2026 年 2–3 月，按周计算改式减原式的净超额（百分点）。这里只用做决定时看得到的数据。</text>
+<line x1="122.00" y1="576.00" x2="1136.00" y2="576.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="100.00" y="584.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="end" class="">-4</text>
+<line x1="122.00" y1="460.00" x2="1136.00" y2="460.00" stroke="#22333d" stroke-width="2" stroke-dasharray=""/>
+<text x="100.00" y="468.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="end" class="">0</text>
+<line x1="122.00" y1="344.00" x2="1136.00" y2="344.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="100.00" y="352.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="end" class="">4</text>
+<line x1="122.00" y1="228.00" x2="1136.00" y2="228.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="100.00" y="236.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="end" class="">8</text>
+<rect x="160.00" y="460.00" width="88.00" height="113.72" fill="#a56b25"><title></title></rect>
+<text x="204.00" y="605.72" font-size="23" font-weight="600" fill="#a56b25" text-anchor="middle" class="">−3.92</text>
+<text x="204.00" y="646.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">第 1 周</text>
+<rect x="330.00" y="216.39" width="88.00" height="243.61" fill="#137e87"><title></title></rect>
+<text x="374.00" y="202.39" font-size="23" font-weight="600" fill="#137e87" text-anchor="middle" class="">+8.40</text>
+<text x="374.00" y="646.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">第 2 周</text>
+<rect x="500.00" y="384.87" width="88.00" height="75.13" fill="#137e87"><title></title></rect>
+<text x="544.00" y="370.87" font-size="23" font-weight="600" fill="#137e87" text-anchor="middle" class="">+2.59</text>
+<text x="544.00" y="646.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">第 3 周</text>
+<rect x="670.00" y="460.00" width="88.00" height="5.70" fill="#a56b25"><title></title></rect>
+<text x="714.00" y="497.70" font-size="23" font-weight="600" fill="#a56b25" text-anchor="middle" class="">−0.20</text>
+<text x="714.00" y="646.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">第 4 周</text>
+<rect x="840.00" y="460.00" width="88.00" height="8.18" fill="#a56b25"><title></title></rect>
+<text x="884.00" y="500.18" font-size="23" font-weight="600" fill="#a56b25" text-anchor="middle" class="">−0.28</text>
+<text x="884.00" y="646.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">第 5 周</text>
+<rect x="1010.00" y="460.00" width="88.00" height="94.38" fill="#a56b25"><title></title></rect>
+<text x="1054.00" y="586.38" font-size="23" font-weight="600" fill="#a56b25" text-anchor="middle" class="">−3.25</text>
+<text x="1054.00" y="646.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">第 6 周</text>
+<line x1="64.00" y1="675.00" x2="1136.00" y2="675.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="64.00" y="719.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">整窗成绩要先分别复合两条策略的周收益再相减。不能直接把六根柱子的高度相加。</text>
+<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：examples/self-edit-v1/report.json</text>
+</svg>

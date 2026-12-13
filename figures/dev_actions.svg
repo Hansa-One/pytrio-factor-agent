@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="chart-title chart-desc" xml:lang="zh-CN">
+<title id="chart-title">六道开发题，只有一题改了答案</title>
+<desc id="chart-desc">裁判标签取决于持出期改式增量。与标签不符的回答用橙色标出，保留与证据不足都沿用原式。</desc>
+<metadata>[{&quot;path&quot;: &quot;../../examples/revision-accept-27b-step1/paired.jsonl&quot;, &quot;sha256&quot;: &quot;2c1fbd6ccc98419b1915c469ff5c23f8685a4d71a3831f06d109c753794b9a55&quot;}]</metadata>
+<style>text{font-family:sans-serif;font-variant-numeric:tabular-nums}.tick{fill:#60717b;font-size:17px}.note{fill:#60717b;font-size:17px}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="800.00" fill="#fffefa"><title></title></rect>
+<line x1="64.00" y1="40.00" x2="108.00" y2="40.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<text x="64.00" y="88.00" font-size="34" font-weight="700" fill="#22333d" text-anchor="start" class="">六道开发题，只有一题改了答案</text>
+<text x="1136.00" y="49.00" font-size="20" font-weight="700" fill="#137e87" text-anchor="end" class="">03   /   SFT</text>
+<text x="64.00" y="132.00" font-size="23" font-weight="400" fill="#60717b" text-anchor="start" class="">裁判标签取决于持出期改式增量。与标签不符的回答用橙色标出，保留与证据不足都沿用原式。</text>
+<text x="162.00" y="194.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">题号</text>
+<text x="385.00" y="194.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">增量 / pp</text>
+<text x="592.00" y="194.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">裁判标签</text>
+<text x="818.00" y="194.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">更新前</text>
+<text x="1040.00" y="194.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">更新后</text>
+<text x="64.00" y="250.00" font-size="21" font-weight="400" fill="#22333d" text-anchor="start" class="">r2022</text>
+<text x="385.00" y="250.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="middle" class="">+6.505</text>
+<text x="592.00" y="250.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="middle" class="">接受</text>
+<rect x="725.00" y="218.00" width="186.00" height="48.00" fill="#e5f3f1"><title></title></rect>
+<text x="818.00" y="250.00" font-size="22" font-weight="600" fill="#137e87" text-anchor="middle" class="">接受</text>
+<rect x="947.00" y="218.00" width="186.00" height="48.00" fill="#e5f3f1"><title></title></rect>
+<text x="1040.00" y="250.00" font-size="22" font-weight="600" fill="#137e87" text-anchor="middle" class="">接受</text>
+<text x="64.00" y="314.00" font-size="21" font-weight="400" fill="#22333d" text-anchor="start" class="">r2023</text>
+<text x="385.00" y="314.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="middle" class="">+0.083</text>
+<text x="592.00" y="314.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="middle" class="">证据不足</text>
+<rect x="725.00" y="282.00" width="186.00" height="48.00" fill="#e5f3f1"><title></title></rect>
+<text x="818.00" y="314.00" font-size="22" font-weight="600" fill="#137e87" text-anchor="middle" class="">证据不足</text>
+<rect x="947.00" y="282.00" width="186.00" height="48.00" fill="#fff0db"><title></title></rect>
+<text x="1040.00" y="314.00" font-size="22" font-weight="600" fill="#a56b25" text-anchor="middle" class="">接受</text>
+<text x="64.00" y="378.00" font-size="21" font-weight="400" fill="#22333d" text-anchor="start" class="">r2024</text>
+<text x="385.00" y="378.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="middle" class="">+2.940</text>
+<text x="592.00" y="378.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="middle" class="">接受</text>
+<rect x="725.00" y="346.00" width="186.00" height="48.00" fill="#fff0db"><title></title></rect>
+<text x="818.00" y="378.00" font-size="22" font-weight="600" fill="#a56b25" text-anchor="middle" class="">证据不足</text>
+<rect x="947.00" y="346.00" width="186.00" height="48.00" fill="#fff0db"><title></title></rect>
+<text x="1040.00" y="378.00" font-size="22" font-weight="600" fill="#a56b25" text-anchor="middle" class="">证据不足</text>
+<text x="64.00" y="442.00" font-size="21" font-weight="400" fill="#22333d" text-anchor="start" class="">r2022-E1-E3</text>
+<text x="385.00" y="442.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="middle" class="">−6.130</text>
+<text x="592.00" y="442.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="middle" class="">保留</text>
+<rect x="725.00" y="410.00" width="186.00" height="48.00" fill="#e5f3f1"><title></title></rect>
+<text x="818.00" y="442.00" font-size="22" font-weight="600" fill="#137e87" text-anchor="middle" class="">保留</text>
+<rect x="947.00" y="410.00" width="186.00" height="48.00" fill="#e5f3f1"><title></title></rect>
+<text x="1040.00" y="442.00" font-size="22" font-weight="600" fill="#137e87" text-anchor="middle" class="">保留</text>
+<text x="64.00" y="506.00" font-size="21" font-weight="400" fill="#22333d" text-anchor="start" class="">r2023-E1-E2</text>
+<text x="385.00" y="506.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="middle" class="">+0.725</text>
+<text x="592.00" y="506.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="middle" class="">证据不足</text>
+<rect x="725.00" y="474.00" width="186.00" height="48.00" fill="#e5f3f1"><title></title></rect>
+<text x="818.00" y="506.00" font-size="22" font-weight="600" fill="#137e87" text-anchor="middle" class="">证据不足</text>
+<rect x="947.00" y="474.00" width="186.00" height="48.00" fill="#e5f3f1"><title></title></rect>
+<text x="1040.00" y="506.00" font-size="22" font-weight="600" fill="#137e87" text-anchor="middle" class="">证据不足</text>
+<text x="64.00" y="570.00" font-size="21" font-weight="400" fill="#22333d" text-anchor="start" class="">r2024-E1-E3</text>
+<text x="385.00" y="570.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="middle" class="">−6.299</text>
+<text x="592.00" y="570.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="middle" class="">保留</text>
+<rect x="725.00" y="538.00" width="186.00" height="48.00" fill="#e5f3f1"><title></title></rect>
+<text x="818.00" y="570.00" font-size="22" font-weight="600" fill="#137e87" text-anchor="middle" class="">保留</text>
+<rect x="947.00" y="538.00" width="186.00" height="48.00" fill="#e5f3f1"><title></title></rect>
+<text x="1040.00" y="570.00" font-size="22" font-weight="600" fill="#137e87" text-anchor="middle" class="">保留</text>
+<line x1="64.00" y1="598.00" x2="1136.00" y2="598.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="64.00" y="643.00" font-size="22" font-weight="700" fill="#22333d" text-anchor="start" class="">命中题数</text>
+<text x="818.00" y="644.00" font-size="27" font-weight="600" fill="#22333d" text-anchor="middle" class="">5 / 6</text>
+<text x="1040.00" y="644.00" font-size="27" font-weight="600" fill="#22333d" text-anchor="middle" class="">4 / 6</text>
+<line x1="64.00" y1="675.00" x2="1136.00" y2="675.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="64.00" y="719.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">r2023 的改式只领先 0.083 pp，达不到接受门槛。多接受一次，分类反而少对一题。</text>
+<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：examples/revision-accept-27b-step1/paired.jsonl</text>
+</svg>
