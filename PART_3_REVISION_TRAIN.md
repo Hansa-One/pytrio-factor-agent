@@ -134,7 +134,7 @@ op = trainer.optim_step(trio.AdamParams(learning_rate=1e-5, grad_clip_norm=1.0))
 <details>
 <summary>这一小步训练花了多少钱？</summary>
 
-这次训练预先批了 100 元的额度。那是预算上限，不是实际花费。服务端记录了 token 用量，没有返回这笔账单。想只看模型改了哪一道题，用开头的免费回放即可。
+接着第二篇的权重，单步训练和六次开发采样约 0.10 元；再让模型在五个窗口里自己改、自己选，归档的 16 次采样约 0.04 元。两项合计约 **0.14 元**。前两篇已经训好的权重可以接着用，不用从头付三遍训练费。
 
 </details>
 
@@ -267,7 +267,9 @@ python -m quant_tutorial.revision_train
 
 核对 `train_pairs=10`、`input_tokens=4988`、`supervised_tokens=74`、`training=false`。`archived_base_dev` 是作者归档成绩，不是你自己的模型成绩。
 
-**以下两条命令会计费。** 按[总集篇的权重衔接步骤](COMPLETE_TUTORIAL.md)取得自己的第二篇 `checkpoint.json`。由环境注入 `PYTRIO_API_KEY`、`SWANLAB_API_KEY` 和 `SWANLAB_PROJ_NAME`。先完成上节行情准备，训练和采样各用独立输出目录。
+**下面两条命令合计约 0.14 元，已经算在三篇主线的 1.43 元里。** 加上第一篇双模型盲测和第二篇四种子配对评测，整套约 **1.86 元**。这是按 [PyTRIO 标价](https://pytrio.com/home/pricing)与已归档用量估算的模型费用，不是实扣金额。[三篇费用明细](COMPLETE_TUTORIAL.md#三篇一起跑怎么算钱)
+
+按[总集篇的权重衔接步骤](COMPLETE_TUTORIAL.md)取得自己的第二篇 `checkpoint.json`。由环境注入 `PYTRIO_API_KEY`、`SWANLAB_API_KEY` 和 `SWANLAB_PROJ_NAME`。先完成上节行情准备，训练和采样各用独立输出目录。
 
 ```sh
 python -m quant_tutorial.revision_train --execute \

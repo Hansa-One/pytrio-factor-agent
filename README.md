@@ -6,7 +6,7 @@
 
 换几段行情再试，它还会怎么改？[从总集篇看完整实验](COMPLETE_TUTORIAL.md) · [先和模型做两道选择题](PART_3_REVISION_TRAIN.md)
 
-想自己训练第一版？我们用 PyTRIO 给 27B 做了一轮 288 条样本的 LoRA 微调，按[公开标价](https://pytrio.com/home/pricing)估算，第一轮训练约 **1.19 元**，不含采样和后续实验。普通笔记本就能发起训练。[先跑一次不计费的预检](reproduce/alpha101_sft/README.md#先预检再决定是否训练)
+想自己试？从教 27B 写公式，到它自己改公式、跑完五个窗口，按 [PyTRIO 标价](https://pytrio.com/home/pricing)和归档用量估算，**三篇主线约 1.43 元**。再用自己的模型重跑两组配对评测，合计约 **1.86 元**。这是模型费用估算，不是实扣账单。[查看三篇费用明细](COMPLETE_TUTORIAL.md#三篇一起跑怎么算钱) · [免费训练预检](reproduce/alpha101_sft/README.md#先预检再决定是否训练)
 
 ![三阶段训练与验收](figures/pipeline.svg)
 
