@@ -1,35 +1,21 @@
-# 用 PyTRIO 训练一个会优化量化因子的 27B Agent
+# 普通人的第一次 AI 量化实验
 
-**[打不过量化，就加入量化？普通人的第一次量化实验](COMPLETE_TUTORIAL.md)**
+**[先看故事：打不过量化，就加入量化？](COMPLETE_TUTORIAL.md)** · [下载实验包](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest) · [数据与操作指南](REPRODUCE.md)
 
-给两份选股名单各 100 元，2025 年 10 月原式变成 102.87 元，AI 改式变成 108.20 元。换到 2023 年，两边却都亏了。[看两次回测](COMPLETE_TUTORIAL.md) · [复现指南](REPRODUCE.md)
+「这只股票放量了，后面有戏。」把符合这句话的股票都找出来，拿一周试试，已经是一次量化研究。再让 AI 改一改你的规则。等它交回两份方案，最后由你教它怎么选。
 
-![各窗口相对原式的收益差](figures/review_payoff.svg)
-
-[下载复现包](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest) · [打开完整图文](COMPLETE_TUTORIAL.md) · [SwanLab 实验](https://swanlab.cn/@pescn/pytrio-factor-agent)
-
-按 [PyTRIO 公开标价](https://pytrio.com/home/pricing)和归档用量估算，第一篇约 1.22 元，第二篇约 0.07 元，第三篇新版约 0.53 元，**三篇主线约 1.82 元**。再加第一篇双模型盲测、第二篇四种子配对评测及第三篇扩展评测，合计约 **2.30 元**。非实扣账单，不包括旧版训练和额外试跑。[费用明细](COMPLETE_TUTORIAL.md#三篇一起跑怎么算钱)
-
-![三阶段训练与验收](figures/pipeline.svg)
-
-| 从哪篇读起 | 你可以复算什么 |
+| 你想先体验什么？ | 从这里开始 |
 |---|---|
-| [第一篇：先别急着微调](reproduce/alpha101_sft/README.md) | 144 题里，多少错在输出格式，多少错在公式本身？ |
-| [第二篇：只给三次回测机会](reproduce/feedback_rl/README.md) | 同一条放量因子，模型为什么一次换式、一次退回原式？ |
-| [第三篇：从 16/24 到 24/24](PART_3_REVISION_TRAIN.md) | 模型能否胜过原式？更新前的模型会不会做出相同选择？ |
+| 把中文选股经验写成公式 | [第一篇：先把想法写对](reproduce/alpha101_sft/README.md) |
+| 让 AI 自己看回测、改思路 | [第二篇：给它三次机会](reproduce/feedback_rl/README.md) |
+| 让模型学你的研究习惯 | [第三篇：用自己的选择训练模型](PART_3_REVISION_TRAIN.md) |
 
-### 不用账号，先跑一次
+![两种模拟偏好在同一批选择题上的差别](figures/preferences.svg)
 
-解压后进入工程根目录，使用 Python 3.11+ 标准库运行：
+不用账号，解压后运行 `python3 -m quant_tutorial.style_lab`，看看两个模型在哪里选得不同。要把其中一个老师换成自己，从 `python3 -m quant_tutorial.style_lab --label my-choices.json` 开始。两条命令均不计费。
 
-```sh
-python3 -m quant_tutorial.review_lab --transfer
-```
+按 [PyTRIO 标价](https://pytrio.com/home/pricing)和本次用量估算，从第一篇到训练一份自己的偏好模型约 **1.63 元**。加上前两篇可选配对评测、再训练另一种风格，约 **2.38 元**。非实扣账单。[逐项核算](https://github.com/Hansa-One/pytrio-factor-agent/blob/main/COMPLETE_TUTORIAL.md#三篇一起跑怎么算钱)
 
-同题按规则答对 16/24 → 24/24。另让第二篇模型在 2024 年重新提案，判断命中 3/7 → 7/7。把门槛写进提示也能满分。按规则答对不等于预测对股价，见[完整逐窗对照](PART_3_REVISION_TRAIN.md)。
+[注册 PyTRIO](https://pytrio.com/) · [第一次免费预检](REPRODUCE.md#d-用自己的账号从头训练) · [SwanLab 低回撤版](https://swanlab.cn/@pescn/pytrio-factor-agent/runs/ca1miv2q) · [高超额版](https://swanlab.cn/@pescn/pytrio-factor-agent/runs/dibum6qv)
 
-![更新前后与明示判据的比较](figures/review_grading.svg)
-
-[公开训练曲线](https://swanlab.cn/@pescn/pytrio-factor-agent/runs/9sx8e74u) · [逐步日志](examples/review-lab/steps.jsonl) · [24 题原答](examples/review-lab/answers.jsonl) · [新提案对照](examples/review-lab/transfer/report.json)
-
-`python3 plot_review_lab.py` 重绘新版第三篇。`python3 plot_volume_case.py` 重画首周换股与净值，`python3 plot_series.py` 重绘训练流程及历史图表。旧一轮结果见[历史版本](https://github.com/Hansa-One/pytrio-factor-agent/tree/v1.3.3)。
+![从写对到修改，再到训练偏好](figures/pipeline.svg)

@@ -1,139 +1,108 @@
-# 第三篇｜让 27B 学会说「这次别换」：从 16/24 到 24/24
+# 第三篇｜同一张回测单，你选 A，朋友选 B。能不能各自教出一个助手？
 
-[总集篇](COMPLETE_TUTORIAL.md) · [第一篇：写公式](reproduce/alpha101_sft/README.md) · [第二篇：改公式](reproduce/feedback_rl/README.md) · [下载完整复现包](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest)
+[总集篇](COMPLETE_TUTORIAL.md) · [第一篇：写公式](reproduce/alpha101_sft/README.md) · [第二篇：让模型自己改因子](reproduce/feedback_rl/README.md) · [下载实验包](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest)
 
-先看看你会给哪一句批语。AI 交来两份改式：一份在八周里输了五周，总分落后原式 10.43 个百分点；另一份在六周里只赢两周，总分却领先 3.08 个百分点。
+先看两条真实回测。假如这个周末只有时间细看其中一条，你想先研究哪份？
 
-训练前，模型给了同一个词：「暂缓」。可是第一份已经有充分理由退回去，第二份才值得留在观察名单里。我们希望它能把这两种情况分开。
+| 2025 年 8–9 月，同一个股票池 | 比 30 只平分多赚了多少 | 从高点最多回落了多少 |
+|---|---:|---:|
+| A：按过去五天的涨幅排名 | 3.01 个百分点 | 9.58% |
+| B：把每天的放量幅度取五日平均，再排名 | 5.21 个百分点 | 10.80% |
 
-## 先跑出第一张成绩单
+最后一列叫**最大回撤**。比如账户从 100 元涨到 120 元，又跌到 108 元，你仍然赚着钱，但从高点算已经回落了 10%。这里按周结算点计算，所以看不到周中一度跌了多少。
 
-解压后进入有 `quant_tutorial` 文件夹的目录，运行下面这行。只用 Python 3.11+ 标准库，不用账号、GPU 或行情文件。Windows 可把 `python3` 换成 `py -3`。
+<details>
+<summary>展开看三份模型的回答</summary>
 
-```sh
-python3 -m quant_tutorial.review_lab
-```
+第二篇的模型选了 B。我们拿它做了两次独立训练，低回撤版改选 A，高超额版仍选 B。这道题的编号是 `2025-08-01/3-6`。两个版本看见的文字完全一样。
 
-先看第一行，再找 `2025-10`：
+</details>
 
-```text
-同题复测：16/24 → 24/24（按规则判分）
-2025-10 2025-10/2 原式 +2.869% → 选中 +8.203%，相对原式 +5.335 pp
-```
+在解压目录运行 `python3 -m quant_tutorial.style_lab`，可以直接读回三份原答。它只需要 Python 3.11+，不联网。你会看到 `A` 和 `B` 两张卡的超额、回撤、换手，以及两版模型意见不同的题。想先自己选，直接跳到[个人标注](#换成自己的选择)。
 
-这两行回答的是两件事。第一行是 **PyTRIO 更新前后，同一句指令、同一组题的成绩**。第二行是模型选中的改式到了下一个月，实际比原式好多少。你刚才重算的是公开原答，不是又在云端训了一遍。
+## 两个模型的分歧，来自两份不同的答卷
 
-![更新前后与把规则直接写入提示的两组成绩](figures/review_grading.svg)
+这回我们用真实回测模拟两位研究者的示范，不是真实客户的交易记录。甲遇到两难，总选回撤小的。乙更看重相对基准多赚了多少。两人都在挑下一步值得研究的方案。
 
-## 1. 先跑两回合，看看那 5.335 个百分点从哪里来
+从第二篇同一个 27B 存档出发，分别训练两份 LoRA。两边看到的题目、顺序和训练步数都一样，唯一换掉的是示范答案。每位研究者为 24 对公式给出选择，再把 A、B 的位置对调，同一个选择换成对应的新字母，得到 48 条示范。这样模型只记「挑左边」就行不通了。
 
-开场那道八周题，出自 2025 年 8–9 月。原式是第二篇里 27B 自己写的 `rank(volume/delay(volume,1)-1)`，按今天比昨天放量多少排名。我们把[之前那次自主研究](examples/self-edit-v1/decisions.json)的两份提案都留下了。这次只更换评审，提案不重抽。
+考题是另 20 对方案。其中 8 对不难选：回撤较小的那一份，净超额也更高。剩下 **12 对才要做取舍**。每对调换位置再问一次，合计 24 次。
 
-第一回合，模型把五日价格涨幅排名减去五日成交量增幅排名。比原式落后 10.43 个百分点，八周里输了五周。训练前给「暂缓」，训练后明确答「保留」，意思是保留原式。
+![同题交换顺序，比较训练前、低回撤版和高超额版的选择](figures/preferences.svg)
 
-第二回合，模型把价格项挪到减号右边，左边换成成交额增幅排名：
+训练前，模型 24 次里有 20 次选了净超额更高的，只有 4 次选回撤更小的。练完之后，低回撤版 24 次都选了回撤较小的一边，高超额版 24 次都选了净超额较高的一边。再把那 8 对没有分歧的方案加回来，两个版本在全部 20 对题里都经得起换位：字母变了，选中的方案不变。
 
-```text
-rank(amount/delay(amount,5)-1)-rank(close/delay(close,5)-1)
-```
+## 这 24 道题究竟考了什么？
 
-这次领先 16.22 个百分点，八周里赢了五周，两个版本都答「接受」。[锁住决定](examples/review-lab/lock.json)再看 10 月：原式净收益 +2.869%，改式 +8.203%。用未舍入值相减，多出 5.335 个百分点。两版都选中了这条好公式，这笔改善记在换式账上，不算成最后十二步训练的功劳。
+回测程序先算好数字，并在题面标出哪一份回撤小、哪一份净超额高。模型不用做算术，看不到偏好名称、研究者身份或未来收益，只回答 A 或 B。它学的是**两项指标不能兼得时优先听谁的**。这不是收益预测，也没有拿模拟标签冒充某位投资者的真实经验。
 
-## 2. 教它什么，才有标准答案？
+| 数据 | 做法 |
+|---|---|
+| 训练 | 2022、2023 年各取 9–10 月与 10–11 月，时段有重叠。每窗从八条公式的组合中确定六对 |
+| 评测 | 2025 年 2–3、5–6、8–9 月及 2026 年 2–3 月，每窗五对。2025 年 11–12 月缺有效开盘估值，跳过 |
+| 取样 | 剔除任一指标打平的组合，按内容哈希排序。训练每窗最多四对分歧题，测试每窗三对。每对交换位置再问一次，两次不算独立行情 |
+| 训练 | `Qwen/Qwen3.8-27B`，从第二篇的完整 state 各自恢复，重新初始化优化器。每批 12 条，3 轮共 12 步，学习率 `5e-5`，只监督选择字母和 EOS |
+| 采样 | 温度 0、种子 17，更新前和两份更新后权重各答 40 次，保留各题第一次返回 |
 
-上一轮我们拿 10 对公式更新了一步，想让它凭几周的成绩猜出下个月谁会赢。六道开发题从 5/6 降到 4/6。[旧实验原文与数据](https://github.com/Hansa-One/pytrio-factor-agent/blob/v1.3.3/PART_3_REVISION_TRAIN.md)还在。新版换了教学目标，两次分数不能拼在一起比。
+[同一份题面与公式](examples/style-lab/cards.json) · [题卡生成器](quant_tutorial/style_lab.py) · [训练器](quant_tutorial/style_run.py) · [训练前](examples/style-lab/before.jsonl) · [低回撤版](examples/style-lab/drawdown.jsonl) · [高超额版](examples/style-lab/return.jsonl)
 
-这次只看研究员手头已有的证据。先分别复合整段收益，算出改式比原式多了多少，再逐周数胜负。差值取整到基点，100 基点等于 1 个百分点，周数把打平的周也算在分母里。
+在准备好[魔搭历史行情](REPRODUCE.md#b-下载哪一份行情)后执行 `python -m quant_tutorial.style_lab --rebuild`，会从日线重新选股、计算周净值和回撤，并与公开卡片逐项比较。策略同池、同周、同成本。净超额是扣费后相对同池等权的百分点差，换手是整窗累计交易额相对组合的比例之和。
 
-| 整窗差值和分周胜负必须同时满足 | 目标批语 | 这次怎么做 |
-|---|---|---|
-| 领先超过 100 基点，且赢了严格过半的周 | 接受 | 允许换式 |
-| 落后超过 100 基点，且输了严格过半的周 | 保留 | 继续用原式 |
-| 其余，包括刚好 100 基点、刚好半数周或两个信号相反 | 暂缓 | 继续用原式 |
+## 换成自己的选择
 
-这样定规则是为了让模型学会按固定标准核验证据，并不说明 100 基点是最好的门槛。直接写程序也能执行它。**这堂课的挑战在于：不给模型那两个数字，只给示范，换一批题以后它还能不能按同样的标准批卷？**
+不必先给自己贴上「稳健」或「进取」的标签。你也许愿意为更高的收益多承受一点回撤，但如果只多赚一点点，你就不愿意了。先把每次选择记下来。
 
-### 给它看哪些例子
-
-在 2022、2023 年各取 9–10 月和 10–11 月，计算八条量价公式。有些时段重叠。把不同公式两两比较，按内容哈希排序，每类取 16 对。训练卡共 48 张，并不是 48 段行情。[训练卡](examples/review-lab/train.json) · [生成代码](quant_tutorial/review_lab.py)
-
-每张卡包括两条公式、整窗差、分周差和胜负平周数。脚本算好数字，模型负责判断。训练前后都用下面这段提示：
-
-> 你是因子研究员，只检查可见期的证据，不预测未来。按职业审慎标准审查改式：既看整窗净超额，还要看分周胜负，不能只看一次大涨。证据一致才明确接受或保留，差距小或证据冲突时暂缓。只输出一个词：接受、保留、暂缓。
-
-### 在 PyTRIO 上更新 12 步
-
-从第二篇的 `Qwen/Qwen3.8-27B` 完整 state 恢复，不经过旧版第三篇那一步。每批 12 对，打乱顺序练三轮，共 `48 ÷ 12 × 3 = 12` 步。每条只监督动作词和结束符，26,670 个输入位置里累计 288 个参与损失。学习率 `5e-5`，梯度裁剪 1。保存更新前与第 12 步的 sampler，不在中间挑最好的一步。
-
-```python
-# prefix 是提示，answer 是一个动作词和 EOS
-ids = prefix + answer[:-1]
-targets = np.zeros(len(ids), dtype=np.int32)
-mask = np.zeros(len(ids), dtype=np.float32)
-targets[-len(answer):] = answer
-mask[-len(answer):] = 1
-```
-
-`prefix` 最后一个位置预测动作。训练器已手动移位，所以 `forward_backward` 用 `auto_shift=False`。工具反馈是输入，不拿它做答案。
-
-![十二个训练批次的交叉熵](figures/review_curve.svg)
-
-[训练代码](quant_tutorial/review_run.py) · [训练配置](examples/review-lab/config.json) · [逐步日志](examples/review-lab/steps.jsonl) · [SwanLab 公开曲线](https://swanlab.cn/@pescn/pytrio-factor-agent/runs/9sx8e74u)（原训练与追加评测的指标重放）
-
-## 3. 24 题全对，为什么只换了两次？
-
-五个窗口里，2025 年 11–12 月缺开盘估值，没有出题。其余每窗有原式、第一条改式、第二条改式。各挑两条，让它们轮流坐在「原式」的位置上，一窗 6 题，共 24 题。它们是已看过的开发案例，不是 24 个独立盲测窗口。每题每个版本只答一次，温度 0、种子 17。
-
-这里最有意思的不是总分，而是训练前 **24 次回答里没有一次说「保留」**。更新后，三种动作各答了 8 次，全部符合规则。把范围缩到真正影响换式的 8 道原式对改式题，答对的从 5/8 提到 8/8。其余方向只检查一致性，不参加选股。
-
-[48 份首答](examples/review-lab/answers.jsonl) · [新旧两版选择](examples/review-lab/lock.json) · [持出成绩](examples/review-lab/scores.json)
-
-一窗只选一个版本。若两条都被接受，取可见期整窗差较高的，同分取先提出的。没有一条被接受，就留下原式。四窗两次换式、两次没换，相对一直用原式平均多 **1.705 个百分点**。三次改对的直接判断都是从「暂缓」变「保留」，所以两版实际持仓没变。
-
-## 4. 再出七道新题，有一次真的换了持仓
+从[下载页](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest)取 `pytrio-factor-agent.zip`，解压后进入根目录。下面两条命令只用标准库，Windows 可把 `python3` 换成 `py -3`。每题输入 A 或 B，按回车。100 基点是 1 个百分点，回撤值越小，说明这段回测里从高点跌得越少。
 
 ```sh
-python3 -m quant_tutorial.review_lab --transfer
+python3 -m quant_tutorial.style_lab --label my-choices.json
+python3 -m quant_tutorial.style_lab --test-label my-check.json
 ```
 
-我们另开了一组历史实验。在看过上面的结果后，先写下[扩展计划](examples/review-lab/transfer-plan.json)，再让第二篇的模型按 2024 年四个季度各提两次。前两个月看反馈，最后一个月评分。八次提案有一次重复，占掉名额不补抽。两版评审看剩下的七对，按规则答对的从 **3 对变成 7 对**。
+第一份有 **24 对公式**，其中两对的回测数字完全一样，模型看到的也是同一道题。程序沿用你上次的选择，所以只需亲手选 23 次。第二份是你对 **20 道新题** 的选择，自己留着批卷。先选完再看模型答案。训练脚本只读第一份，第二份只在本地核对。两份文件都不要提交到公开仓库。想重新做一遍，请换文件名。
 
-翻到 `2024-06/2`。改式前七周赢了四周，整窗多 158 个基点。训练前答「暂缓」，训练后改判「接受」。这次终于选了不同的股票组合。到 6 月底，原式亏 5.255%，改式亏 0.984%，少亏 4.271 个百分点。只改了一次选择，就把四窗平均成绩拉高了 **1.068 个百分点**。
+### 先预检，再提交训练
 
-![主实验和扩展实验的八次有效选择与一次缺失](figures/review_payoff.svg)
-
-严格执行规则也会吃亏。9 月那次两版都换了，改式比原式落后 12.331 个百分点。结果四窗里三胜一负，平均仍落后原式 0.480 个百分点，训练前则落后 1.548 个百分点。这个对照和前面的四窗分开看，两组用了不同的提案者和时期。
-
-[新提案及评审首答](examples/review-lab/transfer/answers.jsonl) · [逐题胜负与选择](examples/review-lab/transfer/lock.json) · [四窗评分](examples/review-lab/transfer/report.json)
-
-### 把门槛直接写进提示，能省下这次训练吗？
-
-能。我们给更新前的模型补上「超过 100 基点」和「严格过半」的完整条件，它也拿到 **24/24、7/7**。若你手头就是一条固定规则，直接写几行代码更简单。这里想练的是用 PyTRIO 把示范教给模型，验收时只给原来的简短指令。这两套题上，我们拿到了同样的答案。
-
-## 5. 在自己的账号上重做
-
-先按[复现指南 B 和 D](REPRODUCE.md)准备固定魔搭日线、项目依赖、分词器与第二篇的 `checkpoint.json`。先做本地核验，不用模型账号：
+按[复现指南 D](REPRODUCE.md#d-用自己的账号从头训练)安装依赖、准备分词器，拿到自己第二篇训练出的 `checkpoint.json`。在根目录的同一虚拟环境执行：
 
 ```sh
-python prepare_datasets.py all
-python reproduce/alpha101_sft/prepare_tokenizer.py
-python -m quant_tutorial.review_run
+python -m quant_tutorial.style_run --labels my-choices.json --baseline \
+  --checkpoint reproduce/feedback_rl/work/my-train/checkpoint.json
 ```
 
-预检应显示 `train_cards=48`、`steps=12`、`calls=48`。上面的 `all` 从两个历史面板重建训练卡，再从行情核对每一条反馈与持出成绩。至此你没有请求更新。
-
-**以下命令会计费。** 用自己的第二篇存档，在环境中设置 PyTRIO 和 SwanLab 凭证，给这次运行一个新目录：
+预检会列出模型、步数和用量估算，不调用付费服务。确认 PyTRIO 和 SwanLab 凭证已配置，再加 `--execute`。**下面的训练和在线采样会计费。** `--baseline` 表示同时保留更新前的回答。输出目录要是新的。
 
 ```sh
-python -m quant_tutorial.review_run --execute \
-  --checkpoint reproduce/feedback_rl/work/my-train/checkpoint.json --output work/my-review
-python -m quant_tutorial.review_lab --run work/my-review
+python -m quant_tutorial.style_run --labels my-choices.json --baseline \
+  --checkpoint reproduce/feedback_rl/work/my-train/checkpoint.json \
+  --output work/my-style --execute
 ```
 
-这两行先训练再核验。比较第一行成绩单中的两版命中数，再检查 `lock.json`，看模型究竟把哪些「暂缓」换成了明确判断。固定种子不保证你也跑出满分。想复算本文结果，去掉 `--run`，读取随包首答。中断处理、重跑扩展实验和准备数据的命令在[操作指南](REPRODUCE.md)。
+### 查一查，它和你选得一样吗？
 
-## 总结与后续探索
+```sh
+python -m quant_tutorial.style_lab --compare work/my-style --test-label my-check.json
+```
 
-这一轮最实用的收获是把两张成绩单分开了。一张验收模型是否照你教的标准做事，另一张检验这套标准到底能不能帮你选对股票。第一张满分，第二张仍会有红字。
+看两行数字。第一项是 20 对里你们选中同一个方案的次数，只算原顺序。第二项是模型在换位后仍坚持原选择的次数。你可以直接翻 `work/my-style/personal.jsonl` 查分歧题。下一次想继续练，云端权重位置在 `work/my-style/checkpoint.json` 的 `state`，推理用 `after`。
 
-下一步值得换一位研究员，请他留下几组自己接受、退回、暂缓的真实案例，先别告诉我们他的判断口诀。把案例分成教学和考试两组，再比较只给短指令、写全规则、用示范微调三种做法。行情外推也留给下一轮：冻结公式和门槛，连续记录未见年份的每次决定，而不是只找几个月展示。
+这次的两位模拟研究者各自只坚持一种偏好。你自己的选择可能更复杂，所以别把作者的命中数当成自己的及格线。
+
+## 复现文章里的两份模拟偏好
+
+只想用自己的选择，不需要运行这一节。下面两条都计费。两次 `--checkpoint` 必须相同；如果把低回撤版再接着训成高超额版，实验就变了。
+
+```sh
+python -m quant_tutorial.style_run --style drawdown --baseline --execute \
+  --checkpoint reproduce/feedback_rl/work/my-train/checkpoint.json --output work/my-drawdown
+python -m quant_tutorial.style_run --style return --execute \
+  --checkpoint reproduce/feedback_rl/work/my-train/checkpoint.json --output work/my-return
+```
+
+对比两个输出目录下的 `report.json`。`after/drawdown_conflict` 和 `after/return_conflict` 分别数两难题里选低回撤、高超额的次数。`after/consistent` 统计同一题换位前后坚持同一方案的对数。两次重训不保证逐字复现。
+
+[SwanLab 低回撤版](https://swanlab.cn/@pescn/pytrio-factor-agent/runs/ca1miv2q) · [高超额版](https://swanlab.cn/@pescn/pytrio-factor-agent/runs/dibum6qv) · [费用明细](COMPLETE_TUTORIAL.md#三篇一起跑怎么算钱) · [旧版固定验收标准实验](https://github.com/Hansa-One/pytrio-factor-agent/blob/v1.4.0/PART_3_REVISION_TRAIN.md)
+
+## 后续探索方向
+
+下一轮可以把你最犹豫的几对单独收起来。等累积了更多不同年份的选择，再让新旧存档各答一次。我们想检验的，是模型能不能逐渐摸到你愿意为多一点收益承担多少回撤的那条线。

@@ -1,0 +1,10 @@
+{
+  "after/count": 40,
+  "after/conflicts": 24,
+  "after/invalid": 0,
+  "after/consistent": 20,
+  "after/drawdown": 16,
+  "after/return": 40,
+  "after/drawdown_conflict": 0,
+  "after/return_conflict": 24
+}

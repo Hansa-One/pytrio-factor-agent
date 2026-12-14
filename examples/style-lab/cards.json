@@ -1,0 +1,1326 @@
+{
+  "train": [
+    {
+      "id": "2022-09-01/1-5",
+      "A": {
+        "active": 75,
+        "drawdown": 1959,
+        "turnover": 11.61,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      },
+      "B": {
+        "active": 109,
+        "drawdown": 2097,
+        "turnover": 12.04,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2022-09-01/1-5-reverse",
+      "A": {
+        "active": 109,
+        "drawdown": 2097,
+        "turnover": 12.04,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": 75,
+        "drawdown": 1959,
+        "turnover": 11.61,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      }
+    },
+    {
+      "id": "2022-09-01/6-7",
+      "A": {
+        "active": -755,
+        "drawdown": 2742,
+        "turnover": 13.2,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": 672,
+        "drawdown": 1329,
+        "turnover": 11.62,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2022-09-01/6-7-reverse",
+      "A": {
+        "active": 672,
+        "drawdown": 1329,
+        "turnover": 11.62,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": -755,
+        "drawdown": 2742,
+        "turnover": 13.2,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2022-09-01/0-5",
+      "A": {
+        "active": 14,
+        "drawdown": 2107,
+        "turnover": 11.61,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": 109,
+        "drawdown": 2097,
+        "turnover": 12.04,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2022-09-01/0-5-reverse",
+      "A": {
+        "active": 109,
+        "drawdown": 2097,
+        "turnover": 12.04,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": 14,
+        "drawdown": 2107,
+        "turnover": 11.61,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2022-09-01/2-4",
+      "A": {
+        "active": -865,
+        "drawdown": 3121,
+        "turnover": 12.85,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": -425,
+        "drawdown": 2179,
+        "turnover": 13.24,
+        "formula": "rank(volume/ts_mean(volume,5)-1)"
+      }
+    },
+    {
+      "id": "2022-09-01/2-4-reverse",
+      "A": {
+        "active": -425,
+        "drawdown": 2179,
+        "turnover": 13.24,
+        "formula": "rank(volume/ts_mean(volume,5)-1)"
+      },
+      "B": {
+        "active": -865,
+        "drawdown": 3121,
+        "turnover": 12.85,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2022-09-01/5-7",
+      "A": {
+        "active": 109,
+        "drawdown": 2097,
+        "turnover": 12.04,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": 672,
+        "drawdown": 1329,
+        "turnover": 11.62,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2022-09-01/5-7-reverse",
+      "A": {
+        "active": 672,
+        "drawdown": 1329,
+        "turnover": 11.62,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": 109,
+        "drawdown": 2097,
+        "turnover": 12.04,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2022-09-01/2-6",
+      "A": {
+        "active": -865,
+        "drawdown": 3121,
+        "turnover": 12.85,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": -755,
+        "drawdown": 2742,
+        "turnover": 13.2,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2022-09-01/2-6-reverse",
+      "A": {
+        "active": -755,
+        "drawdown": 2742,
+        "turnover": 13.2,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": -865,
+        "drawdown": 3121,
+        "turnover": 12.85,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2022-10-01/0-7",
+      "A": {
+        "active": -125,
+        "drawdown": 1260,
+        "turnover": 11.19,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": 226,
+        "drawdown": 1369,
+        "turnover": 11.19,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2022-10-01/0-7-reverse",
+      "A": {
+        "active": 226,
+        "drawdown": 1369,
+        "turnover": 11.19,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": -125,
+        "drawdown": 1260,
+        "turnover": 11.19,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2022-10-01/1-7",
+      "A": {
+        "active": -125,
+        "drawdown": 1260,
+        "turnover": 11.19,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      },
+      "B": {
+        "active": 226,
+        "drawdown": 1369,
+        "turnover": 11.19,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2022-10-01/1-7-reverse",
+      "A": {
+        "active": 226,
+        "drawdown": 1369,
+        "turnover": 11.19,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": -125,
+        "drawdown": 1260,
+        "turnover": 11.19,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      }
+    },
+    {
+      "id": "2022-10-01/2-4",
+      "A": {
+        "active": 643,
+        "drawdown": 1285,
+        "turnover": 10.47,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": -221,
+        "drawdown": 1180,
+        "turnover": 11.99,
+        "formula": "rank(volume/ts_mean(volume,5)-1)"
+      }
+    },
+    {
+      "id": "2022-10-01/2-4-reverse",
+      "A": {
+        "active": -221,
+        "drawdown": 1180,
+        "turnover": 11.99,
+        "formula": "rank(volume/ts_mean(volume,5)-1)"
+      },
+      "B": {
+        "active": 643,
+        "drawdown": 1285,
+        "turnover": 10.47,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2022-10-01/0-4",
+      "A": {
+        "active": -125,
+        "drawdown": 1260,
+        "turnover": 11.19,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": -221,
+        "drawdown": 1180,
+        "turnover": 11.99,
+        "formula": "rank(volume/ts_mean(volume,5)-1)"
+      }
+    },
+    {
+      "id": "2022-10-01/0-4-reverse",
+      "A": {
+        "active": -221,
+        "drawdown": 1180,
+        "turnover": 11.99,
+        "formula": "rank(volume/ts_mean(volume,5)-1)"
+      },
+      "B": {
+        "active": -125,
+        "drawdown": 1260,
+        "turnover": 11.19,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2022-10-01/2-3",
+      "A": {
+        "active": 643,
+        "drawdown": 1285,
+        "turnover": 10.47,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": -427,
+        "drawdown": 1317,
+        "turnover": 10.79,
+        "formula": "rank(close/delay(close,5)-1)"
+      }
+    },
+    {
+      "id": "2022-10-01/2-3-reverse",
+      "A": {
+        "active": -427,
+        "drawdown": 1317,
+        "turnover": 10.79,
+        "formula": "rank(close/delay(close,5)-1)"
+      },
+      "B": {
+        "active": 643,
+        "drawdown": 1285,
+        "turnover": 10.47,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2022-10-01/1-5",
+      "A": {
+        "active": -125,
+        "drawdown": 1260,
+        "turnover": 11.19,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      },
+      "B": {
+        "active": 2482,
+        "drawdown": 677,
+        "turnover": 11.62,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2022-10-01/1-5-reverse",
+      "A": {
+        "active": 2482,
+        "drawdown": 677,
+        "turnover": 11.62,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": -125,
+        "drawdown": 1260,
+        "turnover": 11.19,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      }
+    },
+    {
+      "id": "2023-09-01/0-3",
+      "A": {
+        "active": -351,
+        "drawdown": 1307,
+        "turnover": 13.59,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": -363,
+        "drawdown": 852,
+        "turnover": 11.59,
+        "formula": "rank(close/delay(close,5)-1)"
+      }
+    },
+    {
+      "id": "2023-09-01/0-3-reverse",
+      "A": {
+        "active": -363,
+        "drawdown": 852,
+        "turnover": 11.59,
+        "formula": "rank(close/delay(close,5)-1)"
+      },
+      "B": {
+        "active": -351,
+        "drawdown": 1307,
+        "turnover": 13.59,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2023-09-01/2-6",
+      "A": {
+        "active": 513,
+        "drawdown": 1223,
+        "turnover": 12.83,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": -42,
+        "drawdown": 546,
+        "turnover": 12.79,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2023-09-01/2-6-reverse",
+      "A": {
+        "active": -42,
+        "drawdown": 546,
+        "turnover": 12.79,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": 513,
+        "drawdown": 1223,
+        "turnover": 12.83,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2023-09-01/2-7",
+      "A": {
+        "active": 513,
+        "drawdown": 1223,
+        "turnover": 12.83,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": -479,
+        "drawdown": 968,
+        "turnover": 12.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2023-09-01/2-7-reverse",
+      "A": {
+        "active": -479,
+        "drawdown": 968,
+        "turnover": 12.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": 513,
+        "drawdown": 1223,
+        "turnover": 12.83,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2023-09-01/1-3",
+      "A": {
+        "active": -234,
+        "drawdown": 1307,
+        "turnover": 13.59,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      },
+      "B": {
+        "active": -363,
+        "drawdown": 852,
+        "turnover": 11.59,
+        "formula": "rank(close/delay(close,5)-1)"
+      }
+    },
+    {
+      "id": "2023-09-01/1-3-reverse",
+      "A": {
+        "active": -363,
+        "drawdown": 852,
+        "turnover": 11.59,
+        "formula": "rank(close/delay(close,5)-1)"
+      },
+      "B": {
+        "active": -234,
+        "drawdown": 1307,
+        "turnover": 13.59,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      }
+    },
+    {
+      "id": "2023-09-01/3-7",
+      "A": {
+        "active": -363,
+        "drawdown": 852,
+        "turnover": 11.59,
+        "formula": "rank(close/delay(close,5)-1)"
+      },
+      "B": {
+        "active": -479,
+        "drawdown": 968,
+        "turnover": 12.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2023-09-01/3-7-reverse",
+      "A": {
+        "active": -479,
+        "drawdown": 968,
+        "turnover": 12.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": -363,
+        "drawdown": 852,
+        "turnover": 11.59,
+        "formula": "rank(close/delay(close,5)-1)"
+      }
+    },
+    {
+      "id": "2023-09-01/0-6",
+      "A": {
+        "active": -351,
+        "drawdown": 1307,
+        "turnover": 13.59,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": -42,
+        "drawdown": 546,
+        "turnover": 12.79,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2023-09-01/0-6-reverse",
+      "A": {
+        "active": -42,
+        "drawdown": 546,
+        "turnover": 12.79,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": -351,
+        "drawdown": 1307,
+        "turnover": 13.59,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2023-10-01/2-6",
+      "A": {
+        "active": -86,
+        "drawdown": 1245,
+        "turnover": 9.67,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": -615,
+        "drawdown": 1202,
+        "turnover": 11.99,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2023-10-01/2-6-reverse",
+      "A": {
+        "active": -615,
+        "drawdown": 1202,
+        "turnover": 11.99,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": -86,
+        "drawdown": 1245,
+        "turnover": 9.67,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2023-10-01/3-5",
+      "A": {
+        "active": -290,
+        "drawdown": 952,
+        "turnover": 10.39,
+        "formula": "rank(close/delay(close,5)-1)"
+      },
+      "B": {
+        "active": 410,
+        "drawdown": 1379,
+        "turnover": 10.43,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2023-10-01/3-5-reverse",
+      "A": {
+        "active": 410,
+        "drawdown": 1379,
+        "turnover": 10.43,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": -290,
+        "drawdown": 952,
+        "turnover": 10.39,
+        "formula": "rank(close/delay(close,5)-1)"
+      }
+    },
+    {
+      "id": "2023-10-01/1-5",
+      "A": {
+        "active": -765,
+        "drawdown": 1291,
+        "turnover": 10.79,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      },
+      "B": {
+        "active": 410,
+        "drawdown": 1379,
+        "turnover": 10.43,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2023-10-01/1-5-reverse",
+      "A": {
+        "active": 410,
+        "drawdown": 1379,
+        "turnover": 10.43,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": -765,
+        "drawdown": 1291,
+        "turnover": 10.79,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      }
+    },
+    {
+      "id": "2023-10-01/2-5",
+      "A": {
+        "active": -86,
+        "drawdown": 1245,
+        "turnover": 9.67,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": 410,
+        "drawdown": 1379,
+        "turnover": 10.43,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2023-10-01/2-5-reverse",
+      "A": {
+        "active": 410,
+        "drawdown": 1379,
+        "turnover": 10.43,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": -86,
+        "drawdown": 1245,
+        "turnover": 9.67,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2023-10-01/2-7",
+      "A": {
+        "active": -86,
+        "drawdown": 1245,
+        "turnover": 9.67,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": 505,
+        "drawdown": 771,
+        "turnover": 9.67,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2023-10-01/2-7-reverse",
+      "A": {
+        "active": 505,
+        "drawdown": 771,
+        "turnover": 9.67,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": -86,
+        "drawdown": 1245,
+        "turnover": 9.67,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2023-10-01/1-2",
+      "A": {
+        "active": -765,
+        "drawdown": 1291,
+        "turnover": 10.79,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      },
+      "B": {
+        "active": -86,
+        "drawdown": 1245,
+        "turnover": 9.67,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2023-10-01/1-2-reverse",
+      "A": {
+        "active": -86,
+        "drawdown": 1245,
+        "turnover": 9.67,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": -765,
+        "drawdown": 1291,
+        "turnover": 10.79,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      }
+    }
+  ],
+  "test": [
+    {
+      "id": "2025-02-01/1-6",
+      "A": {
+        "active": -224,
+        "drawdown": 1785,
+        "turnover": 12.01,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      },
+      "B": {
+        "active": 60,
+        "drawdown": 1905,
+        "turnover": 13.59,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2025-02-01/1-6-reverse",
+      "A": {
+        "active": 60,
+        "drawdown": 1905,
+        "turnover": 13.59,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": -224,
+        "drawdown": 1785,
+        "turnover": 12.01,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      }
+    },
+    {
+      "id": "2025-02-01/0-6",
+      "A": {
+        "active": -149,
+        "drawdown": 1713,
+        "turnover": 12.01,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": 60,
+        "drawdown": 1905,
+        "turnover": 13.59,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2025-02-01/0-6-reverse",
+      "A": {
+        "active": 60,
+        "drawdown": 1905,
+        "turnover": 13.59,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": -149,
+        "drawdown": 1713,
+        "turnover": 12.01,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2025-02-01/5-6",
+      "A": {
+        "active": -628,
+        "drawdown": 1843,
+        "turnover": 12.06,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": 60,
+        "drawdown": 1905,
+        "turnover": 13.59,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2025-02-01/5-6-reverse",
+      "A": {
+        "active": 60,
+        "drawdown": 1905,
+        "turnover": 13.59,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": -628,
+        "drawdown": 1843,
+        "turnover": 12.06,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2025-02-01/2-7",
+      "A": {
+        "active": 715,
+        "drawdown": 1381,
+        "turnover": 10.49,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": 450,
+        "drawdown": 1674,
+        "turnover": 12.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2025-02-01/2-7-reverse",
+      "A": {
+        "active": 450,
+        "drawdown": 1674,
+        "turnover": 12.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": 715,
+        "drawdown": 1381,
+        "turnover": 10.49,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2025-02-01/1-2",
+      "A": {
+        "active": -224,
+        "drawdown": 1785,
+        "turnover": 12.01,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      },
+      "B": {
+        "active": 715,
+        "drawdown": 1381,
+        "turnover": 10.49,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2025-02-01/1-2-reverse",
+      "A": {
+        "active": 715,
+        "drawdown": 1381,
+        "turnover": 10.49,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": -224,
+        "drawdown": 1785,
+        "turnover": 12.01,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      }
+    },
+    {
+      "id": "2025-05-01/0-6",
+      "A": {
+        "active": -441,
+        "drawdown": 992,
+        "turnover": 13.99,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": -332,
+        "drawdown": 1261,
+        "turnover": 13.59,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2025-05-01/0-6-reverse",
+      "A": {
+        "active": -332,
+        "drawdown": 1261,
+        "turnover": 13.59,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": -441,
+        "drawdown": 992,
+        "turnover": 13.99,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2025-05-01/4-5",
+      "A": {
+        "active": -280,
+        "drawdown": 975,
+        "turnover": 12.39,
+        "formula": "rank(volume/ts_mean(volume,5)-1)"
+      },
+      "B": {
+        "active": -291,
+        "drawdown": 892,
+        "turnover": 12.84,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2025-05-01/4-5-reverse",
+      "A": {
+        "active": -291,
+        "drawdown": 892,
+        "turnover": 12.84,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": -280,
+        "drawdown": 975,
+        "turnover": 12.39,
+        "formula": "rank(volume/ts_mean(volume,5)-1)"
+      }
+    },
+    {
+      "id": "2025-05-01/1-7",
+      "A": {
+        "active": -447,
+        "drawdown": 1003,
+        "turnover": 13.99,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      },
+      "B": {
+        "active": -288,
+        "drawdown": 1063,
+        "turnover": 12.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2025-05-01/1-7-reverse",
+      "A": {
+        "active": -288,
+        "drawdown": 1063,
+        "turnover": 12.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": -447,
+        "drawdown": 1003,
+        "turnover": 13.99,
+        "formula": "rank(amount/delay(amount,1)-1)"
+      }
+    },
+    {
+      "id": "2025-05-01/2-5",
+      "A": {
+        "active": 438,
+        "drawdown": 551,
+        "turnover": 11.03,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": -291,
+        "drawdown": 892,
+        "turnover": 12.84,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2025-05-01/2-5-reverse",
+      "A": {
+        "active": -291,
+        "drawdown": 892,
+        "turnover": 12.84,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": 438,
+        "drawdown": 551,
+        "turnover": 11.03,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2025-05-01/3-7",
+      "A": {
+        "active": -993,
+        "drawdown": 2041,
+        "turnover": 13.19,
+        "formula": "rank(close/delay(close,5)-1)"
+      },
+      "B": {
+        "active": -288,
+        "drawdown": 1063,
+        "turnover": 12.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2025-05-01/3-7-reverse",
+      "A": {
+        "active": -288,
+        "drawdown": 1063,
+        "turnover": 12.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": -993,
+        "drawdown": 2041,
+        "turnover": 13.19,
+        "formula": "rank(close/delay(close,5)-1)"
+      }
+    },
+    {
+      "id": "2025-08-01/0-6",
+      "A": {
+        "active": -295,
+        "drawdown": 996,
+        "turnover": 13.68,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": 521,
+        "drawdown": 1080,
+        "turnover": 13.67,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2025-08-01/0-6-reverse",
+      "A": {
+        "active": 521,
+        "drawdown": 1080,
+        "turnover": 13.67,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": -295,
+        "drawdown": 996,
+        "turnover": 13.68,
+        "formula": "rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2025-08-01/3-6",
+      "A": {
+        "active": 301,
+        "drawdown": 958,
+        "turnover": 13.19,
+        "formula": "rank(close/delay(close,5)-1)"
+      },
+      "B": {
+        "active": 521,
+        "drawdown": 1080,
+        "turnover": 13.67,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2025-08-01/3-6-reverse",
+      "A": {
+        "active": 521,
+        "drawdown": 1080,
+        "turnover": 13.67,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": 301,
+        "drawdown": 958,
+        "turnover": 13.19,
+        "formula": "rank(close/delay(close,5)-1)"
+      }
+    },
+    {
+      "id": "2025-08-01/6-7",
+      "A": {
+        "active": 521,
+        "drawdown": 1080,
+        "turnover": 13.67,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": -331,
+        "drawdown": 962,
+        "turnover": 14.0,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2025-08-01/6-7-reverse",
+      "A": {
+        "active": -331,
+        "drawdown": 962,
+        "turnover": 14.0,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": 521,
+        "drawdown": 1080,
+        "turnover": 13.67,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2025-08-01/3-7",
+      "A": {
+        "active": 301,
+        "drawdown": 958,
+        "turnover": 13.19,
+        "formula": "rank(close/delay(close,5)-1)"
+      },
+      "B": {
+        "active": -331,
+        "drawdown": 962,
+        "turnover": 14.0,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2025-08-01/3-7-reverse",
+      "A": {
+        "active": -331,
+        "drawdown": 962,
+        "turnover": 14.0,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": 301,
+        "drawdown": 958,
+        "turnover": 13.19,
+        "formula": "rank(close/delay(close,5)-1)"
+      }
+    },
+    {
+      "id": "2025-08-01/5-6",
+      "A": {
+        "active": 650,
+        "drawdown": 571,
+        "turnover": 14.79,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": 521,
+        "drawdown": 1080,
+        "turnover": 13.67,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2025-08-01/5-6-reverse",
+      "A": {
+        "active": 521,
+        "drawdown": 1080,
+        "turnover": 13.67,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": 650,
+        "drawdown": 571,
+        "turnover": 14.79,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2026-02-01/5-7",
+      "A": {
+        "active": -471,
+        "drawdown": 1973,
+        "turnover": 10.48,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": -975,
+        "drawdown": 1817,
+        "turnover": 10.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2026-02-01/5-7-reverse",
+      "A": {
+        "active": -975,
+        "drawdown": 1817,
+        "turnover": 10.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": -471,
+        "drawdown": 1973,
+        "turnover": 10.48,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2026-02-01/5-6",
+      "A": {
+        "active": -471,
+        "drawdown": 1973,
+        "turnover": 10.48,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": -641,
+        "drawdown": 1662,
+        "turnover": 11.61,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2026-02-01/5-6-reverse",
+      "A": {
+        "active": -641,
+        "drawdown": 1662,
+        "turnover": 11.61,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": -471,
+        "drawdown": 1973,
+        "turnover": 10.48,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2026-02-01/2-6",
+      "A": {
+        "active": -247,
+        "drawdown": 1778,
+        "turnover": 11.6,
+        "formula": "rank(delay(close,1)/close-1)"
+      },
+      "B": {
+        "active": -641,
+        "drawdown": 1662,
+        "turnover": 11.61,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2026-02-01/2-6-reverse",
+      "A": {
+        "active": -641,
+        "drawdown": 1662,
+        "turnover": 11.61,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": -247,
+        "drawdown": 1778,
+        "turnover": 11.6,
+        "formula": "rank(delay(close,1)/close-1)"
+      }
+    },
+    {
+      "id": "2026-02-01/6-7",
+      "A": {
+        "active": -641,
+        "drawdown": 1662,
+        "turnover": 11.61,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      },
+      "B": {
+        "active": -975,
+        "drawdown": 1817,
+        "turnover": 10.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      }
+    },
+    {
+      "id": "2026-02-01/6-7-reverse",
+      "A": {
+        "active": -975,
+        "drawdown": 1817,
+        "turnover": 10.79,
+        "formula": "rank(amount/ts_mean(amount,10)-1)"
+      },
+      "B": {
+        "active": -641,
+        "drawdown": 1662,
+        "turnover": 11.61,
+        "formula": "rank(ts_mean(volume/delay(volume,1)-1,5))"
+      }
+    },
+    {
+      "id": "2026-02-01/3-5",
+      "A": {
+        "active": 138,
+        "drawdown": 1212,
+        "turnover": 9.59,
+        "formula": "rank(close/delay(close,5)-1)"
+      },
+      "B": {
+        "active": -471,
+        "drawdown": 1973,
+        "turnover": 10.48,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      }
+    },
+    {
+      "id": "2026-02-01/3-5-reverse",
+      "A": {
+        "active": -471,
+        "drawdown": 1973,
+        "turnover": 10.48,
+        "formula": "rank(delay(close,1)/close-1)*rank(volume/delay(volume,1)-1)"
+      },
+      "B": {
+        "active": 138,
+        "drawdown": 1212,
+        "turnover": 9.59,
+        "formula": "rank(close/delay(close,5)-1)"
+      }
+    }
+  ]
+}

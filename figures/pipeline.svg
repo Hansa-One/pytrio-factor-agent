@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="chart-title chart-desc" xml:lang="zh-CN">
 <title id="chart-title">一份 27B 权重，接力训练三次</title>
 <desc id="chart-desc">上排是训练过程，下排是各阶段的验收。横向传递完整训练状态，向下导出推理权重。</desc>
-<metadata>[{&quot;path&quot;: &quot;examples/alpha-sft-27b-e1-run/config.json&quot;, &quot;sha256&quot;: &quot;62812a7b6c8b6dd8b285dc93fcdb1d04e51aca3c3ada91459906ed4e0ca5d5a2&quot;}, {&quot;path&quot;: &quot;../feedback_rl/results/train/group.json&quot;, &quot;sha256&quot;: &quot;8afd6ef40f11cb3d3d22ad7adf34935b6eab9cc64f5ef5057ced128568c42ece&quot;}, {&quot;path&quot;: &quot;../../examples/review-lab/config.json&quot;, &quot;sha256&quot;: &quot;3ae9c9827a355a3be3591ab63dbf40f0f685dd45567281c0d2046b0a2dd48eb1&quot;}]</metadata>
+<metadata>[{&quot;path&quot;: &quot;examples/alpha-sft-27b-e1-run/config.json&quot;, &quot;sha256&quot;: &quot;62812a7b6c8b6dd8b285dc93fcdb1d04e51aca3c3ada91459906ed4e0ca5d5a2&quot;}, {&quot;path&quot;: &quot;../feedback_rl/results/train/group.json&quot;, &quot;sha256&quot;: &quot;8afd6ef40f11cb3d3d22ad7adf34935b6eab9cc64f5ef5057ced128568c42ece&quot;}, {&quot;path&quot;: &quot;../../examples/style-lab/drawdown-config.json&quot;, &quot;sha256&quot;: &quot;9fa4c709c7b91a8b8b4594c2c44d7570765b582d137646065b4510bc05c88a46&quot;}]</metadata>
 <style>text{font-family:sans-serif;font-variant-numeric:tabular-nums}.tick{fill:#60717b;font-size:17px}.note{fill:#60717b;font-size:17px}</style>
 <rect x="0.00" y="0.00" width="1200.00" height="800.00" fill="#fffefa"><title></title></rect>
 <line x1="64.00" y1="40.00" x2="108.00" y2="40.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
@@ -43,20 +43,20 @@
 <rect x="447.00" y="502.00" width="5.00" height="108.00" fill="#59718d"><title></title></rect>
 <text x="600.00" y="545.00" font-size="25" font-weight="700" fill="#59718d" text-anchor="middle" class="">同题配对评测</text>
 <text x="600.00" y="583.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">检查动作与提交后的成绩</text>
-<text x="830.00" y="218.00" font-size="27" font-weight="700" fill="#22333d" text-anchor="start" class="">03   做取舍</text>
+<text x="830.00" y="218.00" font-size="27" font-weight="700" fill="#22333d" text-anchor="start" class="">03   学偏好</text>
 <rect x="830.00" y="251.00" width="306.00" height="108.00" fill="#e5f3f1"><title></title></rect>
 <rect x="830.00" y="251.00" width="5.00" height="108.00" fill="#137e87"><title></title></rect>
-<text x="983.00" y="294.00" font-size="25" font-weight="700" fill="#137e87" text-anchor="middle" class="">监督微调  ·  12 步</text>
-<text x="983.00" y="332.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">48 对公式 → 三种动作</text>
+<text x="983.00" y="294.00" font-size="25" font-weight="700" fill="#137e87" text-anchor="middle" class="">每份模型  ·  12 步</text>
+<text x="983.00" y="332.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">24 次选择 → 正反 48 题</text>
 <line x1="983.00" y1="359.00" x2="983.00" y2="497.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
 <line x1="983.00" y1="497.00" x2="976.00" y2="485.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
 <line x1="983.00" y1="497.00" x2="990.00" y2="485.00" stroke="#59718d" stroke-width="3" stroke-dasharray=""/>
 <text x="999.00" y="435.00" font-size="20" font-weight="400" fill="#59718d" text-anchor="start" class="">sampler</text>
 <rect x="830.00" y="502.00" width="306.00" height="108.00" fill="#edf1f6"><title></title></rect>
 <rect x="830.00" y="502.00" width="5.00" height="108.00" fill="#59718d"><title></title></rect>
-<text x="983.00" y="545.00" font-size="25" font-weight="700" fill="#59718d" text-anchor="middle" class="">24 题 + 新提案复评</text>
-<text x="983.00" y="583.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">分开看规则命中和持出增量</text>
+<text x="983.00" y="545.00" font-size="25" font-weight="700" fill="#59718d" text-anchor="middle" class="">换 20 对方案试试</text>
+<text x="983.00" y="583.00" font-size="20" font-weight="400" fill="#22333d" text-anchor="middle" class="">比较你和模型选得是否一致</text>
 <line x1="64.00" y1="675.00" x2="1136.00" y2="675.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
 <text x="64.00" y="719.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">继续训练用 state；让模型回答问题用 sampler。第二、三篇恢复权重时都重新初始化优化器。</text>
-<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：config.json   /   group.json   /   config.json</text>
+<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：config.json   /   group.json   /   drawdown-config.json</text>
 </svg>

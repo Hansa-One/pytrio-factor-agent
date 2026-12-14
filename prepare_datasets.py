@@ -68,6 +68,7 @@ def main():
         prepare_panel('self-edit-v1', '2024-11-01', '2026-04-30')
         run('-m', 'quant_tutorial.self_edit')
         run('-m', 'quant_tutorial.review_lab', '--rebuild')
+        run('-m', 'quant_tutorial.style_lab', '--rebuild')
     print(f'{mode}: verified')
 
 

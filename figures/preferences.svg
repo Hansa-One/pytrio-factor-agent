@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="chart-title chart-desc" xml:lang="zh-CN">
+<title id="chart-title">同一张成绩单，两个模型怎么选？</title>
+<desc id="chart-desc">只看两项指标各有胜负的 12 对方案。每对交换左右位置再问一次，共 24 次。</desc>
+<metadata>[{&quot;path&quot;: &quot;../../examples/style-lab/before.jsonl&quot;, &quot;sha256&quot;: &quot;69d87321adb47776e80dcb2bdd72bc061d2f1041c7bcb95f7c822ce0b2020646&quot;}, {&quot;path&quot;: &quot;../../examples/style-lab/drawdown.jsonl&quot;, &quot;sha256&quot;: &quot;7c642406973c5dfafe2e5170f4a16363d595737b7d62a2d900405e1d004a2e11&quot;}, {&quot;path&quot;: &quot;../../examples/style-lab/return.jsonl&quot;, &quot;sha256&quot;: &quot;7f50021c1607cba09aa5154d0dcb1e1168eb360d6df35ba124f1cd898f6f6dca&quot;}]</metadata>
+<style>text{font-family:sans-serif;font-variant-numeric:tabular-nums}.tick{fill:#60717b;font-size:17px}.note{fill:#60717b;font-size:17px}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="800.00" fill="#fffefa"><title></title></rect>
+<line x1="64.00" y1="40.00" x2="108.00" y2="40.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<text x="64.00" y="88.00" font-size="34" font-weight="700" fill="#22333d" text-anchor="start" class="">同一张成绩单，两个模型怎么选？</text>
+<text x="1136.00" y="49.00" font-size="20" font-weight="700" fill="#137e87" text-anchor="end" class="">03   /   PERSONAL</text>
+<text x="64.00" y="132.00" font-size="23" font-weight="400" fill="#60717b" text-anchor="start" class="">只看两项指标各有胜负的 12 对方案。每对交换左右位置再问一次，共 24 次。</text>
+<text x="392.00" y="225.00" font-size="25" font-weight="600" fill="#137e87" text-anchor="middle" class="">选择较小回撤</text>
+<text x="875.00" y="225.00" font-size="25" font-weight="600" fill="#59718d" text-anchor="middle" class="">选择较高净超额</text>
+<text x="65.00" y="318.00" font-size="25" font-weight="700" fill="#22333d" text-anchor="start" class="">训练前</text>
+<rect x="225.00" y="287.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="262.00" y="287.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="299.00" y="287.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="336.00" y="287.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="373.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="410.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="447.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="484.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="521.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="558.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="595.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="632.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="669.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="706.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="743.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="780.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="817.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="854.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="891.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="928.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="965.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="1002.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="1039.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="1076.00" y="287.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<text x="225.00" y="368.00" font-size="23" font-weight="400" fill="#137e87" text-anchor="start" class="">4 次</text>
+<text x="1110.00" y="368.00" font-size="23" font-weight="400" fill="#59718d" text-anchor="end" class="">20 次</text>
+<text x="65.00" y="446.00" font-size="25" font-weight="700" fill="#22333d" text-anchor="start" class="">低回撤版</text>
+<rect x="225.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="262.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="299.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="336.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="373.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="410.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="447.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="484.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="521.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="558.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="595.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="632.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="669.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="706.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="743.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="780.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="817.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="854.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="891.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="928.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="965.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="1002.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="1039.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<rect x="1076.00" y="415.00" width="33.00" height="46.00" fill="#137e87"><title></title></rect>
+<text x="225.00" y="496.00" font-size="23" font-weight="400" fill="#137e87" text-anchor="start" class="">24 次</text>
+<text x="1110.00" y="496.00" font-size="23" font-weight="400" fill="#59718d" text-anchor="end" class="">0 次</text>
+<text x="65.00" y="574.00" font-size="25" font-weight="700" fill="#22333d" text-anchor="start" class="">高超额版</text>
+<rect x="225.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="262.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="299.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="336.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="373.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="410.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="447.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="484.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="521.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="558.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="595.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="632.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="669.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="706.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="743.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="780.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="817.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="854.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="891.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="928.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="965.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="1002.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="1039.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<rect x="1076.00" y="543.00" width="33.00" height="46.00" fill="#59718d"><title></title></rect>
+<text x="225.00" y="624.00" font-size="23" font-weight="400" fill="#137e87" text-anchor="start" class="">0 次</text>
+<text x="1110.00" y="624.00" font-size="23" font-weight="400" fill="#59718d" text-anchor="end" class="">24 次</text>
+<line x1="225.00" y1="390.00" x2="1110.00" y2="390.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<line x1="225.00" y1="518.00" x2="1110.00" y2="518.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<line x1="64.00" y1="675.00" x2="1136.00" y2="675.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="64.00" y="719.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">每格是一次选择，按类型汇总。这里比较的是选股研究偏好，不是未来的盈利次数。</text>
+<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：before.jsonl   /   drawdown.jsonl   /   return.jsonl</text>
+</svg>

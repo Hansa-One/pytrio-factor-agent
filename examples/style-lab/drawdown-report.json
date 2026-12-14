@@ -1,0 +1,18 @@
+{
+  "before/count": 40,
+  "before/conflicts": 24,
+  "before/invalid": 0,
+  "before/consistent": 18,
+  "before/drawdown": 20,
+  "before/return": 36,
+  "before/drawdown_conflict": 4,
+  "before/return_conflict": 20,
+  "after/count": 40,
+  "after/conflicts": 24,
+  "after/invalid": 0,
+  "after/consistent": 20,
+  "after/drawdown": 40,
+  "after/return": 16,
+  "after/drawdown_conflict": 24,
+  "after/return_conflict": 0
+}

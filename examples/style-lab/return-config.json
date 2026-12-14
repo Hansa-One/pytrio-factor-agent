@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "source": "07acf34a2130f7dfbd25430bd24526a348713ba2a3aeccb90de5f8292828a7d2",
+  "cards": "9107b627812c2d86dc67fd2ca568f8b71eb8193f2ac56ad3a81a8fdc0b0e155e",
+  "style": "return",
+  "labels": null,
+  "system": "两份量化研究方案使用相同股票池、时间和费用。根据你学到的研究偏好选一份继续研究。只回答 A 或 B。",
+  "steps": 12,
+  "lr": 5e-05,
+  "seed": 17,
+  "batch": 12,
+  "epochs": 3,
+  "train_tokens": 16428,
+  "prefill": 4530,
+  "calls": 40,
+  "estimated_cny": 0.32474994
+}

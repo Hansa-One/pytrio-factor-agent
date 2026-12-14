@@ -284,11 +284,11 @@ def overview():
     fig = Figure('00   /   PIPELINE', '一份 27B 权重，接力训练三次',
                  '上排是训练过程，下排是各阶段的验收。横向传递完整训练状态，向下导出推理权重。',
                  SFT / 'examples/alpha-sft-27b-e1-run/config.json', GROUP,
-                 ROOT / 'examples/review-lab/config.json')
+                 ROOT / 'examples/style-lab/drawdown-config.json')
     stages = [
         ('01   写公式', '监督微调  ·  18 步', '中文意图 → 公式 JSON', '144 道组合题', '比较公式数值与缺失位置'),
         ('02   改假设', '策略更新  ·  1 步', '同题四条轨迹 → 组内优势', '同题配对评测', '检查动作与提交后的成绩'),
-        ('03   做取舍', '监督微调  ·  12 步', '48 对公式 → 三种动作', '24 题 + 新提案复评', '分开看规则命中和持出增量'),
+        ('03   学偏好', '每份模型  ·  12 步', '24 次选择 → 正反 48 题', '换 20 对方案试试', '比较你和模型选得是否一致'),
     ]
     for i, (name, training, target, task, score) in enumerate(stages):
         x = 64 + 383 * i

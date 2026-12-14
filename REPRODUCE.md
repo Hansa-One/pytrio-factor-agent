@@ -14,7 +14,7 @@
 
 ## A. 不下载行情：先看模型交了什么卷
 
-要做正文的四周、六周对照，把下方示范命令里的 `-m quant_tutorial.review_lab --transfer` 换成 `plot_volume_case.py --weeks 4` 和 `plot_volume_case.py --weeks 6`。三列余额按 100 起算：`volume` 是只看放量，`combined` 是乘上回落排名，`equal` 是同池等权。中途读数不额外清仓。
+要做正文的四周、六周对照，把下方示范命令里的 `-m quant_tutorial.style_lab` 换成 `plot_volume_case.py --weeks 4` 和 `plot_volume_case.py --weeks 6`。三列余额按 100 起算：`volume` 是只看放量，`combined` 是乘上回落排名，`equal` 是同池等权。中途读数不额外清仓。
 
 如果你没写过 Python，先试这一步。我们把模型当时说过的话、每一轮的分数都存成了文件。下面的程序替你读文件、核对公式、重算分差。**它不会连接模型，也不会下单。**
 
@@ -23,18 +23,18 @@
 3. **Windows**：在刚才那个文件夹的地址栏输入 `cmd`，按回车。在弹出的窗口中粘贴下面一行，再按回车：
 
 ```bat
-py -3 -m quant_tutorial.review_lab --transfer
+py -3 -m quant_tutorial.style_lab
 ```
 
 **Mac 或 Linux**：打开终端，输入 `cd` 和一个空格，把解压后的项目文件夹拖进终端，按回车。然后运行：
 
 ```sh
-python3 -m quant_tutorial.review_lab --transfer
+python3 -m quant_tutorial.style_lab
 ```
 
 如果提示 `No module named 'quant_tutorial'`，先别急着装包。多半是目录没进对。Windows 输入 `dir`，Mac 或 Linux 输入 `ls`，检查列表里有没有 `quant_tutorial`。
 
-第一行应为 `同题复测：16/24 → 24/24`。找 `2025-10` 看原式和改式的净收益，再找 `2024-06`，比较两份权重在新提案中唯一一次改变持仓的结果。`--transfer` 只追加作者已存档的新题复算，不会触发采样。
+前三行是原模型、低回撤版和高超额版的选择统计。往下找 `2025-08-01/3-6`，查看同题选 A 和 B 的例子。想复算总集篇的百元案例，使用 `python3 -m quant_tutorial.review_lab`，看 `2025-10` 行。
 
 要逐项检查第一、二篇和旧版判断器，另运行 `python3 -m quant_tutorial.revision_decision_report`。旧版五窗为三胜一平；它的选择器与新版不同，分数不能混用。
 
@@ -45,6 +45,7 @@ python3 prepare_datasets.py check
 python3 plot_volume_case.py
 python3 plot_series.py
 python3 plot_review_lab.py
+python3 plot_styles.py
 python3 reproduce/alpha101_sft/plot_results.py
 ```
 
@@ -83,7 +84,7 @@ python -m pip install -r reproduce/feedback_rl/requirements.txt
 
 **第二阶段，没有一份现成的“正确改式”表。** 用 `all` 准备的 2022 年 9 月行情做工具反馈，10–11 月给最终提交打分。训练时从自己的初始权重重新采四条轨迹。包内的[历史轨迹](reproduce/feedback_rl/results/train/trajectories.jsonl)是供核对的记录，不能把它的旧采样概率当作自己模型的。2023 年相同时段只作这一阶段的评测。
 
-**第三阶段，教模型按可见证据审查改式。** `all` 已经复用了前两组行情。8 个模板在 2022 年与 2023 年的 9–10 月、10–11 月打分，过滤无效分数，各类按哈希排序取 16 对。历史窗口互有重叠。训练标签只看整窗差与分周胜负，不使用后一个月。`python -m quant_tutorial.review_lab --rebuild` 可再次验证这批训练题及评测。
+**第三阶段，学习个人偏好。** `all` 取前两批行情作训练示范，用后续 4 个可用窗口生成测试题。每题比较两份回测，训练 24 对、测试 20 对，各交换位置再问一次。卡片由 `python -m quant_tutorial.style_lab --rebuild` 核对。旧的换式判断作为历史回放保留。
 
 **旧版实验（可选）。** 旧的 4B 中文公式实验提供三条轨迹，取各自首个有效式与后续不同式配对。2022-04-08 至 05-13 的反馈进入提示，05-16 至 06-27 的改式净超额减原式净超额只用于打标签。超过 +1 个百分点接受，低于 −1 保留，其余暂缓。共 10 对，依次为 2、6、2，实际只有一个市场窗口。训练的是 27B。六道秋季题是已公开的开发题，不是新盲测。
 
@@ -134,24 +135,17 @@ export PYTRIO_API_KEY SWANLAB_API_KEY SWANLAB_PROJ_NAME
 
 完成后，打开 `reproduce/alpha101_sft/work/my-epoch1/`。`dev_answers.jsonl` 是你的模型交的答卷，`checkpoint.json` 里有继续训练要用的 `state`。**先翻翻自己的答卷。** 它有没有把开盘价写成收盘价？有没有在公式之外多说几句？这比只看损失曲线更容易发现下一步该教什么。
 
-### 后两篇的预检（不计费）
+### 第二篇：训练自主修改能力
 
-在 B 完成 `python prepare_datasets.py all`。以下预检只使用归档和本地文件，分词器在不同子工程中各有固定的相对路径。`review_run` 这里使用的是作者第二篇的归档记录，付费命令才换成你自己的。
+在 B 完成 `python prepare_datasets.py all`，再在根目录运行以下本地预检。第一篇的环境变量仍需在付费命令执行时有效。
 
 ```sh
-(
-  set -eu
-  cd reproduce/feedback_rl
-  python prepare.py tokenizer
-  python train.py
-)
+(cd reproduce/feedback_rl && python prepare.py tokenizer && python train.py)
 python reproduce/alpha101_sft/prepare_tokenizer.py
-python -m quant_tutorial.review_run
+python -m quant_tutorial.style_run --style drawdown --baseline
 ```
 
-### 继续训练和五窗推理（会计费）
-
-第一篇训练和后两篇预检成功后再执行。确保密钥仍在当前终端生效，使用没有创建过的输出目录。下方例子从第一篇的 `work/my-epoch1` 接着训练。
+以下第二篇命令会计费，从你自己的第一篇存档继续。每一阶段使用新的输出目录。
 
 ```sh
 (
@@ -161,32 +155,30 @@ python -m quant_tutorial.review_run
   cd ../feedback_rl
   python train.py --execute --state "$SFT_STATE" \
     --state-config ../alpha101_sft/work/my-epoch1/config.json --output work/my-train
-  cd ../..
-  python -m quant_tutorial.review_run --execute \
-    --checkpoint reproduce/feedback_rl/work/my-train/checkpoint.json --output work/my-review
-  python -m quant_tutorial.review_lab --run work/my-review
 )
 ```
 
-第二篇若所有奖励相同会跳过更新。没有 `final_state` 就不能继续。第三篇从该存档恢复，重新初始化优化器。它固定随包的八条改式，不会重新生成候选。训练 12 步，保存前后两个 sampler，各采 24 次，写出 `answers.jsonl`，再存 `lock.json`，最后核算持出期。固定种子并不保证重训能逐字复现作者的结果。
+若四条轨迹奖励完全相同，训练器会跳过更新；没有 `final_state` 就不能继续。用归档复算不用这一步。
 
-断线时先核实服务端和 `checkpoint.json`。`optimizer_pending` 代表一次更新尚未确认，不要重提。仅 `status=evaluating` 时，可将 `review_run` 命令的 `--execute` 换成 `--resume-eval`，其他路径不变；只接着采样，不更新模型。
+### 第三篇：把你自己的选择交给模型
 
-| 阶段 | 目标 | 更新 | 下一步所用文件 |
-|---|---|---:|---|
-| 写公式 | 公式 JSON 和结束符 | 18 | `checkpoint.json` 的 `state` 和同目录 `config.json` |
-| 看反馈改式 | 提交的组内相对奖励 | 1 | `checkpoint.json` 的 `final_state` |
-| 判断修改 | 动作词和结束符 | 12 | `checkpoint.json` 的 `before`、`after` |
-
-## E. 可选：追加 2024 年提案与明确提示词对照
-
-在 B 的环境下运行 `python prepare_datasets.py transfer`。约 97 MB 的行情源文件，覆盖 2023-11-01 至 2025-01-27，缓存与 `all` 部分重叠。默认验证现有归档，不调用模型。
-
-以下命令才会再次计费，不做参数更新。它用第二篇的权重新提案、对两版模型做同题评测，再给第二篇权重明示门槛。四个窗口共最多 56 次采样，作者这次 53 次。新提案不可直接和作者的逐题动作对齐，请看自己输出的 `report.json`。若中断，沿用同一目录可复用已经保存的回答。
+无需改代码。从根目录做下面两组题，输入 A 或 B。24 对训练公式有 23 份不同的数值题面，重复的一份自动沿用原选择。若前面已保存 `my-choices.json`，跳过第一行。20 对测试题另存一份，不参与训练。不要分享个人答卷。
 
 ```sh
-python -m quant_tutorial.review_transfer --execute \
-  --checkpoint work/my-review/checkpoint.json --output work/my-transfer
+python3 -m quant_tutorial.style_lab --label my-choices.json
+python3 -m quant_tutorial.style_lab --test-label my-check.json
+python -m quant_tutorial.style_run --labels my-choices.json --baseline \
+  --checkpoint reproduce/feedback_rl/work/my-train/checkpoint.json
 ```
 
-[第一篇](reproduce/alpha101_sft/README.md) · [第二篇](reproduce/feedback_rl/README.md) · [第三篇](PART_3_REVISION_TRAIN.md)
+确认 `steps=12`、`calls=80` 和本次预估用量。以下第一条命令计费，第二条只做本地比对。训练请求会把题卡和你的示范选择发给 PyTRIO，测试标签留在本地。SwanLab 记录训练配置与指标。不要使用包含真实账户信息的文件名或目录名。
+
+```sh
+python -m quant_tutorial.style_run --labels my-choices.json --baseline --execute \
+  --checkpoint reproduce/feedback_rl/work/my-train/checkpoint.json --output work/my-style
+python -m quant_tutorial.style_lab --compare work/my-style --test-label my-check.json
+```
+
+比较更新前后的符合次数。`work/my-style/checkpoint.json` 中 `after` 是推理权重引用，`state` 可供继续训练。断线先看 `checkpoint.json`、`steps.jsonl` 和服务端状态，`optimizer_pending` 表示更新尚未确认，别直接重提。两份模拟模型的复现命令、卡片和读数见[第三篇](PART_3_REVISION_TRAIN.md)。
+
+历史版本的固定规则实验与扩展评测另见 [v1.4.0 指南](https://github.com/Hansa-One/pytrio-factor-agent/blob/v1.4.0/REPRODUCE.md)。
