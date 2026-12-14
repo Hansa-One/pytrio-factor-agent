@@ -1,6 +1,6 @@
 # 用 PyTRIO 训练一个会优化量化因子的 27B Agent
 
-**[我让 AI 改了个放量选股公式。头四周，它周周输给原版](COMPLETE_TUTORIAL.md)**
+**[打不过量化，就加入量化？普通人的第一次量化实验](COMPLETE_TUTORIAL.md)**
 
 第一周只换了一只，换进去的跌得更多。六周后，原式亏 12.91%，新式亏 1.17%。[看首周 K 线](figures/volume_candles.svg) · [数据集准备和复现命令](REPRODUCE.md)
 
