@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="chart-title chart-desc" xml:lang="zh-CN">
+<title id="chart-title">换一条公式，跟一直保留原式相比</title>
+<desc id="chart-desc">每根柱子是更新后选中版本减原式的当月净收益，单位为百分点。两组实验分开计算。</desc>
+<metadata>[{&quot;path&quot;: &quot;../../examples/review-lab/lock.json&quot;, &quot;sha256&quot;: &quot;6a13764a081d1f42cd00a313af907454e60d608b629652164632099998ea572c&quot;}, {&quot;path&quot;: &quot;../../examples/review-lab/scores.json&quot;, &quot;sha256&quot;: &quot;7bf322ff3d8d183519c7b1eb745aa8a3130d23e77976455302f0655e62a84a67&quot;}, {&quot;path&quot;: &quot;../../examples/review-lab/transfer/lock.json&quot;, &quot;sha256&quot;: &quot;0a8aabde6a0314387965385b46180585144175ba5033fa71efb848aafacd64fe&quot;}, {&quot;path&quot;: &quot;../../examples/review-lab/transfer/report.json&quot;, &quot;sha256&quot;: &quot;7d1b3ad523f420c8e60000d9ff2dea0c627f7681c8c9256c40293ae438212530&quot;}]</metadata>
+<style>text{font-family:sans-serif;font-variant-numeric:tabular-nums}.tick{fill:#60717b;font-size:17px}.note{fill:#60717b;font-size:17px}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="800.00" fill="#fffefa"><title></title></rect>
+<line x1="64.00" y1="40.00" x2="108.00" y2="40.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<text x="64.00" y="88.00" font-size="34" font-weight="700" fill="#22333d" text-anchor="start" class="">换一条公式，跟一直保留原式相比</text>
+<text x="1136.00" y="49.00" font-size="20" font-weight="700" fill="#137e87" text-anchor="end" class="">03   /   REPLAY</text>
+<text x="64.00" y="132.00" font-size="23" font-weight="400" fill="#60717b" text-anchor="start" class="">每根柱子是更新后选中版本减原式的当月净收益，单位为百分点。两组实验分开计算。</text>
+<line x1="794.00" y1="169.00" x2="794.00" y2="646.00" stroke="#60717b" stroke-width="2" stroke-dasharray=""/>
+<text x="64.00" y="213.00" font-size="22" font-weight="700" fill="#22333d" text-anchor="start" class="">原有提案</text>
+<text x="197.00" y="213.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="start" class="">2025-04</text>
+<rect x="794.00" y="193.00" width="46.08" height="26.00" fill="#137e87"><title></title></rect>
+<text x="852.08" y="213.00" font-size="21" font-weight="600" fill="#137e87" text-anchor="start" class="">+1.486</text>
+<text x="197.00" y="264.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="start" class="">2025-07</text>
+<text x="806.00" y="264.00" font-size="21" font-weight="600" fill="#137e87" text-anchor="start" class="">0  沿用原式</text>
+<text x="197.00" y="315.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="start" class="">2025-10</text>
+<rect x="794.00" y="295.00" width="165.37" height="26.00" fill="#137e87"><title></title></rect>
+<text x="971.37" y="315.00" font-size="21" font-weight="600" fill="#137e87" text-anchor="start" class="">+5.335</text>
+<text x="197.00" y="366.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="start" class="">2026-01</text>
+<text x="405.00" y="366.00" font-size="20" font-weight="400" fill="#60717b" text-anchor="start" class="">缺少开盘估值，不计分</text>
+<text x="197.00" y="417.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="start" class="">2026-04</text>
+<text x="806.00" y="417.00" font-size="21" font-weight="600" fill="#137e87" text-anchor="start" class="">0  沿用原式</text>
+<text x="64.00" y="474.00" font-size="22" font-weight="700" fill="#22333d" text-anchor="start" class="">新提案</text>
+<text x="197.00" y="474.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="start" class="">2024-03</text>
+<rect x="794.00" y="454.00" width="115.90" height="26.00" fill="#137e87"><title></title></rect>
+<text x="921.90" y="474.00" font-size="21" font-weight="600" fill="#137e87" text-anchor="start" class="">+3.739</text>
+<text x="197.00" y="525.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="start" class="">2024-06</text>
+<rect x="794.00" y="505.00" width="132.39" height="26.00" fill="#137e87"><title></title></rect>
+<text x="938.39" y="525.00" font-size="21" font-weight="600" fill="#137e87" text-anchor="start" class="">+4.271</text>
+<text x="197.00" y="576.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="start" class="">2024-09</text>
+<rect x="411.74" y="556.00" width="382.26" height="26.00" fill="#a56b25"><title></title></rect>
+<text x="399.74" y="576.00" font-size="21" font-weight="600" fill="#a56b25" text-anchor="end" class="">−12.331</text>
+<text x="197.00" y="627.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="start" class="">2024-12</text>
+<rect x="794.00" y="607.00" width="74.39" height="26.00" fill="#137e87"><title></title></rect>
+<text x="880.39" y="627.00" font-size="21" font-weight="600" fill="#137e87" text-anchor="start" class="">+2.400</text>
+<line x1="64.00" y1="675.00" x2="1136.00" y2="675.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="64.00" y="719.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">新提案四次有三次胜过原式，但九月的落后抵消了其余三次改善。胜率和平均增量要一起看。</text>
+<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：lock.json   /   scores.json   /   lock.json   /   report.json</text>
+</svg>

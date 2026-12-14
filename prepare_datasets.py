@@ -50,11 +50,14 @@ def rebuild():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', nargs='?', default='check', choices=['check', 'case', 'all', 'rebuild'],
+    parser.add_argument('mode', nargs='?', default='check', choices=['check', 'case', 'all', 'rebuild', 'transfer'],
                         help='check packaged files; case: 2023 candles; all: case plus RL and five windows; rebuild: regenerate both packaged corpora')
     mode = parser.parse_args().mode
     verify(INTENT, INTENT)
     verify(REVISION, REVISION)
+    if mode == 'transfer':
+        prepare_panel('review-transfer', '2023-11-01', '2025-01-27')
+        run('-m', 'quant_tutorial.review_transfer')
     if mode == 'rebuild':
         rebuild()
     if mode in ('case', 'all'):
@@ -64,6 +67,7 @@ def main():
         run('prepare.py', 'train', cwd=RL)
         prepare_panel('self-edit-v1', '2024-11-01', '2026-04-30')
         run('-m', 'quant_tutorial.self_edit')
+        run('-m', 'quant_tutorial.review_lab', '--rebuild')
     print(f'{mode}: verified')
 
 

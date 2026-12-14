@@ -1,0 +1,12 @@
+{"train/loss_sum": 11.211179733276367, "train/loss_mean": 0.4671324888865153, "train/token_count": 24.0, "optimizer/learning_rate": 5e-05, "optimizer/grad_norm": 6.915129243497467, "step": 1}
+{"train/loss_sum": 14.959299087524414, "train/loss_mean": 0.6233041286468506, "train/token_count": 24.0, "optimizer/learning_rate": 5e-05, "optimizer/grad_norm": 9.151130882166337, "step": 2}
+{"train/loss_sum": 8.699028015136719, "train/loss_mean": 0.3624595006306966, "train/token_count": 24.0, "optimizer/grad_norm": 4.312313179121896, "optimizer/learning_rate": 5e-05, "step": 3}
+{"train/loss_sum": 2.587198257446289, "train/loss_mean": 0.10779992739359538, "train/token_count": 24.0, "optimizer/learning_rate": 5e-05, "optimizer/grad_norm": 1.915874110261186, "step": 4}
+{"train/loss_sum": 1.0583934783935547, "train/loss_mean": 0.04409972826639811, "train/token_count": 24.0, "optimizer/learning_rate": 5e-05, "optimizer/grad_norm": 0.851890827066191, "step": 5}
+{"train/loss_sum": 1.7373008728027344, "train/loss_mean": 0.0723875363667806, "train/token_count": 24.0, "optimizer/learning_rate": 5e-05, "optimizer/grad_norm": 3.685541697260548, "step": 6}
+{"train/loss_sum": 0.10324668884277344, "train/loss_mean": 0.0043019453684488935, "train/token_count": 24.0, "optimizer/learning_rate": 5e-05, "optimizer/grad_norm": 0.300280872270026, "step": 7}
+{"train/loss_sum": 0.0070858001708984375, "train/loss_mean": 0.0002952416737874349, "train/token_count": 24.0, "optimizer/learning_rate": 5e-05, "optimizer/grad_norm": 0.015790003304615684, "step": 8}
+{"train/loss_sum": 0.07460784912109375, "train/loss_mean": 0.0031086603800455728, "train/token_count": 24.0, "optimizer/grad_norm": 0.2668684405598883, "optimizer/learning_rate": 5e-05, "step": 9}
+{"train/loss_sum": 0.00899505615234375, "train/loss_mean": 0.00037479400634765625, "train/token_count": 24.0, "optimizer/grad_norm": 0.036335041321793216, "optimizer/learning_rate": 5e-05, "step": 10}
+{"train/loss_sum": 0.007495880126953125, "train/loss_mean": 0.0003123283386230469, "train/token_count": 24.0, "optimizer/learning_rate": 5e-05, "optimizer/grad_norm": 0.04295589732483845, "step": 11}
+{"train/loss_sum": 0.00063323974609375, "train/loss_mean": 2.6384989420572918e-05, "train/token_count": 24.0, "optimizer/learning_rate": 5e-05, "optimizer/grad_norm": 0.0033768291364324353, "step": 12}

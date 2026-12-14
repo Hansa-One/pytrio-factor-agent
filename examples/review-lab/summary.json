@@ -1,0 +1,42 @@
+{
+  "before": {
+    "correct": 5,
+    "invalid": 0,
+    "mean_active": 0.030738173990846218,
+    "mean_gain": 0.01705211702003928,
+    "wins": 2,
+    "losses": 0
+  },
+  "after": {
+    "correct": 8,
+    "invalid": 0,
+    "mean_active": 0.030738173990846218,
+    "mean_gain": 0.01705211702003928,
+    "wins": 2,
+    "losses": 0
+  },
+  "rule": {
+    "correct": 8,
+    "invalid": 0,
+    "mean_active": 0.030738173990846218,
+    "mean_gain": 0.01705211702003928,
+    "wins": 2,
+    "losses": 0
+  },
+  "visible": {
+    "correct": 5,
+    "invalid": 0,
+    "mean_active": 0.027920421071084944,
+    "mean_gain": 0.014234364100278007,
+    "wins": 3,
+    "losses": 1
+  },
+  "original": {
+    "correct": 3,
+    "invalid": 0,
+    "mean_active": 0.013686056970806937,
+    "mean_gain": 0.0,
+    "wins": 0,
+    "losses": 0
+  }
+}

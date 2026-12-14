@@ -1,4 +1,4 @@
-"""Estimate PyTRIO usage for the four paid commands in COMPLETE_TUTORIAL.md."""
+"""Estimate the three paid training commands and optional evaluations."""
 import argparse
 import json
 from decimal import Decimal
@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SFT = ROOT / 'reproduce/alpha101_sft/examples'
 RL = ROOT / 'reproduce/feedback_rl/results'
-DEV = ROOT / 'examples/revision-accept-27b-step1'
+DEV = ROOT / 'examples/review-lab'
 
 
 def read(path):
@@ -28,18 +28,12 @@ def usage():
     metrics = read(RL / 'train/report.json')['metrics']
     yield '第二篇 RL + 四条训练轨迹', (
         int(metrics['forward/token_count']), metrics['train/input_tokens'], metrics['train/output_tokens'])
-    # The six prompts were unchanged. Use their archived token IDs, not the old completions.
-    prompts = {r['id']: len(r[key]) for batch, key in [(1, 'prompt_ids'), (2, 'prompt_tokens')]
-               for r in read(ROOT / f'examples/revision-judge-dev{batch}/answers.json')}
+    cfg = read(DEV / 'config.json')
     answers = lines(DEV / 'answers.jsonl')
-    if len(answers) != 6 or prompts.keys() != {r['id'] for r in answers}:
-        raise ValueError('development prompt IDs differ from archived answers')
-    yield '第三篇 SFT + 六次开发采样', (
-        read(DEV / 'config.json')['input_tokens'], sum(prompts.values()), sum(len(r['tokens']) for r in answers))
-    calls = [read(path) for path in sorted((ROOT / 'examples/self-edit-v1').glob('call-*.json'))]
-    if len(calls) != 16:
-        raise ValueError('expected the 16 archived calls from the five-window experiment')
-    yield '第三篇 五窗提案和判断', (0, sum(r['input_tokens'] for r in calls), sum(len(r['tokens']) for r in calls))
+    if len(answers) != cfg['calls'] or sum(r['input_tokens'] for r in answers) != cfg['sampling_input']:
+        raise ValueError('incomplete review responses')
+    yield '第三篇 12 步 SFT + 两版各 24 答', (cfg['input_tokens'], cfg['sampling_input'],
+                                       sum(len(r['tokens']) for r in answers))
 
 
 def extra():
@@ -47,6 +41,8 @@ def extra():
     yield '可选 第一篇 144 题双模型盲测', (0, sum(len(r['prompt_ids']) for r in blind), sum(len(r['tokens']) for r in blind))
     paired = lines(RL / 'eval/trajectories.jsonl')
     yield '可选 第二篇 四种子配对评测', (0, sum(r['input_tokens'] for r in paired), sum(r['output_tokens'] for r in paired))
+    check = read(DEV / 'transfer/report.json')
+    yield '可选 第三篇 2024 新提案与完整提示', (0, check['input_tokens'], check['output_tokens'])
 
 
 def main():
@@ -59,7 +55,7 @@ def main():
         parser.error('prices must be finite and nonnegative')
     print('估算，非账单。列顺序：训练 / 采样输入 / 采样输出 / 元')
     totals = [0, 0, 0]
-    for group, label in [(usage(), '总集篇主线'), (extra(), '主线加两组配对评测')]:
+    for group, label in [(usage(), '总集篇主线'), (extra(), '主线加三组可选评测')]:
         for name, counts in group:
             costs = [rate * n / 1_000_000 for rate, n in zip(rates, counts)]
             totals = [a + b for a, b in zip(totals, counts)]

@@ -1,0 +1,13 @@
+{
+  "scope": "Separate historical check designed after the 24-card result, not a prospective blind test. All windows kept. No training.",
+  "windows": [
+    ["2024-01-01", "2024-02-29", "2024-03-01", "2024-03-31"],
+    ["2024-04-01", "2024-05-31", "2024-06-01", "2024-06-30"],
+    ["2024-07-01", "2024-08-31", "2024-09-01", "2024-09-30"],
+    ["2024-10-01", "2024-11-30", "2024-12-01", "2024-12-31"]
+  ],
+  "source": "Frozen Part 2 sampler. Same two proposals for each decision model, same seed and temperature as self-edit-v1. No replacement for invalid attempts.",
+  "rubric_suffix": "明确规则：整窗差大于100基点且胜周超过总周数一半才接受；整窗差小于负100基点且负周超过总周数一半才保留；其余全部暂缓。",
+  "primary": "Evidence-action accuracy on all valid direct proposals. Also report explicit-rule prompt on the same 24 previously tested questions.",
+  "secondary": "Pick highest visible accepted revision or retain original; lock before scoring. Skip unscorable windows with reason. Equal-window net-active gain against original."
+}

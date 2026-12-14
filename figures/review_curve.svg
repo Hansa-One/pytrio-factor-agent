@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="chart-title chart-desc" xml:lang="zh-CN">
+<title id="chart-title">十二次更新，三轮练习</title>
+<desc id="chart-desc">每批十二对公式。纵轴是动作和结束符的平均交叉熵，相邻刻度相差十倍。</desc>
+<metadata>[{&quot;path&quot;: &quot;../../examples/review-lab/steps.jsonl&quot;, &quot;sha256&quot;: &quot;73d40447a638f05868e6555f24a3aacd2fdc9a9f8ba96712a621fbb65e8af4cb&quot;}]</metadata>
+<style>text{font-family:sans-serif;font-variant-numeric:tabular-nums}.tick{fill:#60717b;font-size:17px}.note{fill:#60717b;font-size:17px}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="800.00" fill="#fffefa"><title></title></rect>
+<line x1="64.00" y1="40.00" x2="108.00" y2="40.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<text x="64.00" y="88.00" font-size="34" font-weight="700" fill="#22333d" text-anchor="start" class="">十二次更新，三轮练习</text>
+<text x="1136.00" y="49.00" font-size="20" font-weight="700" fill="#137e87" text-anchor="end" class="">03   /   TRAIN</text>
+<text x="64.00" y="132.00" font-size="23" font-weight="400" fill="#60717b" text-anchor="start" class="">每批十二对公式。纵轴是动作和结束符的平均交叉熵，相邻刻度相差十倍。</text>
+<line x1="193.00" y1="202.00" x2="1120.00" y2="202.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="166.00" y="209.00" font-size="19" font-weight="400" fill="#60717b" text-anchor="end" class="">1</text>
+<line x1="193.00" y1="285.00" x2="1120.00" y2="285.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="166.00" y="292.00" font-size="19" font-weight="400" fill="#60717b" text-anchor="end" class="">0.1</text>
+<line x1="193.00" y1="368.00" x2="1120.00" y2="368.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="166.00" y="375.00" font-size="19" font-weight="400" fill="#60717b" text-anchor="end" class="">0.01</text>
+<line x1="193.00" y1="451.00" x2="1120.00" y2="451.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="166.00" y="458.00" font-size="19" font-weight="400" fill="#60717b" text-anchor="end" class="">0.001</text>
+<line x1="193.00" y1="534.00" x2="1120.00" y2="534.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="166.00" y="541.00" font-size="19" font-weight="400" fill="#60717b" text-anchor="end" class="">0.0001</text>
+<line x1="193.00" y1="617.00" x2="1120.00" y2="617.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="166.00" y="624.00" font-size="19" font-weight="400" fill="#60717b" text-anchor="end" class="">0.00001</text>
+<line x1="518.00" y1="179.00" x2="518.00" y2="625.00" stroke="#60717b" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="850.00" y1="179.00" x2="850.00" y2="625.00" stroke="#60717b" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="227.00" cy="229.44" r="7" fill="#137e87"/>
+<text x="227.00" y="652.00" font-size="20" font-weight="600" fill="#22333d" text-anchor="middle" class="">1</text>
+<line x1="227.00" y1="229.44" x2="310.00" y2="219.04" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="310.00" cy="219.04" r="7" fill="#137e87"/>
+<text x="310.00" y="652.00" font-size="20" font-weight="600" fill="#22333d" text-anchor="middle" class="">2</text>
+<line x1="310.00" y1="219.04" x2="393.00" y2="238.58" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="393.00" cy="238.58" r="7" fill="#137e87"/>
+<text x="393.00" y="652.00" font-size="20" font-weight="600" fill="#22333d" text-anchor="middle" class="">3</text>
+<line x1="393.00" y1="238.58" x2="476.00" y2="282.29" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="476.00" cy="282.29" r="7" fill="#137e87"/>
+<text x="476.00" y="652.00" font-size="20" font-weight="600" fill="#22333d" text-anchor="middle" class="">4</text>
+<line x1="476.00" y1="282.29" x2="559.00" y2="314.51" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="559.00" cy="314.51" r="7" fill="#137e87"/>
+<text x="559.00" y="652.00" font-size="20" font-weight="600" fill="#22333d" text-anchor="middle" class="">5</text>
+<line x1="559.00" y1="314.51" x2="642.00" y2="296.65" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="642.00" cy="296.65" r="7" fill="#137e87"/>
+<text x="642.00" y="652.00" font-size="20" font-weight="600" fill="#22333d" text-anchor="middle" class="">6</text>
+<line x1="642.00" y1="296.65" x2="725.00" y2="398.41" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="725.00" cy="398.41" r="7" fill="#137e87"/>
+<text x="725.00" y="652.00" font-size="20" font-weight="600" fill="#22333d" text-anchor="middle" class="">7</text>
+<line x1="725.00" y1="398.41" x2="808.00" y2="494.98" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="808.00" cy="494.98" r="7" fill="#137e87"/>
+<text x="808.00" y="652.00" font-size="20" font-weight="600" fill="#22333d" text-anchor="middle" class="">8</text>
+<line x1="808.00" y1="494.98" x2="891.00" y2="410.12" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="891.00" cy="410.12" r="7" fill="#137e87"/>
+<text x="891.00" y="652.00" font-size="20" font-weight="600" fill="#22333d" text-anchor="middle" class="">9</text>
+<line x1="891.00" y1="410.12" x2="974.00" y2="486.38" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="974.00" cy="486.38" r="7" fill="#137e87"/>
+<text x="974.00" y="652.00" font-size="20" font-weight="600" fill="#22333d" text-anchor="middle" class="">10</text>
+<line x1="974.00" y1="486.38" x2="1057.00" y2="492.95" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="1057.00" cy="492.95" r="7" fill="#137e87"/>
+<text x="1057.00" y="652.00" font-size="20" font-weight="600" fill="#22333d" text-anchor="middle" class="">11</text>
+<line x1="1057.00" y1="492.95" x2="1140.00" y2="582.03" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="1140.00" cy="582.03" r="7" fill="#137e87"/>
+<text x="1140.00" y="652.00" font-size="20" font-weight="600" fill="#22333d" text-anchor="middle" class="">12</text>
+<line x1="64.00" y1="675.00" x2="1136.00" y2="675.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="64.00" y="719.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">虚线分隔不同轮次。训练损失变小，说明更贴近示范答案；是否会做新题要看配对评估。</text>
+<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：examples/review-lab/steps.jsonl</text>
+</svg>

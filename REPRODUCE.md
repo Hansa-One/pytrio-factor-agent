@@ -14,7 +14,7 @@
 
 ## A. 不下载行情：先看模型交了什么卷
 
-要做正文的四周、六周对照，把下方示范命令里的 `-m quant_tutorial.revision_decision_report` 换成 `plot_volume_case.py --weeks 4` 和 `plot_volume_case.py --weeks 6`。三列余额按 100 起算：`volume` 是只看放量，`combined` 是乘上回落排名，`equal` 是同池等权。中途读数不额外清仓。
+要做正文的四周、六周对照，把下方示范命令里的 `-m quant_tutorial.review_lab --transfer` 换成 `plot_volume_case.py --weeks 4` 和 `plot_volume_case.py --weeks 6`。三列余额按 100 起算：`volume` 是只看放量，`combined` 是乘上回落排名，`equal` 是同池等权。中途读数不额外清仓。
 
 如果你没写过 Python，先试这一步。我们把模型当时说过的话、每一轮的分数都存成了文件。下面的程序替你读文件、核对公式、重算分差。**它不会连接模型，也不会下单。**
 
@@ -23,31 +23,28 @@
 3. **Windows**：在刚才那个文件夹的地址栏输入 `cmd`，按回车。在弹出的窗口中粘贴下面一行，再按回车：
 
 ```bat
-py -3 -m quant_tutorial.revision_decision_report
+py -3 -m quant_tutorial.review_lab --transfer
 ```
 
 **Mac 或 Linux**：打开终端，输入 `cd` 和一个空格，把解压后的项目文件夹拖进终端，按回车。然后运行：
 
 ```sh
-python3 -m quant_tutorial.revision_decision_report
+python3 -m quant_tutorial.review_lab --transfer
 ```
 
 如果提示 `No module named 'quant_tutorial'`，先别急着装包。多半是目录没进对。Windows 输入 `dir`，Mac 或 Linux 输入 `ls`，检查列表里有没有 `quant_tutorial`。
 
-输出有点长。先找 `seed 101` 和 `seed 104`，你会看到开头那两条公式；再看最后一行：
+第一行应为 `同题复测：16/24 → 24/24`。找 `2025-10` 看原式和改式的净收益，再找 `2024-06`，比较两份权重在新提案中唯一一次改变持仓的结果。`--transfer` 只追加作者已存档的新题复算，不会触发采样。
 
-```text
-final    n=4  active=+3.515 pp  gain=+2.146 pp  W/T/L=3/1/0
-```
+要逐项检查第一、二篇和旧版判断器，另运行 `python3 -m quant_tutorial.revision_decision_report`。旧版五窗为三胜一平；它的选择器与新版不同，分数不能混用。
 
-`active` 是相对30 只等权基准，`gain` 是相对模型提出的原始放量规则。`3/1/0` 就是三胜、一平、零负。你刚才用两份成绩单做过的选择，程序把四份都算了一遍。
-
-下面四行分别检查随包语料的 SHA-256、重画首周与六周对照、重画系列图、重画第一篇的三张图。Windows 把 `python3` 换成 `py -3`。绘图会更新本地同名 SVG。
+下面的命令检查随包语料，并重画本系列图表。Windows 把 `python3` 换成 `py -3`。
 
 ```sh
 python3 prepare_datasets.py check
 python3 plot_volume_case.py
 python3 plot_series.py
+python3 plot_review_lab.py
 python3 reproduce/alpha101_sft/plot_results.py
 ```
 
@@ -70,7 +67,7 @@ python -m pip install -r reproduce/feedback_rl/requirements.txt
 | `python prepare_datasets.py case` | `reproduce/feedback_rl/work/eval/`，2023-08-01 至 12-07，87 个交易日 | 复算 2023 年持出期，重排首周名单，核对两只股票各 16 根 K 线和四条公式的逐周收益 |
 | `python prepare_datasets.py all` | 上一行，加 `reproduce/feedback_rl/work/train/`（2022 年同期，87 日）、`work/self-edit-v1/`（2024-11-01 至 2026-04-30，363 日） | 准备第二阶段训练行情，重放第三阶段五个窗口并与归档逐项核对 |
 
-`case` 正常结束会出现 `2023-10-13 002642.SZ -> 000977.SZ 6 weeks` 和 `case: verified`。`all` 还会打印 `final` 的 `n=4`、`wins=3`、`ties=1`，最后是 `all: verified`。第四窗开盘估值不全，保持缺失，不能把它改成持平。只运行 `all` 不会下载分词器，也不启动训练。
+`case` 正常结束会出现 `2023-10-13 002642.SZ -> 000977.SZ 6 weeks` 和 `case: verified`。`all` 会先核对旧提案，再重建新版 48 张训练卡、验证可见期和持出期，最后是 `all: verified`。第四窗开盘估值不全，保持缺失，不能把它改成持平。只运行 `all` 不会下载分词器，也不启动训练。
 
 **为什么多取一段行情？** 9 月第一天要用前 20 个交易日筛选股票，先读 8 月作预热。周末和假日不造价格。最后一个信号发出、下一交易日开盘进入、再下一周开盘退出，这三个时间点都要落在打分区间内。多取的数据不自动计入收益。
 
@@ -86,15 +83,17 @@ python -m pip install -r reproduce/feedback_rl/requirements.txt
 
 **第二阶段，没有一份现成的“正确改式”表。** 用 `all` 准备的 2022 年 9 月行情做工具反馈，10–11 月给最终提交打分。训练时从自己的初始权重重新采四条轨迹。包内的[历史轨迹](reproduce/feedback_rl/results/train/trajectories.jsonl)是供核对的记录，不能把它的旧采样概率当作自己模型的。2023 年相同时段只作这一阶段的评测。
 
-**第三阶段，用历史成对公式教取舍。** 旧的 4B 中文公式实验提供三条轨迹，取各自首个有效式与后续不同式配对。2022-04-08 至 05-13 的反馈进入提示，05-16 至 06-27 的改式净超额减原式净超额只用于打标签。超过 +1 个百分点接受，低于 −1 保留，其余暂缓。共 10 对，依次为 2、6、2，实际只有一个市场窗口。训练的是 27B。六道秋季题是已公开的开发题，不是新盲测。
+**第三阶段，教模型按可见证据审查改式。** `all` 已经复用了前两组行情。8 个模板在 2022 年与 2023 年的 9–10 月、10–11 月打分，过滤无效分数，各类按哈希排序取 16 对。历史窗口互有重叠。训练标签只看整窗差与分周胜负，不使用后一个月。`python -m quant_tutorial.review_lab --rebuild` 可再次验证这批训练题及评测。
 
-以上两份监督语料已随包提供。要检查它们能否从原料重新生成，在 B 的环境中执行：
+**旧版实验（可选）。** 旧的 4B 中文公式实验提供三条轨迹，取各自首个有效式与后续不同式配对。2022-04-08 至 05-13 的反馈进入提示，05-16 至 06-27 的改式净超额减原式净超额只用于打标签。超过 +1 个百分点接受，低于 −1 保留，其余暂缓。共 10 对，依次为 2、6、2，实际只有一个市场窗口。训练的是 27B。六道秋季题是已公开的开发题，不是新盲测。
+
+第一篇及旧版第三篇语料已随包提供。要检查它们能否从原料重新生成，在 B 的环境中执行：
 
 ```sh
 python prepare_datasets.py rebuild
 ```
 
-脚本会在临时目录重建两套文件，另取 2022-03-01 至 06-27 的日线作第三阶段原料，逐文件比对后输出 `rebuild: verified`。原训练语料不会被覆盖。[统一入口](prepare_datasets.py) · [公式题生成器](reproduce/alpha101_sft/quant_tutorial/corpus.py) · [配对标注器](quant_tutorial/revision_training.py)
+脚本会在临时目录重建两套文件，另取 2022-03-01 至 06-27 的日线作旧实验原料，逐文件比对后输出 `rebuild: verified`。原训练语料不会被覆盖。[统一入口](prepare_datasets.py) · [公式题生成器](reproduce/alpha101_sft/quant_tutorial/corpus.py) · [配对标注器](quant_tutorial/revision_training.py)
 
 ## D. 用自己的账号从头训练
 
@@ -137,7 +136,7 @@ export PYTRIO_API_KEY SWANLAB_API_KEY SWANLAB_PROJ_NAME
 
 ### 后两篇的预检（不计费）
 
-在 B 完成 `python prepare_datasets.py all`。以下预检只使用归档和本地文件，分词器在不同子工程中各有固定的相对路径。`revision_train` 这里使用的是作者第二篇的归档记录，付费命令才换成你自己的。
+在 B 完成 `python prepare_datasets.py all`。以下预检只使用归档和本地文件，分词器在不同子工程中各有固定的相对路径。`review_run` 这里使用的是作者第二篇的归档记录，付费命令才换成你自己的。
 
 ```sh
 (
@@ -147,7 +146,7 @@ export PYTRIO_API_KEY SWANLAB_API_KEY SWANLAB_PROJ_NAME
   python train.py
 )
 python reproduce/alpha101_sft/prepare_tokenizer.py
-python -m quant_tutorial.revision_train
+python -m quant_tutorial.review_run
 ```
 
 ### 继续训练和五窗推理（会计费）
@@ -163,21 +162,31 @@ python -m quant_tutorial.revision_train
   python train.py --execute --state "$SFT_STATE" \
     --state-config ../alpha101_sft/work/my-epoch1/config.json --output work/my-train
   cd ../..
-  python -m quant_tutorial.revision_train --execute \
-    --checkpoint reproduce/feedback_rl/work/my-train/checkpoint.json --output work/my-revision
-  python -m quant_tutorial.self_edit --execute \
-    --checkpoint work/my-revision/checkpoint.json --output work/my-research
+  python -m quant_tutorial.review_run --execute \
+    --checkpoint reproduce/feedback_rl/work/my-train/checkpoint.json --output work/my-review
+  python -m quant_tutorial.review_lab --run work/my-review
 )
 ```
 
-第二篇若四条奖励都一样，会跳过更新；没有 `final_state` 就不能继续。第三篇训练后还会做六次开发采样，最后的研究评估只做推理，最多取得 20 条回答。固定种子不保证服务端逐字复现。别用作者的历史结果代替你自己的对照：打开 `work/my-research/report.json`，先看 `summary.final.mean_delta`，再比较 `initial` 和 `visible`，最后逐窗看 `rows` 中哪些决定贡献了差异。
+第二篇若所有奖励相同会跳过更新。没有 `final_state` 就不能继续。第三篇从该存档恢复，重新初始化优化器。它固定随包的八条改式，不会重新生成候选。训练 12 步，保存前后两个 sampler，各采 24 次，写出 `answers.jsonl`，再存 `lock.json`，最后核算持出期。固定种子并不保证重训能逐字复现作者的结果。
 
-如果遇到断网，不要立即重跑付费命令。先检查运行目录里的 `events.jsonl`、`checkpoint.json` 和服务端状态，确认上一次更新是否完成。
+断线时先核实服务端和 `checkpoint.json`。`optimizer_pending` 代表一次更新尚未确认，不要重提。仅 `status=evaluating` 时，可将 `review_run` 命令的 `--execute` 换成 `--resume-eval`，其他路径不变；只接着采样，不更新模型。
 
-| 阶段 | 训练信号 | 更新 | 传给下一阶段的文件 |
+| 阶段 | 目标 | 更新 | 下一步所用文件 |
 |---|---|---:|---|
-| 写公式 | 正确公式的 JSON 和 EOS | 18 | `checkpoint.json` 的 `state` 和同目录 `config.json` |
-| 看反馈改式 | 最终提交的组内相对奖励 | 1 | `checkpoint.json` 的 `final_state` |
-| 取舍改式 | 历史配对标签的 JSON 和 EOS | 1 | `checkpoint.json` 的 `initial_sampler` 与 `final_sampler` |
+| 写公式 | 公式 JSON 和结束符 | 18 | `checkpoint.json` 的 `state` 和同目录 `config.json` |
+| 看反馈改式 | 提交的组内相对奖励 | 1 | `checkpoint.json` 的 `final_state` |
+| 判断修改 | 动作词和结束符 | 12 | `checkpoint.json` 的 `before`、`after` |
+
+## E. 可选：追加 2024 年提案与明确提示词对照
+
+在 B 的环境下运行 `python prepare_datasets.py transfer`。约 97 MB 的行情源文件，覆盖 2023-11-01 至 2025-01-27，缓存与 `all` 部分重叠。默认验证现有归档，不调用模型。
+
+以下命令才会再次计费，不做参数更新。它用第二篇的权重新提案、对两版模型做同题评测，再给第二篇权重明示门槛。四个窗口共最多 56 次采样，作者这次 53 次。新提案不可直接和作者的逐题动作对齐，请看自己输出的 `report.json`。若中断，沿用同一目录可复用已经保存的回答。
+
+```sh
+python -m quant_tutorial.review_transfer --execute \
+  --checkpoint work/my-review/checkpoint.json --output work/my-transfer
+```
 
 [第一篇](reproduce/alpha101_sft/README.md) · [第二篇](reproduce/feedback_rl/README.md) · [第三篇](PART_3_REVISION_TRAIN.md)
