@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="chart-title chart-desc" xml:lang="zh-CN">
+<title id="chart-title">两份五强名单，只有最后一个席位换了人</title>
+<desc id="chart-desc">每周在 30 只股票里重新排名。连线追踪同一只股票，名次 1–5 入选，虚线下方落选。</desc>
+<metadata>[{&quot;path&quot;: &quot;../../examples/volume-case.json&quot;, &quot;sha256&quot;: &quot;bc087de062cde7cc54889595d4bace3897c03fb6094e16217d9c4bb0748c017c&quot;}]</metadata>
+<style>text{font-family:sans-serif;font-variant-numeric:tabular-nums}.tick{fill:#60717b;font-size:17px}.note{fill:#60717b;font-size:17px}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="800.00" fill="#fffefa"><title></title></rect>
+<line x1="64.00" y1="40.00" x2="108.00" y2="40.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<text x="64.00" y="88.00" font-size="34" font-weight="700" fill="#22333d" text-anchor="start" class="">两份五强名单，只有最后一个席位换了人</text>
+<text x="1136.00" y="49.00" font-size="20" font-weight="700" fill="#137e87" text-anchor="end" class="">01   /   2023.10.13</text>
+<text x="64.00" y="132.00" font-size="23" font-weight="400" fill="#60717b" text-anchor="start" class="">每周在 30 只股票里重新排名。连线追踪同一只股票，名次 1–5 入选，虚线下方落选。</text>
+<text x="236.00" y="199.00" font-size="23" font-weight="600" fill="#60717b" text-anchor="middle" class="">只按放量排</text>
+<text x="600.00" y="199.00" font-size="23" font-weight="600" fill="#60717b" text-anchor="middle" class="">当日收盘后</text>
+<text x="964.00" y="199.00" font-size="23" font-weight="600" fill="#60717b" text-anchor="middle" class="">放量排名 × 回落排名</text>
+<rect x="64.00" y="224.00" width="344.00" height="50.00" fill="#edf1f6"><title></title></rect>
+<text x="112.00" y="258.00" font-size="25" font-weight="600" fill="#59718d" text-anchor="middle" class="">01</text>
+<text x="267.00" y="258.00" font-size="26" font-weight="700" fill="#59718d" text-anchor="middle" class="">000063.SZ</text>
+<rect x="792.00" y="224.00" width="344.00" height="50.00" fill="#edf1f6"><title></title></rect>
+<text x="840.00" y="258.00" font-size="25" font-weight="600" fill="#59718d" text-anchor="middle" class="">01</text>
+<text x="995.00" y="258.00" font-size="26" font-weight="700" fill="#59718d" text-anchor="middle" class="">000063.SZ</text>
+<line x1="408.00" y1="249.00" x2="792.00" y2="249.00" stroke="#59718d" stroke-width="2" stroke-dasharray=""/>
+<rect x="64.00" y="289.00" width="344.00" height="50.00" fill="#edf1f6"><title></title></rect>
+<text x="112.00" y="323.00" font-size="25" font-weight="600" fill="#59718d" text-anchor="middle" class="">02</text>
+<text x="267.00" y="323.00" font-size="26" font-weight="700" fill="#59718d" text-anchor="middle" class="">600519.SH</text>
+<rect x="792.00" y="419.00" width="344.00" height="50.00" fill="#edf1f6"><title></title></rect>
+<text x="840.00" y="453.00" font-size="25" font-weight="600" fill="#59718d" text-anchor="middle" class="">04</text>
+<text x="995.00" y="453.00" font-size="26" font-weight="700" fill="#59718d" text-anchor="middle" class="">600519.SH</text>
+<line x1="408.00" y1="314.00" x2="792.00" y2="444.00" stroke="#59718d" stroke-width="2" stroke-dasharray=""/>
+<rect x="64.00" y="354.00" width="344.00" height="50.00" fill="#edf1f6"><title></title></rect>
+<text x="112.00" y="388.00" font-size="25" font-weight="600" fill="#59718d" text-anchor="middle" class="">03</text>
+<text x="267.00" y="388.00" font-size="26" font-weight="700" fill="#59718d" text-anchor="middle" class="">601888.SH</text>
+<rect x="792.00" y="354.00" width="344.00" height="50.00" fill="#edf1f6"><title></title></rect>
+<text x="840.00" y="388.00" font-size="25" font-weight="600" fill="#59718d" text-anchor="middle" class="">03</text>
+<text x="995.00" y="388.00" font-size="26" font-weight="700" fill="#59718d" text-anchor="middle" class="">601888.SH</text>
+<line x1="408.00" y1="379.00" x2="792.00" y2="379.00" stroke="#59718d" stroke-width="2" stroke-dasharray=""/>
+<rect x="64.00" y="419.00" width="344.00" height="50.00" fill="#edf1f6"><title></title></rect>
+<text x="112.00" y="453.00" font-size="25" font-weight="600" fill="#59718d" text-anchor="middle" class="">04</text>
+<text x="267.00" y="453.00" font-size="26" font-weight="700" fill="#59718d" text-anchor="middle" class="">601138.SH</text>
+<rect x="792.00" y="289.00" width="344.00" height="50.00" fill="#edf1f6"><title></title></rect>
+<text x="840.00" y="323.00" font-size="25" font-weight="600" fill="#59718d" text-anchor="middle" class="">02</text>
+<text x="995.00" y="323.00" font-size="26" font-weight="700" fill="#59718d" text-anchor="middle" class="">601138.SH</text>
+<line x1="408.00" y1="444.00" x2="792.00" y2="314.00" stroke="#59718d" stroke-width="2" stroke-dasharray=""/>
+<rect x="64.00" y="484.00" width="344.00" height="50.00" fill="#fff0db"><title></title></rect>
+<text x="112.00" y="518.00" font-size="25" font-weight="600" fill="#a56b25" text-anchor="middle" class="">05</text>
+<text x="267.00" y="518.00" font-size="26" font-weight="700" fill="#a56b25" text-anchor="middle" class="">002642.SZ</text>
+<rect x="792.00" y="590.00" width="344.00" height="50.00" fill="#fff0db"><title></title></rect>
+<text x="840.00" y="624.00" font-size="25" font-weight="600" fill="#a56b25" text-anchor="middle" class="">18</text>
+<text x="995.00" y="624.00" font-size="26" font-weight="700" fill="#a56b25" text-anchor="middle" class="">002642.SZ</text>
+<line x1="408.00" y1="509.00" x2="792.00" y2="615.00" stroke="#a56b25" stroke-width="4" stroke-dasharray=""/>
+<rect x="64.00" y="590.00" width="344.00" height="50.00" fill="#e5f3f1"><title></title></rect>
+<text x="112.00" y="624.00" font-size="25" font-weight="600" fill="#137e87" text-anchor="middle" class="">08</text>
+<text x="267.00" y="624.00" font-size="26" font-weight="700" fill="#137e87" text-anchor="middle" class="">000977.SZ</text>
+<rect x="792.00" y="484.00" width="344.00" height="50.00" fill="#e5f3f1"><title></title></rect>
+<text x="840.00" y="518.00" font-size="25" font-weight="600" fill="#137e87" text-anchor="middle" class="">05</text>
+<text x="995.00" y="518.00" font-size="26" font-weight="700" fill="#137e87" text-anchor="middle" class="">000977.SZ</text>
+<line x1="408.00" y1="615.00" x2="792.00" y2="509.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<line x1="64.00" y1="555.00" x2="1136.00" y2="555.00" stroke="#60717b" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="64.00" y1="675.00" x2="1136.00" y2="675.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="64.00" y="719.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">左边第 5 名掉到第 18 名；左边第 8 名挤进前五。图中只列至少入选一次的 6 只股票。</text>
+<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：examples/volume-case.json</text>
+</svg>

@@ -1,10 +1,12 @@
 # 用 PyTRIO 训练一个会优化量化因子的 27B Agent
 
-**[读总集篇：从写公式到自主优化因子](COMPLETE_TUTORIAL.md)** · [下载完整复现包](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest) · [SwanLab 公开实验](https://swanlab.cn/@pescn/pytrio-factor-agent)
+**[我让 AI 改了个放量选股公式。头四周，它周周输给原版](COMPLETE_TUTORIAL.md)**
 
-放量的股票更值得买吗？我们让 27B 自己改一条按放量幅度选股的公式。它加了个条件：**同样是放量，优先挑股价跌下来的。** 在 2023 年 10–11 月的历史回测里，改式比原式多了 11.74 个百分点。
+第一周只换了一只，换进去的跌得更多。六周后，原式亏 12.91%，新式亏 1.17%。[看首周 K 线](figures/volume_candles.svg) · [数据集准备和复现命令](REPRODUCE.md)
 
-换几段行情再试，它还会怎么改？[从总集篇看完整实验](COMPLETE_TUTORIAL.md) · [先和模型做两道选择题](PART_3_REVISION_TRAIN.md)
+![六周扣费净值](figures/volume_wealth.svg)
+
+[下载复现包](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest) · [打开完整图文](COMPLETE_TUTORIAL.md) · [SwanLab 实验](https://swanlab.cn/@pescn/pytrio-factor-agent)
 
 想自己试？从教 27B 写公式，到它自己改公式、跑完五个窗口，按 [PyTRIO 标价](https://pytrio.com/home/pricing)和归档用量估算，**三篇主线约 1.43 元**。再用自己的模型重跑两组配对评测，合计约 **1.86 元**。这是模型费用估算，不是实扣账单。[查看三篇费用明细](COMPLETE_TUTORIAL.md#三篇一起跑怎么算钱) · [免费训练预检](reproduce/alpha101_sft/README.md#先预检再决定是否训练)
 
@@ -28,4 +30,4 @@ python3 -m quant_tutorial.revision_decision_report
 
 [冻结规则](examples/self-edit-v1/plan.json) · [逐窗原始结果](examples/self-edit-v1/report.json) · [SwanLab 单步训练](https://swanlab.cn/@pescn/pytrio-factor-agent/runs/fkpy1wl6) · [SwanLab 五窗评估](https://swanlab.cn/@pescn/pytrio-factor-agent/runs/io92x5jc)
 
-在根目录运行 `python3 plot_series.py` 可从归档重绘新增图表。[绘图源码](plot_series.py) · [五窗选择对照图](figures/window_gains.svg)
+在根目录运行 `python3 plot_volume_case.py` 重绘首周换股与六周表现，运行 `python3 plot_series.py` 重绘训练图表。[绘图源码](plot_series.py) · [五窗选择对照图](figures/window_gains.svg)

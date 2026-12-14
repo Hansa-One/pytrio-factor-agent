@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="chart-title chart-desc" xml:lang="zh-CN">
+<title id="chart-title">拿掉一半公式，看看剩下的一半能做什么</title>
+<desc id="chart-desc">同一批股票、同一段行情、同一套成本。条形表示扣费净收益，右侧是减去同池等权后的差。</desc>
+<metadata>[{&quot;path&quot;: &quot;../../examples/volume-case.json&quot;, &quot;sha256&quot;: &quot;bc087de062cde7cc54889595d4bace3897c03fb6094e16217d9c4bb0748c017c&quot;}]</metadata>
+<style>text{font-family:sans-serif;font-variant-numeric:tabular-nums}.tick{fill:#60717b;font-size:17px}.note{fill:#60717b;font-size:17px}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="800.00" fill="#fffefa"><title></title></rect>
+<line x1="64.00" y1="40.00" x2="108.00" y2="40.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<text x="64.00" y="88.00" font-size="34" font-weight="700" fill="#22333d" text-anchor="start" class="">拿掉一半公式，看看剩下的一半能做什么</text>
+<text x="1136.00" y="49.00" font-size="20" font-weight="700" fill="#137e87" text-anchor="end" class="">04   /   CONTROL</text>
+<text x="64.00" y="132.00" font-size="23" font-weight="400" fill="#60717b" text-anchor="start" class="">同一批股票、同一段行情、同一套成本。条形表示扣费净收益，右侧是减去同池等权后的差。</text>
+<text x="520.00" y="192.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">净收益 / %</text>
+<text x="1027.00" y="192.00" font-size="21" font-weight="600" fill="#60717b" text-anchor="middle" class="">相对基准 / 百分点</text>
+<line x1="875.00" y1="207.00" x2="875.00" y2="640.00" stroke="#22333d" stroke-width="2" stroke-dasharray=""/>
+<text x="64.00" y="258.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">只看放量</text>
+<rect x="358.51" y="234.00" width="516.49" height="32.00" fill="#59718d"><title></title></rect>
+<text x="346.51" y="258.00" font-size="22" font-weight="400" fill="#59718d" text-anchor="end" class="">−12.912</text>
+<text x="1027.00" y="259.00" font-size="24" font-weight="600" fill="#59718d" text-anchor="middle" class="">−7.647</text>
+<text x="64.00" y="344.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">放量取五日均值</text>
+<rect x="418.48" y="320.00" width="456.52" height="32.00" fill="#59718d"><title></title></rect>
+<text x="406.48" y="344.00" font-size="22" font-weight="400" fill="#59718d" text-anchor="end" class="">−11.413</text>
+<text x="1027.00" y="345.00" font-size="24" font-weight="600" fill="#59718d" text-anchor="middle" class="">−6.148</text>
+<text x="64.00" y="430.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">只看回落 *</text>
+<rect x="629.92" y="406.00" width="245.08" height="32.00" fill="#a56b25"><title></title></rect>
+<text x="617.92" y="430.00" font-size="22" font-weight="400" fill="#a56b25" text-anchor="end" class="">−6.127</text>
+<text x="1027.00" y="431.00" font-size="24" font-weight="600" fill="#a56b25" text-anchor="middle" class="">−0.862</text>
+<text x="64.00" y="516.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">同池等权</text>
+<rect x="664.39" y="492.00" width="210.61" height="32.00" fill="#60717b"><title></title></rect>
+<text x="652.39" y="516.00" font-size="22" font-weight="400" fill="#60717b" text-anchor="end" class="">−5.265</text>
+<text x="1027.00" y="517.00" font-size="24" font-weight="600" fill="#60717b" text-anchor="middle" class="">基准</text>
+<text x="64.00" y="602.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">放量 × 回落</text>
+<rect x="828.28" y="578.00" width="46.72" height="32.00" fill="#137e87"><title></title></rect>
+<text x="816.28" y="602.00" font-size="22" font-weight="400" fill="#137e87" text-anchor="end" class="">−1.168</text>
+<text x="1027.00" y="603.00" font-size="24" font-weight="600" fill="#137e87" text-anchor="middle" class="">+4.097</text>
+<line x1="64.00" y1="675.00" x2="1136.00" y2="675.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="64.00" y="719.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">* 只看回落是看过结果后补做的对照，不是模型提交的新答案，也不算一次新盲测。</text>
+<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：examples/volume-case.json</text>
+</svg>

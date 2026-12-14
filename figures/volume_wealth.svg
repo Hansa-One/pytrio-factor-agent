@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="chart-title chart-desc" xml:lang="zh-CN">
+<title id="chart-title">起点都是 100，六周后谁还剩多少？</title>
+<desc id="chart-desc">每周开盘结算，按周净收益复合。连线只连接结算点，不代表周内路径。灰带标出最后两周。</desc>
+<metadata>[{&quot;path&quot;: &quot;../../examples/volume-case.json&quot;, &quot;sha256&quot;: &quot;bc087de062cde7cc54889595d4bace3897c03fb6094e16217d9c4bb0748c017c&quot;}]</metadata>
+<style>text{font-family:sans-serif;font-variant-numeric:tabular-nums}.tick{fill:#60717b;font-size:17px}.note{fill:#60717b;font-size:17px}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="800.00" fill="#fffefa"><title></title></rect>
+<line x1="64.00" y1="40.00" x2="108.00" y2="40.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<text x="64.00" y="88.00" font-size="34" font-weight="700" fill="#22333d" text-anchor="start" class="">起点都是 100，六周后谁还剩多少？</text>
+<text x="1136.00" y="49.00" font-size="20" font-weight="700" fill="#137e87" text-anchor="end" class="">03   /   NAV</text>
+<text x="64.00" y="132.00" font-size="23" font-weight="400" fill="#60717b" text-anchor="start" class="">每周开盘结算，按周净收益复合。连线只连接结算点，不代表周内路径。灰带标出最后两周。</text>
+<rect x="632.00" y="211.00" width="242.00" height="375.00" fill="#edf1f6"><title></title></rect>
+<line x1="128.00" y1="566.00" x2="900.00" y2="566.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="110.00" y="573.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="end" class="">85</text>
+<line x1="128.00" y1="456.00" x2="900.00" y2="456.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="110.00" y="463.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="end" class="">90</text>
+<line x1="128.00" y1="346.00" x2="900.00" y2="346.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="110.00" y="353.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="end" class="">95</text>
+<line x1="128.00" y1="236.00" x2="900.00" y2="236.00" stroke="#60717b" stroke-width="1" stroke-dasharray=""/>
+<text x="110.00" y="243.00" font-size="21" font-weight="400" fill="#60717b" text-anchor="end" class="">100</text>
+<text x="148.00" y="628.00" font-size="20" font-weight="600" fill="#60717b" text-anchor="middle" class="">10/16</text>
+<text x="269.00" y="628.00" font-size="20" font-weight="600" fill="#60717b" text-anchor="middle" class="">10/23</text>
+<text x="390.00" y="628.00" font-size="20" font-weight="600" fill="#60717b" text-anchor="middle" class="">10/30</text>
+<text x="511.00" y="628.00" font-size="20" font-weight="600" fill="#60717b" text-anchor="middle" class="">11/06</text>
+<text x="632.00" y="628.00" font-size="20" font-weight="600" fill="#60717b" text-anchor="middle" class="">11/13</text>
+<text x="753.00" y="628.00" font-size="20" font-weight="600" fill="#60717b" text-anchor="middle" class="">11/20</text>
+<text x="874.00" y="628.00" font-size="20" font-weight="600" fill="#60717b" text-anchor="middle" class="">11/27</text>
+<line x1="151.00" y1="180.00" x2="193.00" y2="180.00" stroke="#60717b" stroke-width="4" stroke-dasharray="7 4"/>
+<text x="204.00" y="187.00" font-size="21" font-weight="700" fill="#60717b" text-anchor="start" class="">30 只等权</text>
+<line x1="148.00" y1="236.00" x2="269.00" y2="406.34" stroke="#60717b" stroke-width="4" stroke-dasharray="7 4"/>
+<circle cx="269.00" cy="406.34" r="6" fill="#60717b"/>
+<line x1="269.00" y1="406.34" x2="390.00" y2="350.61" stroke="#60717b" stroke-width="4" stroke-dasharray="7 4"/>
+<circle cx="390.00" cy="350.61" r="6" fill="#60717b"/>
+<line x1="390.00" y1="350.61" x2="511.00" y2="363.86" stroke="#60717b" stroke-width="4" stroke-dasharray="7 4"/>
+<circle cx="511.00" cy="363.86" r="6" fill="#60717b"/>
+<line x1="511.00" y1="363.86" x2="632.00" y2="302.68" stroke="#60717b" stroke-width="4" stroke-dasharray="7 4"/>
+<circle cx="632.00" cy="302.68" r="6" fill="#60717b"/>
+<line x1="632.00" y1="302.68" x2="753.00" y2="255.60" stroke="#60717b" stroke-width="4" stroke-dasharray="7 4"/>
+<circle cx="753.00" cy="255.60" r="6" fill="#60717b"/>
+<line x1="753.00" y1="255.60" x2="874.00" y2="351.83" stroke="#60717b" stroke-width="4" stroke-dasharray="7 4"/>
+<circle cx="874.00" cy="351.83" r="6" fill="#60717b"/>
+<text x="915.00" y="360.83" font-size="29" font-weight="700" fill="#60717b" text-anchor="start" class="">94.73</text>
+<text x="1136.00" y="358.83" font-size="21" font-weight="400" fill="#60717b" text-anchor="end" class="">−5.27%</text>
+<line x1="403.00" y1="180.00" x2="445.00" y2="180.00" stroke="#59718d" stroke-width="4" stroke-dasharray=""/>
+<text x="456.00" y="187.00" font-size="21" font-weight="700" fill="#59718d" text-anchor="start" class="">只看放量</text>
+<line x1="148.00" y1="236.00" x2="269.00" y2="486.48" stroke="#59718d" stroke-width="4" stroke-dasharray=""/>
+<circle cx="269.00" cy="486.48" r="6" fill="#59718d"/>
+<line x1="269.00" y1="486.48" x2="390.00" y2="519.61" stroke="#59718d" stroke-width="4" stroke-dasharray=""/>
+<circle cx="390.00" cy="519.61" r="6" fill="#59718d"/>
+<line x1="390.00" y1="519.61" x2="511.00" y2="491.64" stroke="#59718d" stroke-width="4" stroke-dasharray=""/>
+<circle cx="511.00" cy="491.64" r="6" fill="#59718d"/>
+<line x1="511.00" y1="491.64" x2="632.00" y2="394.34" stroke="#59718d" stroke-width="4" stroke-dasharray=""/>
+<circle cx="632.00" cy="394.34" r="6" fill="#59718d"/>
+<line x1="632.00" y1="394.34" x2="753.00" y2="403.07" stroke="#59718d" stroke-width="4" stroke-dasharray=""/>
+<circle cx="753.00" cy="403.07" r="6" fill="#59718d"/>
+<line x1="753.00" y1="403.07" x2="874.00" y2="520.07" stroke="#59718d" stroke-width="4" stroke-dasharray=""/>
+<circle cx="874.00" cy="520.07" r="6" fill="#59718d"/>
+<text x="915.00" y="529.07" font-size="29" font-weight="700" fill="#59718d" text-anchor="start" class="">87.09</text>
+<text x="1136.00" y="527.07" font-size="21" font-weight="400" fill="#59718d" text-anchor="end" class="">−12.91%</text>
+<line x1="655.00" y1="180.00" x2="697.00" y2="180.00" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<text x="708.00" y="187.00" font-size="21" font-weight="700" fill="#137e87" text-anchor="start" class="">放量 × 回落</text>
+<line x1="148.00" y1="236.00" x2="269.00" y2="489.75" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="269.00" cy="489.75" r="6" fill="#137e87"/>
+<line x1="269.00" y1="489.75" x2="390.00" y2="539.34" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="390.00" cy="539.34" r="6" fill="#137e87"/>
+<line x1="390.00" y1="539.34" x2="511.00" y2="518.50" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="511.00" cy="518.50" r="6" fill="#137e87"/>
+<line x1="511.00" y1="518.50" x2="632.00" y2="435.26" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="632.00" cy="435.26" r="6" fill="#137e87"/>
+<line x1="632.00" y1="435.26" x2="753.00" y2="259.51" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="753.00" cy="259.51" r="6" fill="#137e87"/>
+<line x1="753.00" y1="259.51" x2="874.00" y2="261.69" stroke="#137e87" stroke-width="4" stroke-dasharray=""/>
+<circle cx="874.00" cy="261.69" r="6" fill="#137e87"/>
+<text x="915.00" y="270.69" font-size="29" font-weight="700" fill="#137e87" text-anchor="start" class="">98.83</text>
+<text x="1136.00" y="268.69" font-size="21" font-weight="400" fill="#137e87" text-anchor="end" class="">−1.17%</text>
+<line x1="64.00" y1="675.00" x2="1136.00" y2="675.00" stroke="#dfe5e7" stroke-width="1" stroke-dasharray=""/>
+<text x="64.00" y="719.00" font-size="22" font-weight="600" fill="#22333d" text-anchor="start" class="">11/13 时改式还落后原式。六周结束，改式跑赢了基准，却没有回到 100。</text>
+<text x="64.00" y="765.00" font-size="16" font-weight="400" fill="#60717b" text-anchor="start" class="">来源：examples/volume-case.json</text>
+</svg>
