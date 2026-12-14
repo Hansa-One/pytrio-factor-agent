@@ -2,9 +2,9 @@
 
 **[打不过量化，就加入量化？普通人的第一次量化实验](COMPLETE_TUTORIAL.md)**
 
-第一周只换了一只，换进去的跌得更多。六周后，原式亏 12.91%，新式亏 1.17%。[看首周 K 线](figures/volume_candles.svg) · [数据集准备和复现命令](REPRODUCE.md)
+给两份选股名单各 100 元，2025 年 10 月原式变成 102.87 元，AI 改式变成 108.20 元。换到 2023 年，两边却都亏了。[看两次回测](COMPLETE_TUTORIAL.md) · [复现指南](REPRODUCE.md)
 
-![六周扣费净值](figures/volume_wealth.svg)
+![各窗口相对原式的收益差](figures/review_payoff.svg)
 
 [下载复现包](https://github.com/Hansa-One/pytrio-factor-agent/releases/latest) · [打开完整图文](COMPLETE_TUTORIAL.md) · [SwanLab 实验](https://swanlab.cn/@pescn/pytrio-factor-agent)
 
