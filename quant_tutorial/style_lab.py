@@ -158,6 +158,18 @@ def replay(data):
             print(test[i]['id'],messages(test[i])[1]['content'], '低回撤版:',a,'高超额版:',b)
 
 
+def compare_archived(cards, path):
+    labels = labels_for(cards[::2], path)
+    for arm, name in zip(STYLES, ('低回撤版', '高超额版')):
+        rows = [json.loads(line) for line in (DATA/f'{arm}.jsonl').read_text().splitlines()]
+        evaluate(cards, rows)
+        count = sum(labels[r['id']] == r['raw'].strip() for r in rows[::2])
+        print(f'你与{name}选择一致：{count}/{len(labels)}（{count/len(labels):.0%}）')
+    split = [c for c in cards[::2] if label(c,'drawdown') != label(c,'return')]
+    low = sum(labels[c['id']] == label(c,'drawdown') for c in split)
+    print(f'两项各有胜负的 {len(split)} 题：选回撤小的 {low} 次，选超额高的 {len(split)-low} 次。')
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--build', type=Path)
@@ -165,7 +177,10 @@ if __name__ == '__main__':
     p.add_argument('--test-label', type=Path, help='record your own 20 held-out answers')
     p.add_argument('--compare', type=Path, help='personal run directory; requires --test-label')
     p.add_argument('--rebuild', action='store_true')
+    p.add_argument('--match', type=Path, help='compare your held-out choices with both archived models offline')
     args = p.parse_args()
+    if args.match and any((args.build, args.label, args.test_label, args.compare, args.rebuild)):
+        p.error('--match takes only your held-out answer file')
     if args.build:
         if args.build.exists():
             raise FileExistsError(args.build)
@@ -176,7 +191,9 @@ if __name__ == '__main__':
         data = read(DATA/'cards.json')
         if args.rebuild and build()!=data:
             raise ValueError('market replay mismatch')
-        if args.compare:
+        if args.match:
+            compare_archived(data['test'], args.match)
+        elif args.compare:
             if not args.test_label:
                 p.error('provide --test-label with your original test answers')
             compare_personal(data,args.compare,args.test_label)
