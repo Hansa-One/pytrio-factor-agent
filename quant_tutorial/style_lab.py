@@ -170,6 +170,21 @@ def compare_archived(cards, path):
     print(f'两项各有胜负的 {len(split)} 题：选回撤小的 {low} 次，选超额高的 {len(split)-low} 次。')
 
 
+def preference_summary(cards, path):
+    choices = labels_for(cards[::2], path)
+    unique = {digest(messages(c)): c for c in cards[::2]}
+    split = [c for c in unique.values() if label(c, 'drawdown') != label(c, 'return')]
+    low = sum(choices[c['id']] == label(c, 'drawdown') for c in split)
+    high = len(split) - low
+    print(f'你的选择：{len(unique)} 份不同的成绩单，其中 {len(split)} 份需要取舍。')
+    print(f'回撤更小：{low} 次；净超额更高：{high} 次。')
+    if low == high:
+        print('这组题里，两种选择一样多。')
+    else:
+        print('这组题里，你更常选' + ('回撤较小' if low > high else '净超额较高') + '的方案。')
+    print(f'训练示范已保存：{path}')
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--build', type=Path)
@@ -201,5 +216,6 @@ if __name__ == '__main__':
             annotate(data['test'],args.test_label)
         elif args.label:
             annotate(data['train'],args.label)
+            preference_summary(data['train'], args.label)
         else:
             replay(data)
