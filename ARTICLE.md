@@ -335,6 +335,8 @@ PY
 
 按文中的版本运行，预检会显示 `input_tokens` 为 `64407`、`supervised_tokens` 为 `4224`。前一个数是模型要读的输入位置，后一个数是要学着答的位置。到这里，还没有提交付费训练。
 
+![预检时，在两次输出中分别找这三项。](article-images/preflight.png)
+
 ### 第三步：训练第一份模型，再让它学着改公式
 
 **从这里起会计费。** 注册 PyTRIO，确认模型权限、余额和当前费率，准备 API Key。再到 SwanLab 创建记录训练曲线的项目，准备项目名和 API Key。下方前两次输入不会显示字符，粘贴后按回车即可。密钥不要放进文章、截图或共享文件。
@@ -348,6 +350,8 @@ export PYTRIO_API_KEY SWANLAB_API_KEY SWANLAB_PROJ_NAME
 
 先跑写公式的 18 步。所有训练输出都要用尚不存在的新目录。
 
+![从本地发题到云端保存，训练和回测各在哪里运行？](article-images/pytrio_cloud.png)
+
 ```sh
 (
   set -eu
@@ -355,6 +359,10 @@ export PYTRIO_API_KEY SWANLAB_API_KEY SWANLAB_PROJ_NAME
   python -m quant_tutorial.train_epoch --output work/my-epoch1 --execute
 )
 ```
+
+![把终端里的 18 条 loss 连起来，就是这条训练曲线。](article-images/pytrio_loss.png)
+
+看到 `step=1/18`，说明已经完成第一批更新。`loss` 可以粗略理解为模型写出的答案与示范答案相差多远。每批题目不同，数字偶尔往上跳很正常，不必重启。看到 `step=18/18` 后，还要等存档和 16 次开发题采样结束，等程序正常退出再继续。
 
 在 `reproduce/alpha101_sft/work/my-epoch1/` 里，`dev_answers.jsonl` 是你的模型交回的答卷，`checkpoint.json` 记录了云端存档的位置。第一次动手，先打开这两份文件。你可以在这里停下来。
 
@@ -375,6 +383,8 @@ export PYTRIO_API_KEY SWANLAB_API_KEY SWANLAB_PROJ_NAME
 ```
 
 四次尝试如果完全同分，程序会跳过更新。打开 `reproduce/feedback_rl/work/my-train/checkpoint.json`，确认里面有 `final_state` 再继续。任何阶段遇到断线，先核对输出目录和服务端的更新记录，不要直接重提付费命令。
+
+![三轮训练的存档对照。图中是命令使用的相对路径。](article-images/pytrio_state.png)
 
 ### 第四步：终于用上你自己那 23 次选择
 
@@ -401,6 +411,8 @@ python -m quant_tutorial.style_lab --compare work/my-style --test-label my-check
 before：和你的选择一致 11/20，交换顺序仍选同一方案 16/20
 personal：和你的选择一致 15/20，交换顺序仍选同一方案 19/20
 ```
+
+![用上面的示例数字，看看更新前后各有几题和你想的一样。](article-images/pytrio_score.png)
 
 先竖着读第一列。训练前有 11 题跟你选得一样，训练后有 15 题，说明在这套新题上多了 4 次默契。再看第二列：如果刚才你选的方案从左边挪到右边，模型也应该从 A 改答 B。这里的 19/20，就是 20 对里有 19 对，调换位置也没改变它看中的方案。
 
